@@ -252,31 +252,36 @@ window.ETS_MATERIAL_CATALOG = {
               "path": "01. Unit 1 – I'm from Greenwich/03. Station 2/03. Worksheets/01. Where Is the Football – Reading and Grammar.pdf",
               "category": "03. Worksheets",
               "role": "worksheet",
-              "optional": false
+              "optional": false,
+              "originalName": "worksheet.pdf"
             },
             {
               "path": "01. Unit 1 – I'm from Greenwich/03. Station 2/03. Worksheets/01. Where Is the Football – Reading and Grammar – Key.pdf",
               "category": "03. Worksheets",
               "role": "key",
-              "optional": false
+              "optional": false,
+              "originalName": "worksheet_solution.pdf"
             },
             {
               "path": "01. Unit 1 – I'm from Greenwich/03. Station 2/03. Worksheets/01. Where Is the Football – Comic.pdf",
               "category": "03. Worksheets",
               "role": "reading_text",
-              "optional": false
+              "optional": false,
+              "originalName": "comic.pdf"
             },
             {
               "path": "01. Unit 1 – I'm from Greenwich/03. Station 2/03. Worksheets/01. Where Is the Football – Comic – 2 per Page.pdf",
               "category": "03. Worksheets",
               "role": "reading_text_2up",
-              "optional": false
+              "optional": false,
+              "originalName": "2 pages.pdf"
             },
             {
               "path": "01. Unit 1 – I'm from Greenwich/03. Station 2/02. Images/Where Is the Football – Slides.zip",
               "category": "02. Images",
               "role": "Images",
-              "optional": false
+              "optional": false,
+              "originalName": "Where_is_the_football_Folien.zip"
             }
           ],
           "optional": false,
@@ -305,49 +310,57 @@ window.ETS_MATERIAL_CATALOG = {
               "path": "01. Unit 1 – I'm from Greenwich/08. Extra Activities/03. Worksheets/01. The Missing Football – Detective Quest.pdf",
               "category": "03. Worksheets",
               "role": "worksheet",
-              "optional": false
+              "optional": false,
+              "originalName": "01. worksheet. Quest.pdf"
             },
             {
               "path": "01. Unit 1 – I'm from Greenwich/08. Extra Activities/03. Worksheets/01. The Missing Football – Comic – A4.pdf",
               "category": "03. Worksheets",
               "role": "reading_text",
-              "optional": false
+              "optional": false,
+              "originalName": "The_Missing_Football_Comic_A4.pdf"
             },
             {
               "path": "01. Unit 1 – I'm from Greenwich/08. Extra Activities/03. Worksheets/01. The Missing Football – Comic – 2 per Page.pdf",
               "category": "03. Worksheets",
               "role": "reading_text_2up",
-              "optional": false
+              "optional": false,
+              "originalName": "comic_2xA5.pdf"
             },
             {
               "path": "01. Unit 1 – I'm from Greenwich/08. Extra Activities/03. Worksheets/01. The Missing Football – Final Crossword.pdf",
               "category": "03. Worksheets",
               "role": "final_crossword",
-              "optional": false
+              "optional": false,
+              "originalName": "02.crossword.pdf"
             },
             {
               "path": "01. Unit 1 – I'm from Greenwich/08. Extra Activities/04. Audio and Video/01. The Missing Football – Listening – Combined.mp3",
               "category": "04. Audio and Video",
               "role": "Audio and Video",
-              "optional": false
+              "optional": false,
+              "originalName": "The_Missing_Football_Audio_Combined.mp3"
             },
             {
               "path": "01. Unit 1 – I'm from Greenwich/08. Extra Activities/04. Audio and Video/01. The Missing Football – Listening – Dot.mp3",
               "category": "04. Audio and Video",
               "role": "Audio and Video",
-              "optional": false
+              "optional": false,
+              "originalName": "01. Dot.mp3"
             },
             {
               "path": "01. Unit 1 – I'm from Greenwich/08. Extra Activities/04. Audio and Video/01. The Missing Football – Listening – Luke.mp3",
               "category": "04. Audio and Video",
               "role": "Audio and Video",
-              "optional": false
+              "optional": false,
+              "originalName": "02. Luke.mp3"
             },
             {
               "path": "01. Unit 1 – I'm from Greenwich/08. Extra Activities/04. Audio and Video/01. The Missing Football – Listening – Dave.mp3",
               "category": "04. Audio and Video",
               "role": "Audio and Video",
-              "optional": false
+              "optional": false,
+              "originalName": "03. Dave.mp3"
             }
           ],
           "optional": false,
@@ -371,13 +384,15 @@ window.ETS_MATERIAL_CATALOG = {
               "path": "02. Unit 2 – This is my school/02. Station 1/03. Worksheets/01. My School Bag.pdf",
               "category": "03. Worksheets",
               "role": "worksheet",
-              "optional": false
+              "optional": false,
+              "originalName": "5K. School things_ worksheet.pdf"
             },
             {
               "path": "02. Unit 2 – This is my school/02. Station 1/02. Images/School Things – Board.pdf",
               "category": "02. Images",
               "role": "Images",
-              "optional": false
+              "optional": false,
+              "originalName": "Things_4_Board.pdf"
             }
           ],
           "optional": false,
@@ -400,19 +415,22 @@ window.ETS_MATERIAL_CATALOG = {
               "path": "02. Unit 2 – This is my school/02. Station 1/03. Worksheets/02. Imperative – School Rules – Reading.pdf",
               "category": "03. Worksheets",
               "role": "worksheet",
-              "optional": false
+              "optional": false,
+              "originalName": "01.imperative_worksheet.pdf"
             },
             {
               "path": "02. Unit 2 – This is my school/02. Station 1/03. Worksheets/02. Imperative – School Rules – Reading – Key.pdf",
               "category": "03. Worksheets",
               "role": "key",
-              "optional": false
+              "optional": false,
+              "originalName": "01.imperative_solution.pdf"
             },
             {
               "path": "02. Unit 2 – This is my school/02. Station 1/02. Images/Imperative – Grammar Explanation.webp",
               "category": "02. Images",
               "role": "Images",
-              "optional": false
+              "optional": false,
+              "originalName": "03(3).webp"
             }
           ],
           "optional": false,
@@ -434,13 +452,15 @@ window.ETS_MATERIAL_CATALOG = {
               "path": "02. Unit 2 – This is my school/02. Station 1/03. Worksheets/03. Imperative – Do and Don't.pdf",
               "category": "03. Worksheets",
               "role": "worksheet",
-              "optional": false
+              "optional": false,
+              "originalName": "00.imperative_worksheet_v2.pdf"
             },
             {
               "path": "02. Unit 2 – This is my school/02. Station 1/03. Worksheets/03. Imperative – Do and Don't – Key.pdf",
               "category": "03. Worksheets",
               "role": "key",
-              "optional": false
+              "optional": false,
+              "originalName": "00.imperative_solution_v2.pdf"
             }
           ],
           "optional": false,
@@ -462,13 +482,15 @@ window.ETS_MATERIAL_CATALOG = {
               "path": "02. Unit 2 – This is my school/02. Station 1/03. Worksheets/04. Imperative – Do and Don't – Visual Support.pdf",
               "category": "03. Worksheets",
               "role": "worksheet",
-              "optional": false
+              "optional": false,
+              "originalName": "04.imperative_worksheet_v3.pdf"
             },
             {
               "path": "02. Unit 2 – This is my school/02. Station 1/03. Worksheets/04. Imperative – Do and Don't – Visual Support – Key.pdf",
               "category": "03. Worksheets",
               "role": "key",
-              "optional": false
+              "optional": false,
+              "originalName": "04. imperative_solution_v3.pdf"
             }
           ],
           "optional": false,
@@ -492,13 +514,15 @@ window.ETS_MATERIAL_CATALOG = {
               "path": "02. Unit 2 – This is my school/02. Station 1/03. Worksheets/05. Imperative – Short Practice.pdf",
               "category": "03. Worksheets",
               "role": "worksheet",
-              "optional": false
+              "optional": false,
+              "originalName": "01. Imperativ (short) 2.pdf"
             },
             {
               "path": "02. Unit 2 – This is my school/02. Station 1/03. Worksheets/05. Imperative – Short Practice – 2 per Page.pdf",
               "category": "03. Worksheets",
               "role": "worksheet_2up",
-              "optional": false
+              "optional": false,
+              "originalName": "01. Imperativ (short).pdf"
             }
           ],
           "optional": false,
@@ -522,13 +546,15 @@ window.ETS_MATERIAL_CATALOG = {
               "path": "02. Unit 2 – This is my school/02. Station 1/03. Worksheets/06. Jay’s First Day at TTS – Comic and Tasks.pdf",
               "category": "03. Worksheets",
               "role": "worksheet",
-              "optional": false
+              "optional": false,
+              "originalName": "02. Comics and Tasks.pdf"
             },
             {
               "path": "02. Unit 2 – This is my school/02. Station 1/03. Worksheets/06. Jay’s First Day at TTS – Comic and Tasks – Key.pdf",
               "category": "03. Worksheets",
               "role": "key",
-              "optional": false
+              "optional": false,
+              "originalName": "jay_comic_tasks_solution.pdf"
             }
           ],
           "optional": false,
@@ -552,13 +578,15 @@ window.ETS_MATERIAL_CATALOG = {
               "path": "02. Unit 2 – This is my school/02. Station 1/03. Worksheets/07. Articles – A and An – School Vocabulary.pdf",
               "category": "03. Worksheets",
               "role": "worksheet_2up",
-              "optional": false
+              "optional": false,
+              "originalName": "a_an.pdf"
             },
             {
               "path": "02. Unit 2 – This is my school/02. Station 1/02. Images/Articles – A, An and The – Grammar Explanation.png",
               "category": "02. Images",
               "role": "Images",
-              "optional": false
+              "optional": false,
+              "originalName": "03.png"
             }
           ],
           "optional": false,
@@ -582,13 +610,15 @@ window.ETS_MATERIAL_CATALOG = {
               "path": "02. Unit 2 – This is my school/02. Station 1/03. Worksheets/08. School Things – Picture Labelling and Articles – A5.pdf",
               "category": "03. Worksheets",
               "role": "worksheet",
-              "optional": false
+              "optional": false,
+              "originalName": "school_things_A5.pdf"
             },
             {
               "path": "02. Unit 2 – This is my school/02. Station 1/03. Worksheets/08. School Things – Picture Labelling and Articles – 2 per Page.pdf",
               "category": "03. Worksheets",
               "role": "worksheet_2up",
-              "optional": false
+              "optional": false,
+              "originalName": "school_things_2xA5.pdf"
             }
           ],
           "optional": false,
@@ -612,13 +642,15 @@ window.ETS_MATERIAL_CATALOG = {
               "path": "02. Unit 2 – This is my school/02. Station 1/03. Worksheets/09. Imperative – School Rules – Bilingual Short Practice.pdf",
               "category": "03. Worksheets",
               "role": "worksheet_2up",
-              "optional": false
+              "optional": false,
+              "originalName": "imperative_2xA5_beidseitig.pdf"
             },
             {
               "path": "02. Unit 2 – This is my school/02. Station 1/03. Worksheets/09. Imperative – School Rules – Bilingual Short Practice – Key.pdf",
               "category": "03. Worksheets",
               "role": "key",
-              "optional": false
+              "optional": false,
+              "originalName": "imperative_2xA5_beidseitig_Loesungen.pdf"
             }
           ],
           "optional": false,
@@ -641,31 +673,36 @@ window.ETS_MATERIAL_CATALOG = {
               "path": "02. Unit 2 – This is my school/03. Station 2/03. Worksheets/01. My School Day – Listening.pdf",
               "category": "03. Worksheets",
               "role": "worksheet",
-              "optional": false
+              "optional": false,
+              "originalName": "5K. School subjects_worksheet.pdf"
             },
             {
               "path": "02. Unit 2 – This is my school/03. Station 2/03. Worksheets/01. My School Day – Listening – Key.pdf",
               "category": "03. Worksheets",
               "role": "key",
-              "optional": false
+              "optional": false,
+              "originalName": "5K_School_subjects_worksheet_answers.pdf"
             },
             {
               "path": "02. Unit 2 – This is my school/03. Station 2/03. Worksheets/01. My School Day – Listening.docx",
               "category": "03. Worksheets",
               "role": "editable",
-              "optional": false
+              "optional": false,
+              "originalName": "My_School_Day_Listening_Worksheet.docx"
             },
             {
               "path": "02. Unit 2 – This is my school/03. Station 2/01. Preps/My School Day – Transcript.webp",
               "category": "01. Preps",
               "role": "Preps",
-              "optional": false
+              "optional": false,
+              "originalName": "Text.webp"
             },
             {
               "path": "02. Unit 2 – This is my school/03. Station 2/04. Audio and Video/My School Day.mp3",
               "category": "04. Audio and Video",
               "role": "Audio and Video",
-              "optional": false
+              "optional": false,
+              "originalName": "My School.mp3"
             }
           ],
           "optional": false,
@@ -687,7 +724,8 @@ window.ETS_MATERIAL_CATALOG = {
               "path": "02. Unit 2 – This is my school/03. Station 2/03. Worksheets/02. School Subjects – Vocabulary Practice.pdf",
               "category": "03. Worksheets",
               "role": "worksheet",
-              "optional": false
+              "optional": false,
+              "originalName": "school_subjects_tasks1-3.pdf"
             }
           ],
           "optional": false,
@@ -709,7 +747,8 @@ window.ETS_MATERIAL_CATALOG = {
               "path": "02. Unit 2 – This is my school/03. Station 2/03. Worksheets/03. School Subjects – Reading Comprehension.pdf",
               "category": "03. Worksheets",
               "role": "worksheet",
-              "optional": false
+              "optional": false,
+              "originalName": "school_subjects_grade5 (1).pdf"
             }
           ],
           "optional": false,
@@ -731,13 +770,15 @@ window.ETS_MATERIAL_CATALOG = {
               "path": "02. Unit 2 – This is my school/03. Station 2/03. Worksheets/04. School Subjects – Reading and Vocabulary.pdf",
               "category": "03. Worksheets",
               "role": "worksheet",
-              "optional": false
+              "optional": false,
+              "originalName": "School Subjects Extra.pdf"
             },
             {
               "path": "02. Unit 2 – This is my school/03. Station 2/03. Worksheets/04. School Subjects – Reading and Vocabulary – Key.pdf",
               "category": "03. Worksheets",
               "role": "key",
-              "optional": false
+              "optional": false,
+              "originalName": "school_subjects_answer_key.pdf"
             }
           ],
           "optional": false,
@@ -759,7 +800,8 @@ window.ETS_MATERIAL_CATALOG = {
               "path": "02. Unit 2 – This is my school/03. Station 2/03. Worksheets/05. School Subjects – Matching.pdf",
               "category": "03. Worksheets",
               "role": "worksheet",
-              "optional": false
+              "optional": false,
+              "originalName": "connect_pairs_subjects.pdf"
             }
           ],
           "optional": false,
@@ -780,7 +822,8 @@ window.ETS_MATERIAL_CATALOG = {
               "path": "02. Unit 2 – This is my school/03. Station 2/03. Worksheets/06. School Subjects – Matching Bubbles.pdf",
               "category": "03. Worksheets",
               "role": "worksheet",
-              "optional": false
+              "optional": false,
+              "originalName": "connect_pairs_subjects (1).pdf"
             }
           ],
           "optional": false,
@@ -801,13 +844,15 @@ window.ETS_MATERIAL_CATALOG = {
               "path": "02. Unit 2 – This is my school/03. Station 2/03. Worksheets/07. School Subjects – Word Search.pdf",
               "category": "03. Worksheets",
               "role": "worksheet",
-              "optional": false
+              "optional": false,
+              "originalName": "word_search_subjects.pdf"
             },
             {
               "path": "02. Unit 2 – This is my school/03. Station 2/03. Worksheets/07. School Subjects – Word Search – Key.pdf",
               "category": "03. Worksheets",
               "role": "key",
-              "optional": false
+              "optional": false,
+              "originalName": "word_search_subjects_solution.pdf"
             }
           ],
           "optional": false,
@@ -828,7 +873,8 @@ window.ETS_MATERIAL_CATALOG = {
               "path": "02. Unit 2 – This is my school/03. Station 2/03. Worksheets/08. School Subjects – Vocabulary and Viewing.pdf",
               "category": "03. Worksheets",
               "role": "worksheet",
-              "optional": false
+              "optional": false,
+              "originalName": "School_Subjects_Comtinue.pdf"
             }
           ],
           "optional": false,
@@ -852,13 +898,15 @@ window.ETS_MATERIAL_CATALOG = {
               "path": "02. Unit 2 – This is my school/03. Station 2/03. Worksheets/09. To Be – Grammar and Vocabulary.pdf",
               "category": "03. Worksheets",
               "role": "worksheet",
-              "optional": false
+              "optional": false,
+              "originalName": "02. to_be_worksheet.pdf"
             },
             {
               "path": "02. Unit 2 – This is my school/03. Station 2/03. Worksheets/09. To Be – Grammar and Vocabulary – Key.pdf",
               "category": "03. Worksheets",
               "role": "key",
-              "optional": false
+              "optional": false,
+              "originalName": "02. to_be_solution.pdf"
             }
           ],
           "optional": false,
@@ -882,13 +930,15 @@ window.ETS_MATERIAL_CATALOG = {
               "path": "02. Unit 2 – This is my school/03. Station 2/03. Worksheets/10. School Timetable and Partner Interview.pdf",
               "category": "03. Worksheets",
               "role": "worksheet",
-              "optional": false
+              "optional": false,
+              "originalName": "revision.pdf"
             },
             {
               "path": "02. Unit 2 – This is my school/03. Station 2/03. Worksheets/10. School Timetable and Partner Interview – Key.pdf",
               "category": "03. Worksheets",
               "role": "key",
-              "optional": false
+              "optional": false,
+              "originalName": "revision_solution.pdf"
             }
           ],
           "optional": false,
@@ -913,13 +963,15 @@ window.ETS_MATERIAL_CATALOG = {
               "path": "02. Unit 2 – This is my school/03. Station 2/03. Worksheets/11. Days and School Subjects – Vocabulary and Practice.pdf",
               "category": "03. Worksheets",
               "role": "worksheet_2up",
-              "optional": false
+              "optional": false,
+              "originalName": "days_subjects_2xA5_beidseitig.pdf"
             },
             {
               "path": "02. Unit 2 – This is my school/03. Station 2/03. Worksheets/11. Days and School Subjects – Vocabulary and Practice – Key.pdf",
               "category": "03. Worksheets",
               "role": "key",
-              "optional": false
+              "optional": false,
+              "originalName": "days_subjects_2xA5_Loesungen.pdf"
             }
           ],
           "optional": false,
@@ -948,13 +1000,15 @@ window.ETS_MATERIAL_CATALOG = {
               "path": "02. Unit 2 – This is my school/04. Reading Corner/03. Worksheets/01. Find Someone Who – Can and Abilities – BW.pdf",
               "category": "03. Worksheets",
               "role": "worksheet_bw_2up",
-              "optional": false
+              "optional": false,
+              "originalName": "find_someone_who_2xA5 BW.pdf"
             },
             {
               "path": "02. Unit 2 – This is my school/04. Reading Corner/03. Worksheets/01. Find Someone Who – Can and Abilities – Colour.pdf",
               "category": "03. Worksheets",
               "role": "worksheet_colour_2up",
-              "optional": false
+              "optional": false,
+              "originalName": "find_someone_who_2xA5.pdf"
             }
           ],
           "optional": false,
@@ -979,13 +1033,15 @@ window.ETS_MATERIAL_CATALOG = {
               "path": "02. Unit 2 – This is my school/05. Mediation/03. Worksheets/01. A New School – Mediation.pdf",
               "category": "03. Worksheets",
               "role": "worksheet",
-              "optional": false
+              "optional": false,
+              "originalName": "A_new_school_Arbeitsblatt.pdf"
             },
             {
               "path": "02. Unit 2 – This is my school/05. Mediation/03. Worksheets/01. A New School – Mediation – Key.pdf",
               "category": "03. Worksheets",
               "role": "key",
-              "optional": false
+              "optional": false,
+              "originalName": "A_new_school_Loesungen.pdf"
             }
           ],
           "optional": false,
@@ -1010,13 +1066,15 @@ window.ETS_MATERIAL_CATALOG = {
               "path": "02. Unit 2 – This is my school/06. Film Corner/03. Worksheets/01. Making Friends – Viewing.pdf",
               "category": "03. Worksheets",
               "role": "worksheet_2up",
-              "optional": false
+              "optional": false,
+              "originalName": "making_friends_2xA5.pdf"
             },
             {
               "path": "02. Unit 2 – This is my school/06. Film Corner/03. Worksheets/01. Making Friends – Viewing – Key.webp",
               "category": "03. Worksheets",
               "role": "key",
-              "optional": false
+              "optional": false,
+              "originalName": "making_friends_Loesungen.webp"
             }
           ],
           "optional": false,
@@ -1040,13 +1098,15 @@ window.ETS_MATERIAL_CATALOG = {
               "path": "02. Unit 2 – This is my school/07. Checkpoint/03. Worksheets/01. Unit Revision – School Vocabulary and Grammar.pdf",
               "category": "03. Worksheets",
               "role": "worksheet",
-              "optional": false
+              "optional": false,
+              "originalName": "03.school_revision_worksheet.pdf"
             },
             {
               "path": "02. Unit 2 – This is my school/07. Checkpoint/03. Worksheets/01. Unit Revision – School Vocabulary and Grammar – Key.pdf",
               "category": "03. Worksheets",
               "role": "key",
-              "optional": false
+              "optional": false,
+              "originalName": "03.school_revision_solution.pdf"
             }
           ],
           "optional": false,
@@ -1072,13 +1132,15 @@ window.ETS_MATERIAL_CATALOG = {
               "path": "02. Unit 2 – This is my school/07. Checkpoint/03. Worksheets/02. Workbook – Checkpoint – pp. 30-31.webp",
               "category": "03. Worksheets",
               "role": "worksheet",
-              "optional": false
+              "optional": false,
+              "originalName": "01(2).webp"
             },
             {
               "path": "02. Unit 2 – This is my school/07. Checkpoint/03. Worksheets/02. Workbook – Step by Step – pp. 32-33.webp",
               "category": "03. Worksheets",
               "role": "worksheet_scaffolded",
-              "optional": false
+              "optional": false,
+              "originalName": "03.webp"
             }
           ],
           "optional": false,
@@ -1101,19 +1163,22 @@ window.ETS_MATERIAL_CATALOG = {
               "path": "02. Unit 2 – This is my school/08. Extra Activities/03. Worksheets/01. School Vocabulary – Bingo Cards.pdf",
               "category": "03. Worksheets",
               "role": "cards",
-              "optional": false
+              "optional": false,
+              "originalName": "bingo_cards_words.pdf"
             },
             {
               "path": "02. Unit 2 – This is my school/08. Extra Activities/03. Worksheets/01. School Vocabulary – Bingo Call List.pdf",
               "category": "03. Worksheets",
               "role": "call_list",
-              "optional": false
+              "optional": false,
+              "originalName": "bingo_calllist.pdf"
             },
             {
               "path": "02. Unit 2 – This is my school/08. Extra Activities/02. Images/School Vocabulary – Bingo Slides.zip",
               "category": "02. Images",
               "role": "Images",
-              "optional": false
+              "optional": false,
+              "originalName": "bingo_slides.zip"
             }
           ],
           "optional": false,
@@ -1136,13 +1201,15 @@ window.ETS_MATERIAL_CATALOG = {
               "path": "02. Unit 2 – This is my school/08. Extra Activities/03. Worksheets/02. The Secret Message – Detective Story.pdf",
               "category": "03. Worksheets",
               "role": "worksheet",
-              "optional": false
+              "optional": false,
+              "originalName": "EXTRA_detective.pdf"
             },
             {
               "path": "02. Unit 2 – This is my school/08. Extra Activities/03. Worksheets/02. The Secret Message – Detective Story – Key.pdf",
               "category": "03. Worksheets",
               "role": "key",
-              "optional": false
+              "optional": false,
+              "originalName": "EXTRA_detective_solution.pdf"
             }
           ],
           "optional": false,
@@ -1163,7 +1230,8 @@ window.ETS_MATERIAL_CATALOG = {
               "path": "02. Unit 2 – This is my school/08. Extra Activities/03. Worksheets/03. My Passport – A5.pdf",
               "category": "03. Worksheets",
               "role": "worksheet",
-              "optional": false
+              "optional": false,
+              "originalName": "my_passport_A5_2up.pdf"
             }
           ],
           "optional": false,
@@ -1186,13 +1254,15 @@ window.ETS_MATERIAL_CATALOG = {
               "path": "02. Unit 2 – This is my school/08. Extra Activities/03. Worksheets/04. School Vocabulary – Fast Finishers.pdf",
               "category": "03. Worksheets",
               "role": "worksheet",
-              "optional": false
+              "optional": false,
+              "originalName": "fastfinishers.pdf"
             },
             {
               "path": "02. Unit 2 – This is my school/08. Extra Activities/03. Worksheets/04. School Vocabulary – Fast Finishers – Key.pdf",
               "category": "03. Worksheets",
               "role": "key",
-              "optional": false
+              "optional": false,
+              "originalName": "fastfinishers_solution.pdf"
             }
           ],
           "optional": false,
@@ -1216,25 +1286,29 @@ window.ETS_MATERIAL_CATALOG = {
               "path": "02. Unit 2 – This is my school/08. Extra Activities/03. Worksheets/05. Christmas Cards – Writing Support and Cutouts.pdf",
               "category": "03. Worksheets",
               "role": "writing_support_and_cutouts",
-              "optional": false
+              "optional": false,
+              "originalName": "handout_wishes_cutouts.pdf"
             },
             {
               "path": "02. Unit 2 – This is my school/08. Extra Activities/03. Worksheets/05. Christmas Cards – Reindeer.pdf",
               "category": "03. Worksheets",
               "role": "card_template",
-              "optional": false
+              "optional": false,
+              "originalName": "rudolph_card_print.pdf"
             },
             {
               "path": "02. Unit 2 – This is my school/08. Extra Activities/03. Worksheets/05. Christmas Cards – Christmas Tree.pdf",
               "category": "03. Worksheets",
               "role": "card_template",
-              "optional": false
+              "optional": false,
+              "originalName": "tree_card_print.pdf"
             },
             {
               "path": "02. Unit 2 – This is my school/08. Extra Activities/03. Worksheets/05. Christmas Cards – Snowman.pdf",
               "category": "03. Worksheets",
               "role": "card_template",
-              "optional": false
+              "optional": false,
+              "originalName": "snowman_card_print.pdf"
             }
           ],
           "optional": false,
@@ -1258,19 +1332,22 @@ window.ETS_MATERIAL_CATALOG = {
               "path": "03. Unit 3 – My free time/01. Way In/03. Worksheets/01. My Free Time – Vocabulary Practice.pdf",
               "category": "03. Worksheets",
               "role": "worksheet",
-              "optional": false
+              "optional": false,
+              "originalName": "free_time_A4.pdf"
             },
             {
               "path": "03. Unit 3 – My free time/01. Way In/03. Worksheets/01. My Free Time – Vocabulary Practice – 2 per Page.pdf",
               "category": "03. Worksheets",
               "role": "worksheet_2up",
-              "optional": false
+              "optional": false,
+              "originalName": "free_time_2xA5.pdf"
             },
             {
               "path": "03. Unit 3 – My free time/01. Way In/03. Worksheets/01. My Free Time – Vocabulary Practice – Key.pdf",
               "category": "03. Worksheets",
               "role": "key",
-              "optional": false
+              "optional": false,
+              "originalName": "free_time_Loesungen.pdf"
             }
           ],
           "optional": false,
@@ -1294,13 +1371,15 @@ window.ETS_MATERIAL_CATALOG = {
               "path": "03. Unit 3 – My free time/01. Way In/03. Worksheets/02. My Free Time – Speaking Card.pdf",
               "category": "03. Worksheets",
               "role": "worksheet_2up",
-              "optional": false
+              "optional": false,
+              "originalName": "speaking_card_2xA5.pdf"
             },
             {
               "path": "03. Unit 3 – My free time/01. Way In/02. Images/My Free Time – Speaking Activity – Board.png",
               "category": "02. Images",
               "role": "Images",
-              "optional": false
+              "optional": false,
+              "originalName": "Talking About Free Time.png"
             }
           ],
           "optional": false,
@@ -1326,25 +1405,29 @@ window.ETS_MATERIAL_CATALOG = {
               "path": "03. Unit 3 – My free time/02. Station 1/03. Worksheets/01. At the Zoo – Reading and Listening.pdf",
               "category": "03. Worksheets",
               "role": "worksheet",
-              "optional": false
+              "optional": false,
+              "originalName": "zoo_Loesungen_beidseitig (1).pdf"
             },
             {
               "path": "03. Unit 3 – My free time/02. Station 1/03. Worksheets/01. At the Zoo – Reading and Listening – Key.pdf",
               "category": "03. Worksheets",
               "role": "key",
-              "optional": false
+              "optional": false,
+              "originalName": "zoo_Arbeitsblatt_beidseitig.pdf"
             },
             {
               "path": "03. Unit 3 – My free time/02. Station 1/03. Worksheets/01. At the Zoo – Reading Only.pdf",
               "category": "03. Worksheets",
               "role": "worksheet_reading_only",
-              "optional": false
+              "optional": false,
+              "originalName": "zoo_reading_A4.pdf"
             },
             {
               "path": "03. Unit 3 – My free time/02. Station 1/04. Audio and Video/At the Zoo – Ben’s Zoo Story.mp3",
               "category": "04. Audio and Video",
               "role": "Audio and Video",
-              "optional": false
+              "optional": false,
+              "originalName": "At the zoo.mp3"
             }
           ],
           "optional": false,
@@ -1375,13 +1458,15 @@ window.ETS_MATERIAL_CATALOG = {
               "path": "03. Unit 3 – My free time/02. Station 1/03. Worksheets/02. Animal Facts – Animal Profiles.pdf",
               "category": "03. Worksheets",
               "role": "worksheet",
-              "optional": false
+              "optional": false,
+              "originalName": "Animal_Facts_A4_Doppelseitig_2xA5.pdf"
             },
             {
               "path": "03. Unit 3 – My free time/02. Station 1/03. Worksheets/02. Animal Facts – Animal Profiles – Key.pdf",
               "category": "03. Worksheets",
               "role": "key",
-              "optional": false
+              "optional": false,
+              "originalName": "Animal_Facts_Loesungen_A4_Doppelseitig_2xA5.pdf"
             }
           ],
           "optional": false,
@@ -1404,7 +1489,8 @@ window.ETS_MATERIAL_CATALOG = {
               "path": "03. Unit 3 – My free time/02. Station 1/03. Worksheets/03. Workbook – Find the Names of the Animals.png",
               "category": "03. Worksheets",
               "role": "worksheet",
-              "optional": true
+              "optional": true,
+              "originalName": "02.png"
             }
           ],
           "optional": true,
@@ -1429,13 +1515,15 @@ window.ETS_MATERIAL_CATALOG = {
               "path": "03. Unit 3 – My free time/02. Station 1/03. Worksheets/04. At the Zoo – Listening and Crack the Code.pdf",
               "category": "03. Worksheets",
               "role": "worksheet_2up",
-              "optional": false
+              "optional": false,
+              "originalName": "At_the_Zoo_Arbeitsblatt_2xA5.pdf"
             },
             {
               "path": "03. Unit 3 – My free time/02. Station 1/03. Worksheets/04. At the Zoo – Listening and Crack the Code – Key.pdf",
               "category": "03. Worksheets",
               "role": "key",
-              "optional": false
+              "optional": false,
+              "originalName": "At_the_Zoo_Loesungen_2xA5.pdf"
             }
           ],
           "optional": false,
@@ -1462,25 +1550,29 @@ window.ETS_MATERIAL_CATALOG = {
               "path": "03. Unit 3 – My free time/02. Station 1/03. Worksheets/05. At the Zoo – Listening, Riddles and Simple Present.pdf",
               "category": "03. Worksheets",
               "role": "worksheet",
-              "optional": false
+              "optional": false,
+              "originalName": "zoo_v2_beidseitig.pdf"
             },
             {
               "path": "03. Unit 3 – My free time/02. Station 1/03. Worksheets/05. At the Zoo – Listening, Riddles and Simple Present – Key.pdf",
               "category": "03. Worksheets",
               "role": "key",
-              "optional": false
+              "optional": false,
+              "originalName": "zoo_v2_Loesungen.pdf"
             },
             {
               "path": "03. Unit 3 – My free time/02. Station 1/02. Images/Simple Present – Affirmative – Grammar Explanation.webp",
               "category": "02. Images",
               "role": "Images",
-              "optional": false
+              "optional": false,
+              "originalName": "01(3).webp"
             },
             {
               "path": "03. Unit 3 – My free time/02. Station 1/02. Images/Simple Present – I Like Chain – Speaking Activity.webp",
               "category": "02. Images",
               "role": "Images",
-              "optional": false
+              "optional": false,
+              "originalName": "02.webp"
             }
           ],
           "optional": false,
@@ -1504,7 +1596,8 @@ window.ETS_MATERIAL_CATALOG = {
               "path": "03. Unit 3 – My free time/02. Station 1/03. Worksheets/06. Workbook – Simple Present – Affirmative.webp",
               "category": "03. Worksheets",
               "role": "worksheet",
-              "optional": true
+              "optional": true,
+              "originalName": "03(1).webp"
             }
           ],
           "optional": true,
@@ -1529,19 +1622,22 @@ window.ETS_MATERIAL_CATALOG = {
               "path": "03. Unit 3 – My free time/08. Extra Activities/03. Worksheets/01. Zoo Animals – Word Search and Crossword.pdf",
               "category": "03. Worksheets",
               "role": "worksheet_2up",
-              "optional": false
+              "optional": false,
+              "originalName": "zoo_extras_2xA5.pdf"
             },
             {
               "path": "03. Unit 3 – My free time/08. Extra Activities/03. Worksheets/01. Zoo Animals – Word Search and Crossword – Key.pdf",
               "category": "03. Worksheets",
               "role": "key",
-              "optional": false
+              "optional": false,
+              "originalName": "zoo_extras_Loesungen.pdf"
             },
             {
               "path": "03. Unit 3 – My free time/08. Extra Activities/03. Worksheets/01. Zoo Animals – Word Search and Crossword – No Pictures.pdf",
               "category": "03. Worksheets",
               "role": "worksheet_2up_text_only",
-              "optional": false
+              "optional": false,
+              "originalName": "zoo_extras_2xA5.pdf"
             }
           ],
           "optional": false,
@@ -1565,7 +1661,8 @@ window.ETS_MATERIAL_CATALOG = {
               "path": "02. Unit 2 – This is my school/03. Station 2/03. Worksheets/12. My School Timetable.pdf",
               "category": "03. Worksheets",
               "role": "worksheet_2up",
-              "optional": false
+              "optional": false,
+              "originalName": "My_school_timetable_2xA5.pdf"
             }
           ],
           "optional": false,
@@ -1589,19 +1686,22 @@ window.ETS_MATERIAL_CATALOG = {
               "path": "02. Unit 2 – This is my school/03. Station 2/03. Worksheets/13. Days and School Subjects – Vocabulary Test.pdf",
               "category": "03. Worksheets",
               "role": "test_2up",
-              "optional": false
+              "optional": false,
+              "originalName": "vocab_test_26_Varianten_2xA5.pdf"
             },
             {
               "path": "02. Unit 2 – This is my school/03. Station 2/03. Worksheets/13. Days and School Subjects – Vocabulary Test – Key.pdf",
               "category": "03. Worksheets",
               "role": "key",
-              "optional": false
+              "optional": false,
+              "originalName": "vocab_test_26_Varianten_Loesungen.pdf"
             },
             {
               "path": "02. Unit 2 – This is my school/03. Station 2/03. Worksheets/13. Days and School Subjects – Vocabulary Test – Assessment Criteria.pdf",
               "category": "03. Worksheets",
               "role": "assessment_criteria",
-              "optional": false
+              "optional": false,
+              "originalName": "Bewertung_Legende_A5.pdf"
             }
           ],
           "optional": false,
@@ -1625,7 +1725,8 @@ window.ETS_MATERIAL_CATALOG = {
               "path": "02. Unit 2 – This is my school/03. Station 2/03. Worksheets/14. At Break – Reading Assessment.pdf",
               "category": "03. Worksheets",
               "role": "reading_assessment",
-              "optional": false
+              "optional": false,
+              "originalName": "Lesekontrolle.pdf"
             }
           ],
           "optional": false,
@@ -1654,13 +1755,15 @@ window.ETS_MATERIAL_CATALOG = {
               "path": "02. Unit 2 – This is my school/03. Station 2/03. Worksheets/15. To Be – Questions, Negatives and School Vocabulary.pdf",
               "category": "03. Worksheets",
               "role": "worksheet",
-              "optional": false
+              "optional": false,
+              "originalName": "Schule_to_be_beidseitig.pdf"
             },
             {
               "path": "02. Unit 2 – This is my school/03. Station 2/03. Worksheets/15. To Be – Questions, Negatives and School Vocabulary – Key.pdf",
               "category": "03. Worksheets",
               "role": "key",
-              "optional": false
+              "optional": false,
+              "originalName": "Schule_to_be_Loesungen.pdf"
             }
           ],
           "optional": false,
@@ -1685,19 +1788,22 @@ window.ETS_MATERIAL_CATALOG = {
               "path": "02. Unit 2 – This is my school/08. Extra Activities/03. Worksheets/06. Christmas Cards – 3D Card Template.pdf",
               "category": "03. Worksheets",
               "role": "card_template",
-              "optional": false
+              "optional": false,
+              "originalName": "handout1_card.pdf"
             },
             {
               "path": "02. Unit 2 – This is my school/08. Extra Activities/03. Worksheets/06. Christmas Cards – 3D Figures and Wishes.pdf",
               "category": "03. Worksheets",
               "role": "cutouts_and_writing_support",
-              "optional": false
+              "optional": false,
+              "originalName": "handout2_figures_wishes.pdf"
             },
             {
               "path": "02. Unit 2 – This is my school/08. Extra Activities/02. Images/06. Christmas Cards – 3D Card Instructions.png",
               "category": "02. Images",
               "role": "Images",
-              "optional": false
+              "optional": false,
+              "originalName": "Download.png"
             }
           ],
           "optional": false,
@@ -1722,7 +1828,8 @@ window.ETS_MATERIAL_CATALOG = {
               "path": "01. Unit 1 – I'm from Greenwich/03. Station 2/03. Worksheets/02. Rooms and Furniture – Picture Practice.pdf",
               "category": "03. Worksheets",
               "role": "worksheet",
-              "optional": false
+              "optional": false,
+              "originalName": "01. 5K Worksheet. Rooms.pdf"
             }
           ],
           "optional": false,
@@ -1748,7 +1855,8 @@ window.ETS_MATERIAL_CATALOG = {
               "path": "01. Unit 1 – I'm from Greenwich/03. Station 2/03. Worksheets/03. Rooms and Furniture – My House Reading.pdf",
               "category": "03. Worksheets",
               "role": "worksheet",
-              "optional": false
+              "optional": false,
+              "originalName": "5K Worksheet. Rooms v2.pdf"
             }
           ],
           "optional": false,
@@ -1766,7 +1874,8 @@ window.ETS_MATERIAL_CATALOG = {
               "path": "01. Unit 1 – I'm from Greenwich/03. Station 2/02. Images/Prepositions of Place – Wimmelbild.png",
               "category": "02. Images",
               "role": "Images",
-              "optional": false
+              "optional": false,
+              "originalName": "Wimmelbild_school_things_prepositions.png"
             }
           ],
           "links": [],
@@ -1783,7 +1892,8 @@ window.ETS_MATERIAL_CATALOG = {
               "path": "02. Unit 2 – This is my school/03. Station 2/02. Images/Guess the Subject.pptx",
               "category": "02. Images",
               "role": "Images",
-              "optional": false
+              "optional": false,
+              "originalName": "Guess the Subject.pptx"
             }
           ],
           "links": [],
@@ -1800,7 +1910,8 @@ window.ETS_MATERIAL_CATALOG = {
               "path": "02. Unit 2 – This is my school/03. Station 2/04. Audio and Video/School Timetable – Listening.mp3",
               "category": "04. Audio and Video",
               "role": "Audio and Video",
-              "optional": false
+              "optional": false,
+              "originalName": "school_dialogues_numbered.mp3"
             }
           ],
           "links": [],
@@ -1817,7 +1928,8 @@ window.ETS_MATERIAL_CATALOG = {
               "path": "02. Unit 2 – This is my school/03. Station 2/02. Images/School Timetable – Listening – Task.png",
               "category": "02. Images",
               "role": "Images",
-              "optional": false
+              "optional": false,
+              "originalName": "listening_school_timetable.png"
             }
           ],
           "links": [],
@@ -1834,7 +1946,8 @@ window.ETS_MATERIAL_CATALOG = {
               "path": "02. Unit 2 – This is my school/01. Way In/02. Images/School Vocabulary – Picture Quiz.png",
               "category": "02. Images",
               "role": "Images",
-              "optional": false
+              "optional": false,
+              "originalName": "school_vocab_3x3.png"
             }
           ],
           "links": [],
@@ -1851,7 +1964,8 @@ window.ETS_MATERIAL_CATALOG = {
               "path": "02. Unit 2 – This is my school/01. Way In/02. Images/School Vocabulary – Picture Quiz – Key.png",
               "category": "02. Images",
               "role": "Images",
-              "optional": false
+              "optional": false,
+              "originalName": "02.png"
             }
           ],
           "links": [],
@@ -1868,7 +1982,8 @@ window.ETS_MATERIAL_CATALOG = {
               "path": "03. Unit 3 – My free time/02. Station 1/02. Images/Animals – Numbers and Age – Speaking Practice.webp",
               "category": "02. Images",
               "role": "Images",
-              "optional": false
+              "optional": false,
+              "originalName": "06.webp"
             }
           ],
           "links": [],
@@ -1885,7 +2000,8 @@ window.ETS_MATERIAL_CATALOG = {
               "path": "03. Unit 3 – My free time/02. Station 1/02. Images/Simple Present – Negative – Grammar Explanation.webp",
               "category": "02. Images",
               "role": "Images",
-              "optional": false
+              "optional": false,
+              "originalName": "02(1).webp"
             }
           ],
           "links": [],
