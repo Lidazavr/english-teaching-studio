@@ -1,6 +1,6 @@
 'use strict';
 (() => {
-const $=id=>document.getElementById(id), data=window.ETS_MATERIAL_CATALOG||{books:[]}, matcher=window.ETS_CATALOG_MATCHER;
+const $=id=>document.getElementById(id), data=window.ETS_MATERIAL_CATALOG||{books:[]}, matcher=window.ETS_CATALOG_MATCHER, folderMemory=window.ETS_FOLDER_MEMORY;
 const el=(tag,cls,value)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(value!==undefined)e.textContent=value;return e;};
 const button=(txt,fn,cls='btn')=>{const b=el('button',cls,txt);b.type='button';b.onclick=fn;return b;};
 const sort=new Intl.Collator('en',{numeric:true,sensitivity:'base'});
@@ -11,6 +11,7 @@ const linksLabel=p=>p.replace(/\.html$/,'').replaceAll('-',' ').replace(/\b\w/g,
 const safeLink=p=>/^[\w-]+\.html$/.test(p)&&p!=='material-catalog.html';
 const requested=Number(new URLSearchParams(location.search).get('grade'));let grade=[5,6,7,8,9].includes(requested)?requested:5, book=null, handle=null, files=null, connectedGrade=null, noticeTimer, previewURL=null, selectedPath='', generation=0, pendingConnect=false;
 let scope=null,matchPlan=null,scanPromise=null,scanVersion=0,scanInfo='';
+let permissionState='none', memoryState='none', folderAction=0, restoring=true;
 const categories=['01. Preps','02. Images','03. Worksheets','04. Audio and Video'];
 const VIEW_KEY='ets-catalog-view-v1';
 let viewMode='list';
@@ -22,9 +23,51 @@ function option(value,label){const o=el('option','',label);o.value=value;return 
 function showMessage(msg){$('notice').textContent=msg;$('notice').hidden=false;clearTimeout(noticeTimer);noticeTimer=setTimeout(()=>$('notice').hidden=true,3500);}
 async function copyPath(path){const v=displayPath(path);try{await navigator.clipboard.writeText(v);showMessage('Path copied.');}catch{const t=el('textarea');t.value=v;t.style.position='fixed';t.style.opacity='0';document.body.append(t);t.select();const ok=document.execCommand('copy');t.remove();showMessage(ok?'Path copied.':'Copy unavailable. The path is displayed in the catalogue.');}}
 function setOptions(select, list){const prev=select.value;select.replaceChildren(...list.map(([v,t])=>option(v,t)));if(list.some(([v])=>String(v)===prev))select.value=prev;}
-function disconnect(){invalidateScan();clearIndex();generation++;handle=null;files=null;connectedGrade=null;$('folderInput').value='';updateConnection();}
+async function disconnect(){folderAction++;restoring=false;invalidateScan();clearIndex();generation++;handle=null;files=null;connectedGrade=null;permissionState='none';memoryState='none';$('folderInput').value='';updateConnection();try{await folderMemory?.forget();}catch{showMessage('Disconnected, but the saved folder could not be removed from browser storage.');}}
 function rootName(){return handle?.name||files?.name||'';}
-function updateConnection(){const ready=!!(handle||files);$('connect').textContent=ready?'Change folder':'Choose folder';$('disconnect').hidden=!ready;$('scanFiles').hidden=!ready||!book;$('scanFiles').disabled=!!scanPromise;$('diskstate').classList.toggle('ready',Boolean(ready));$('diskstate').textContent=ready?`Connected: ${rootName()}. Access is read-only.`:'No folder connected. You can still search and copy file paths.';$('scanStatus').textContent=ready?scanInfo:'';if(!ready||!book)$('scopePanel').hidden=true;}
+function updateConnection(){
+ const selected=!!(handle||files),ready=!!files||!!handle&&permissionState==='granted';
+ $('connect').textContent=selected?'Change folder':'Choose folder';$('connect').disabled=restoring||pendingConnect;
+ $('allowFolder').hidden=!handle||ready||restoring;$('allowFolder').disabled=pendingConnect;
+ $('disconnect').hidden=!selected;$('scanFiles').hidden=!ready||!book;$('scanFiles').disabled=!!scanPromise;
+ $('diskstate').classList.toggle('ready',ready);
+ if(restoring&&!selected)$('diskstate').textContent='Checking for a saved folder…';
+ else if(ready)$('diskstate').textContent=`Connected: ${rootName()}. ${memoryState==='saved'?'Folder remembered in this browser. ':memoryState==='unavailable'?'Folder cannot be remembered in this browser. ':''}Access is read-only.`;
+ else if(handle)$('diskstate').textContent=`Saved folder: ${rootName()}. Allow read access to reconnect.`;
+ else $('diskstate').textContent='No folder connected. You can still search and copy file paths.';
+ $('scanStatus').textContent=selected?scanInfo:'';if(!ready||!book)$('scopePanel').hidden=true;
+}
+function adoptHandle(h,state,stored){
+ invalidateScan();clearIndex();generation++;handle=h;files=null;connectedGrade=grade;permissionState=state;memoryState=stored;updateConnection();
+}
+async function rememberHandle(h,token){
+ try{if(!folderMemory)throw new Error('Folder memory unavailable');await folderMemory.save(h);if(token===folderAction&&handle===h){memoryState='saved';updateConnection();}}
+ catch{if(token===folderAction&&handle===h){memoryState='unavailable';updateConnection();showMessage('Folder connected, but this browser could not remember it for next time.');}}
+}
+async function restoreFolder(){
+ const token=folderAction;
+ try{
+  const h=await folderMemory?.get();if(token!==folderAction)return;
+  if(!h||h.kind!=='directory')return;
+  const state=typeof h.queryPermission==='function'?await h.queryPermission({mode:'read'}):'prompt';
+  if(token!==folderAction)return;
+  adoptHandle(h,state,'saved');
+ }catch{if(token===folderAction)memoryState='unavailable';}
+ finally{if(token===folderAction){restoring=false;updateConnection();if(isReady()&&book)scanForGrade();}}
+}
+async function allowSavedFolder(){
+ if(!handle||pendingConnect)return false;
+ const h=handle,token=folderAction;pendingConnect=true;updateConnection();
+ try{
+  // Called directly from a click, while the browser still grants user activation.
+  const state=typeof h.requestPermission==='function'?await h.requestPermission({mode:'read'}):'granted';
+  if(token!==folderAction||handle!==h)return false;
+  permissionState=state;updateConnection();
+  if(state!=='granted'){showMessage('Read access was not granted. You can allow access later or change folder.');return false;}
+  invalidateScan();clearIndex();connectedGrade=grade;updateConnection();if(book)await scanForGrade();return true;
+ }catch(e){if(token===folderAction&&handle===h){permissionState='prompt';updateConnection();showMessage('Could not reconnect. Check the browser permission or change folder.');}return false;}
+ finally{pendingConnect=false;updateConnection();}
+}
 function changeGrade(n){if(n!==grade){invalidateScan();generation++;grade=n;connectedGrade=(handle||files)?grade:null;}book=data.books.find(b=>b.grade===grade)||null;const u=new URL(location.href);u.searchParams.set('grade',grade);history.replaceState(null,'',u);$('home').href='index.html#'+grade;$('bookline').textContent=(book?.textbook||'Class catalogue')+' · Klasse '+grade;$('grades').replaceChildren(...[5,6,7,8,9].map(g=>{const b=button('Klasse '+g,()=>changeGrade(g),'grade');b.setAttribute('aria-pressed',String(g===grade));return b;}));$('unit').value='';$('section').value='';$('category').value='';$('search').value='';setOptions($('unit'),[['','All units'],...(book?.units||[]).map(u=>[u.number,(u.number===0?u.title:`Unit ${u.number} · ${u.title}`)])]);updateSections();updateConnection();render();if(book&&isReady())scanForGrade();}
 function updateSections(){const selected=$('unit').value,all=book?.units||[];const ss=selected===''?[...new Map(all.flatMap(u=>u.sections).map(s=>[s.name,s])).values()].sort((a,b)=>sort.compare(a.name,b.name)):(all.find(u=>u.number===Number(selected))?.sections||[]);setOptions($('section'),[['','All sections'],...ss.map(s=>[s.name,s.name])]);}
 function fileCategoryMatch(c,cat){return !cat||(cat==='Online'?c.links.length:c.files.some(f=>f.category===cat));}
@@ -56,8 +99,27 @@ if(c.description)card.append(el('p','hint',c.description));if(c.textbookReferenc
 if(c.files.length){const pri=c.files.find(f=>f.category==='03. Worksheets')||c.files[0];const path=el('p','path',folderOf(pri.path));card.append(path);const actions=el('div','entryActions');actions.append(button('Preview',()=>preview(pri.path)),button('Copy folder',()=>copyPath(actualPath(pri.path).split('/').slice(0,-1).join('/'))));card.append(actions);
 const details=el('details');const sum=el('summary','',`${c.files.length} ${c.files.length===1?'file':'files'}`);details.append(sum);const fl=el('div','fileList');for(const f of c.files){const row=el('div','fileRow'),title=el('div','fileName',nameOf(f.path));title.append(el('small','',fileKind(f)+(f.role==='key'?' · Answer key':'')));const a=el('div','fileActions');a.append(button('Open',()=>preview(f.path)),button('Copy',()=>copyPath(actualPath(f.path))));row.append(title,a);fl.append(row);}details.append(fl);card.append(details);}
 if(c.links?.length){const links=el('div','entryActions');for(const link of [...new Set(c.links)].filter(safeLink)){const a=el('a','btn',c.files.length?linksLabel(link)+' ↗':'Open online ↗');a.href=link;links.append(a);}card.append(links);}return card;}
-async function connect(){if(!book){showMessage('No catalogue is available for this class yet.');return;}if(pendingConnect)return;pendingConnect=true;const g=grade;try{if(typeof window.showDirectoryPicker==='function'){const h=await window.showDirectoryPicker({mode:'read'});if(g!==grade)return;invalidateScan();clearIndex();handle=h;files=null;connectedGrade=g;generation++;updateConnection();showMessage('Folder connected. Finding class materials…');scanForGrade();}else{$('folderInput').click();}}catch(e){if(e.name!=='AbortError'){showMessage('Folder access unavailable. Try selecting a folder using the alternative picker.');$('folderInput').click();}}finally{pendingConnect=false;}}
-$('folderInput').addEventListener('change',()=>{const entries=Array.from($('folderInput').files||[]);if(!entries.length)return;const map=new Map();const n=entries[0].webkitRelativePath.split('/')[0];for(const f of entries){const rel=f.webkitRelativePath.split('/').slice(1).join('/');map.set(rel,f);}invalidateScan();clearIndex();files={name:n,map};handle=null;connectedGrade=grade;generation++;updateConnection();showMessage('Folder connected. Finding class materials…');scanForGrade();});
+async function connect(){
+ if(!book){showMessage('No catalogue is available for this class yet.');return;}if(pendingConnect||restoring)return;
+ pendingConnect=true;const token=++folderAction;restoring=false;updateConnection();
+ try{
+  if(typeof window.showDirectoryPicker==='function'){
+   const opts={mode:'read',id:'ets-teaching-materials'};
+   const h=await window.showDirectoryPicker(opts);if(token!==folderAction)return;
+   adoptHandle(h,'granted','saving');showMessage('Folder connected. Finding class materials…');
+   const saving=rememberHandle(h,token);if(book)scanForGrade();await saving;
+  }else {$('folderInput').click();}
+ }catch(e){if(e.name!=='AbortError'&&token===folderAction){showMessage('Folder access unavailable. Try selecting a folder using the alternative picker.');$('folderInput').click();}}
+ finally{pendingConnect=false;updateConnection();}
+}
+$('folderInput').addEventListener('change',()=>{
+ const entries=Array.from($('folderInput').files||[]);if(!entries.length)return;folderAction++;restoring=false;
+ const map=new Map(),n=entries[0].webkitRelativePath.split('/')[0];
+ for(const f of entries){const rel=f.webkitRelativePath.split('/').slice(1).join('/');map.set(rel,f);}
+ invalidateScan();clearIndex();files={name:n,map};handle=null;connectedGrade=grade;generation++;permissionState='granted';memoryState='unavailable';
+ updateConnection();folderMemory?.forget().catch(()=>showMessage('Old saved folder could not be removed.'));
+ showMessage('Folder connected for this session. This folder picker cannot remember access.');if(book)scanForGrade();
+});
 // Resolve only inside the teacher-selected class directory. Never upload local files.
 let diskIndex=null,indexPromise=null;
 const normalizedName=s=>norm(s).replace(/^\s*0+(?=\d)/,'').replace(/[\p{P}\p{Z}\s_]+/gu,'');
@@ -70,9 +132,9 @@ function remember(path,actual){const m=readMappings();m[path]=actual;try{localSt
 function clearMapping(path){const m=readMappings();delete m[path];try{localStorage.setItem(mappingKey(),JSON.stringify(m));}catch{}}
 function actualPath(path){return matchPlan?.matches.get(path)||path;}
 function clearIndex(){diskIndex=null;indexPromise=null;}
-function isReady(){return connectedGrade===grade&&!!(handle||files);}
+function isReady(){return connectedGrade===grade&&(!!files||!!handle&&permissionState==='granted');}
 async function readFileAt(path){if(!isReady())throw new Error('Choose the class folder first.');if(files){const f=files.map.get(path);if(f)return f;throw new Error('File not found in the selected folder.');}let dir=handle;const parts=path.split('/');for(const part of parts.slice(0,-1)){dir=await dir.getDirectoryHandle(part);}return (await dir.getFileHandle(parts.at(-1))).getFile();}
-async function ensurePermission(){if(!isReady())throw new Error('Choose the class folder first.');if(handle?.queryPermission&&await handle.queryPermission({mode:'read'})!=='granted'){const permission=await handle.requestPermission({mode:'read'});if(permission!=='granted')throw new Error('Read permission was not granted.');}}
+async function ensurePermission(){if(!isReady())throw new Error(handle?'Allow read access to the saved folder first.':'Choose the class folder first.');const h=handle;if(h?.queryPermission){const state=await h.queryPermission({mode:'read'});if(h!==handle)throw new Error('The connected folder changed.');if(state!=='granted'){permissionState=state;clearIndex();matchPlan=null;updateConnection();throw new Error('Allow read access to the saved folder to continue.');}}}
 async function getIndex(){if(diskIndex)return diskIndex;if(indexPromise)return indexPromise;const root=handle, selectedFiles=files;if(!root&&!selectedFiles)throw new Error('No folder connected.');const work=(async()=>{const result=[];if(selectedFiles){for(const [path] of selectedFiles.map)result.push(path);}else{let count=0;async function walk(dir,prefix,depth){if(depth>14)return;for await(const h of dir.values()){if(++count>30000)throw new Error('The selected folder is too large. Choose your teaching-materials folder, not the whole drive.');const p=prefix?prefix+'/'+h.name:h.name;if(h.kind==='file')result.push(p);else if(h.kind==='directory')await walk(h,p,depth+1);}}await walk(root,'',0);}if(handle!==root||files!==selectedFiles)throw new Error('The connected folder changed.');diskIndex=result;return result;})();indexPromise=work;try{return await work;}finally{if(indexPromise===work)indexPromise=null;}}
 function scopeKey(){return 'ets-catalog-scope-v2:'+grade+':'+rootName();}
 function getSavedScope(){try{return localStorage.getItem(scopeKey());}catch{return null;}}
@@ -87,10 +149,10 @@ async function resolveLocal(path){await ensurePermission();if(!matchPlan){await 
 function chooseCandidates(path,list,token,suggested=[]){const body=$('previewBody');body.append(el('p','','No unambiguous match for this file. Select the corresponding file once; catalogue links are remembered in this browser.'));const control=el('div','candidateControls'),search=el('input');search.type='search';search.placeholder='Search local filenames…';search.setAttribute('aria-label','Search local files');const options=el('div','candidateList');const expected=matcher.folderContext(path,book);const compatible=p=>matcher.ext(p)===matcher.ext(path);const actualCtx=p=>matcher.folderContext(matcher.relative(p,scope||''),book);const same=list.filter(p=>compatible(p)&&matcher.completeContext(actualCtx(p),expected));const ranked=[...new Set([...suggested,...same])], all=list.filter(compatible).sort(sort.compare);let showAll=false;
 const toggle=button('Show all compatible files',()=>{showAll=!showAll;toggle.textContent=showAll?'Show suggested files':'Show all compatible files';draw();});
 function draw(){const q=norm(search.value).trim().split(/\s+/).filter(Boolean);let choices=q.length?all.filter(p=>q.every(t=>norm(p).includes(t))):showAll?all:ranked;options.replaceChildren(el('p','hint',choices.length?`${choices.length} possible files · select the correct one`:'No suggested file found. Try a filename search or show all compatible files in this class.'));for(const p of choices.slice(0,60)){const row=el('div','candidateRow'),label=el('div','candidateName',nameOf(p));label.append(el('small','',folderOf(p)));const pick=button('Link file',async()=>{pick.disabled=true;try{const file=await readFileAt(p);if(token!==generation||!$('preview').open)return;const saved=remember(path,p);const localList=await getIndex();if(token!==generation||!$('preview').open)return;setPlan(localList);showMessage(saved?'File linked. The catalogue will remember it.':'File opened, but browser storage is unavailable.');renderFile(path,file,p,token);}catch(e){pick.disabled=false;showMessage('Could not read the selected file. Reconnect the folder and try again.');}});row.append(label,pick);options.append(row);}if(choices.length>60)options.append(el('p','hint','Narrow your search to see more results.'));}
-search.oninput=draw;control.append(search,toggle,options);body.append(control,button('Rescan folder',async()=>{invalidateScan();clearIndex();await scanForGrade(true);preview(path);}),button('Reconnect folder',async()=>{$('preview').close();await connect();}));draw();}
+search.oninput=draw;control.append(search,toggle,options);body.append(control,button('Rescan folder',async()=>{invalidateScan();clearIndex();await scanForGrade(true);preview(path);}),button('Change folder',async()=>{$('preview').close();await connect();}));draw();}
 function renderFile(path,file,actual,token){if(token!==generation||!$('preview').open)return;resetPreview();const body=$('previewBody');body.append(el('p','hint',displayPath(actual)));$('copyPreview').onclick=()=>copyPath(actual);if(actual!==path)body.append(el('p','linkedNote','Matched file · '+nameOf(actual)));const ext=extOf(file.name);const mime={pdf:'application/pdf',png:'image/png',jpg:'image/jpeg',jpeg:'image/jpeg',webp:'image/webp',gif:'image/gif',mp3:'audio/mpeg',wav:'audio/wav',ogg:'audio/ogg',m4a:'audio/mp4',mp4:'video/mp4',webm:'video/webm'}[ext];previewURL=URL.createObjectURL(mime&&file.type!==mime?new Blob([file],{type:mime}):file);let e;if(ext==='pdf'){e=el('iframe');e.title='Local PDF preview';e.src=previewURL+'#page=1&toolbar=1';}else if(mime?.startsWith('image/')){e=el('img');e.alt=nameOf(actual);e.src=previewURL;}else if(mime?.startsWith('audio/')||mime?.startsWith('video/')){e=el(mime.startsWith('audio/')?'audio':'video');e.controls=true;e.src=previewURL;}else{e=el('p','','This file type cannot be previewed in the browser. Open it from the local folder, or save a copy.');}body.append(e,button('Choose a different file',()=>preview(path,true)));if(readMappings()[path])body.append(button('Forget saved link',()=>{clearMapping(path);invalidateScan();scanForGrade().then(()=>preview(path));}));const a=$('downloadPreview');a.href=previewURL;a.download=file.name;a.hidden=false;}
 function resetPreview(){if(previewURL){URL.revokeObjectURL(previewURL);previewURL=null;}$('previewBody').replaceChildren();$('downloadPreview').removeAttribute('href');$('downloadPreview').hidden=true;}
-async function preview(path,forceChoose=false){selectedPath=path;const token=++generation;resetPreview();$('previewTitle').textContent=nameOf(path);$('previewBody').append(el('p','hint',displayPath(actualPath(path))));$('copyPreview').onclick=()=>copyPath(actualPath(path));if(!$('preview').open)$('preview').showModal();if(!isReady()){$('previewBody').append(el('p','','Connect your teaching-materials folder to see the file. The catalogue itself contains no worksheet or audio files.'),button('Choose class folder',async()=>{$('preview').close();await connect();}));return;}
-const loading=el('p','hint','Finding local file…');$('previewBody').append(loading);try{if(forceChoose&&!matchPlan)await scanForGrade();const result=forceChoose?(await ensurePermission(),{candidates:matchPlan?.paths||[],suggested:matchPlan?.proposals.get(path)?.map(x=>x[0])||[]}):await resolveLocal(path);if(token!==generation||!$('preview').open)return;loading.remove();if(result.file){renderFile(path,result.file,result.actual,token);}else chooseCandidates(path,result.candidates,token,result.suggested);}catch(e){if(token!==generation||!$('preview').open)return;loading.remove();$('previewBody').append(el('p','',e.message||'Could not open this file.'),button('Reconnect folder',async()=>{$('preview').close();await connect();}));}}
-$('viewList').onclick=()=>setView('list');$('viewCards').onclick=()=>setView('cards');$('closePreview').onclick=()=>$('preview').close();$('preview').addEventListener('close',()=>{generation++;resetPreview();});$('connect').onclick=connect;$('disconnect').onclick=disconnect;$('unit').onchange=()=>{updateSections();render();};$('section').onchange=render;$('category').onchange=render;$('search').oninput=render;$('reset').onclick=()=>{$('unit').value='';$('section').value='';$('category').value='';$('search').value='';updateSections();render();};changeGrade(grade);
+async function preview(path,forceChoose=false){selectedPath=path;const token=++generation;resetPreview();$('previewTitle').textContent=nameOf(path);$('previewBody').append(el('p','hint',displayPath(actualPath(path))));$('copyPreview').onclick=()=>copyPath(actualPath(path));if(!$('preview').open)$('preview').showModal();if(!isReady()){if(restoring){$('previewBody').append(el('p','hint','Still checking the saved folder. Close this preview and try again in a moment.'));return;}if(handle){$('previewBody').append(el('p','', 'Your folder is remembered. Allow read access to open this file.'),button('Allow access',async()=>{if(await allowSavedFolder()){ $('preview').close();await preview(path);}}));}else{$('previewBody').append(el('p','','Connect your teaching-materials folder to see the file. The catalogue itself contains no worksheet or audio files.'),button('Choose folder',async()=>{$('preview').close();await connect();}));}return;}
+const loading=el('p','hint','Finding local file…');$('previewBody').append(loading);try{if(forceChoose&&!matchPlan)await scanForGrade();const result=forceChoose?(await ensurePermission(),{candidates:matchPlan?.paths||[],suggested:matchPlan?.proposals.get(path)?.map(x=>x[0])||[]}):await resolveLocal(path);if(token!==generation||!$('preview').open)return;loading.remove();if(result.file){renderFile(path,result.file,result.actual,token);}else chooseCandidates(path,result.candidates,token,result.suggested);}catch(e){if(token!==generation||!$('preview').open)return;loading.remove();if(handle&&(e.name==='NotAllowedError'||e.name==='SecurityError')){permissionState='prompt';clearIndex();matchPlan=null;updateConnection();}$('previewBody').append(el('p','',e.message||'Could not open this file.'));if(handle&&permissionState!=='granted')$('previewBody').append(button('Allow access',async()=>{if(await allowSavedFolder()){$('preview').close();await preview(path);}}));else $('previewBody').append(button('Change folder',async()=>{$('preview').close();await connect();}));}}
+$('viewList').onclick=()=>setView('list');$('viewCards').onclick=()=>setView('cards');$('closePreview').onclick=()=>$('preview').close();$('preview').addEventListener('close',()=>{generation++;resetPreview();});$('connect').onclick=connect;$('allowFolder').onclick=allowSavedFolder;$('disconnect').onclick=disconnect;$('unit').onchange=()=>{updateSections();render();};$('section').onchange=render;$('category').onchange=render;$('search').oninput=render;$('reset').onclick=()=>{$('unit').value='';$('section').value='';$('category').value='';$('search').value='';updateSections();render();};changeGrade(grade);restoreFolder();
 })();
