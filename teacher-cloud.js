@@ -1,6 +1,6 @@
 'use strict';
 (() => {
- const config=window.ETS_TEACHER_CLOUD_CONFIG, isTeacher=s=>!!s&&s.user?.id===config.TEACHER_ID, TABLE='ets_unit_sequences';
+ const config=window.ETS_TEACHER_CLOUD_CONFIG, isTeacher=s=>!!s&&s.user?.id===config.TEACHER_ID, TABLE='ets_unit_sequences', CHECKLIST='ets_unit_checklist';
  const assert=r=>{if(r.error)throw r.error;return r.data;};
  let client,session=null,listener=null;
  const notify=s=>{session=isTeacher(s)?s:null;listener?.(session,s&&!session?'This account is not authorized for Teacher Workspace.':'');};
@@ -27,5 +27,21 @@
   if(!result)throw Error('This unit was changed in another tab or device. Export this draft first, reload and review before replacing it.');
   return result;
  }
- window.ETS_TEACHER_CLOUD={start,signIn,signOut,list,save};
+ async function listChecklist(){
+  const owner=authorized(), entries=[];let offset=0;
+  while(true){
+   const page=assert(await client.from(CHECKLIST).select('unit_id,section_id,item_id').eq('owner_id',owner).order('unit_id',{ascending:true}).order('item_id',{ascending:true}).range(offset,offset+499))||[];
+   if(!page.length)break;entries.push(...page);offset+=page.length;
+  }
+  return entries;
+ }
+ async function setChecklist(unit_id,section_id,item_id,checked){
+  const owner=authorized();
+  if(checked)assert(await client.from(CHECKLIST).upsert({owner_id:owner,unit_id,section_id,item_id},{onConflict:'owner_id,unit_id,item_id',ignoreDuplicates:true}));
+  else assert(await client.from(CHECKLIST).delete().eq('owner_id',owner).eq('unit_id',unit_id).eq('section_id',section_id).eq('item_id',item_id));
+ }
+ async function resetChecklist(unit_id,section_id){
+  const owner=authorized();assert(await client.from(CHECKLIST).delete().eq('owner_id',owner).eq('unit_id',unit_id).eq('section_id',section_id));
+ }
+ window.ETS_TEACHER_CLOUD={start,signIn,signOut,list,save,listChecklist,setChecklist,resetChecklist};
 })();

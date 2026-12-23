@@ -9,6 +9,12 @@ const empt=(text)=>e('p','hint',text);
 const tag=(text,color='')=>e('span','tag '+color,text);
 const params=new URLSearchParams(location.search);
 let grade=/^[5-8]$/.test(params.get('grade')||'')?Number(params.get('grade')):5, mode=params.get('view')==='tasks'?'tasks':'units', selected=null, rows=new Map(), draft=null, manual={},dirty=false,loaded=false,busy=false,active=false,epoch=0,status=()=>{},opens=new Set();
+// Checklist state is deliberately independent of the editable sequence and its revision.
+let checkedBySection=new Map(), checkReady=false, checkLoadError='', checkErrors=new Map(), checkGeneration=0, checkPaint=null;
+const pendingChecks=new Set(), pendingResets=new Set(), remainingOnly=new Map(), sectionSelections=new Map();
+const sectionKey=(uid,sid)=>uid+'/'+sid;
+const checkSet=k=>{if(!checkedBySection.has(k))checkedBySection.set(k,new Set());return checkedBySection.get(k);};
+const checking=()=>pendingChecks.size>0||pendingResets.size>0;
 const errorText=x=>x?.message||String(x);
 const unit=()=>draft?.unit;
 const ctx=section=>({grade:unit().grade,unit:unit().number,section});
@@ -17,7 +23,7 @@ const rowFor=id=>rows.get(id);
 function mark(){dirty=true;render();}
 function rememberOpens(){for(const d of $('content').querySelectorAll('details[data-key]')){if(d.open)opens.add(d.dataset.key);else opens.delete(d.dataset.key);}}
 function detail(title,body,cls,k,defaultOpen=false){const d=e('details',cls),s=e('summary','',title);if(k){d.dataset.key=k;d.open=opens.has(k)||defaultOpen;}d.append(s,body);return d;}
-function controlState(){const canEdit=loaded&&!busy&&active;$('importButton').disabled=!canEdit;$('refresh').disabled=busy;$('exportButton').hidden=!draft||mode==='tasks';$('exportButton').disabled=busy;$('saveButton').hidden=!dirty;$('saveButton').disabled=!canEdit;$('dirtyLabel').hidden=!dirty;}
+function controlState(){const canEdit=loaded&&!busy&&!checking()&&active;$('importButton').disabled=!canEdit;$('refresh').disabled=busy||checking();$('logout').disabled=checking();$('exportButton').hidden=!draft||mode==='tasks';$('exportButton').disabled=busy;$('saveButton').hidden=!dirty;$('saveButton').disabled=!canEdit;$('dirtyLabel').hidden=!dirty;}
 function discardOK(){return !dirty||confirm('Discard unsaved changes? Export your current draft first if you need a backup.');}
 function loadDraft(id){selected=id;const row=rowFor(id);draft=row?core.clone(row.content):null;manual=row?core.clone(row.manual_links||{}):{};dirty=false;}
 function selectUnit(id,g=grade){if(busy)return;if(mode==='units'&&selected===id)return;if(!discardOK())return;grade=g;mode='units';loadDraft(id);status();render();}
@@ -134,7 +140,7 @@ function lessonView(l,s,number){
 }
 function optionalView(a){const b=e('div','task');b.append(e('h4','',a.title),tag(nice(a.type),'neutral'));if(a.description)b.append(e('p','hint',a.description));if(a.minutes)b.append(e('p','hint','Approx. '+a.minutes+' min'));if(a.references)b.append(refView(a.references));b.append(resourceView(a.availableMaterials,a.id,ctx(),a));return b;}
 function overview(u){
- const box=e('div','panel overview'),head=e('div','overview-head'),info=e('div');info.append(e('p','eyebrow','Klasse '+u.grade+' · '+u.textbook),e('h2','', 'Unit '+u.number+' — '+u.title));head.append(info,tag(dirty?'Unsaved changes':'Saved sequence',dirty?'warn':''));box.append(head);
+ const box=e('div','panel overview'),head=e('div','overview-head'),info=e('div');info.append(e('h3','','Unit overview'));head.append(info,tag(dirty?'Unsaved changes':'Saved sequence',dirty?'warn':''));box.append(head);
  const metrics=e('div','number-grid');metrics.append(metric('Planned lessons',u.plannedLessons),metric('Recommended lessons',timeLabel(u.recommendedLessons)),metric('Student’s Book',u.references.textbook.map(r=>r.pages||r.label).filter(Boolean).join(', ')||'—'),metric('Workbook',u.references.workbook.map(r=>r.pages||r.label).filter(Boolean).join(', ')||'—'));box.append(metrics);
  if(u.recommendedLessons?.reference)box.append(e('p','hint','Lehrerband: '+u.recommendedLessons.reference));
  box.append(e('h4','','Sequence overview'),distribution(u.sections.map(s=>[s.title,s.lessons.length]),u.plannedLessons));
@@ -148,15 +154,113 @@ function overview(u){
  const opt=e('div','detail-content');if(!u.optionalActivities.length)opt.append(empt('No optional activities.'));else for(const a of u.optionalActivities)opt.append(optionalView(a));block('Optional activities & resources · '+u.optionalActivities.length,opt,'optional');
  return box;
 }
+const bookName={textbook:'SB',workbook:'WB',grammar:'Grammar',vocabulary:'Vocabulary'};
+const sourceName=t=>t.source==='lehrerband'?'Lehrerband':'Teacher proposal';
+function tipView(t,cls='section-tip'){
+ const line=e('div',cls),label=tag(sourceName(t),t.source==='lehrerband'?'info':'neutral');
+ line.append(label,e('span','',t.text));if(t.sourceReference)line.append(e('small','tip-ref',t.sourceReference));return line;
+}
+function exerciseCountCard(label,count){
+ const b=e('div','exercise-count');b.append(e('div','count-label',label));
+ const main=e('div','count-main');main.append(e('strong','',count.planned),e('span','',' planned / '+count.total+' numbered'));b.append(main);
+ b.append(e('div','count-detail',count.core+' core · '+count.flexible+' flexible · '+count.reserve+' reserve'));
+ if(count.unnumberedPlanned||count.unnumberedReserve)b.append(e('div','count-detail','Unnumbered: '+count.unnumberedPlanned+' planned · '+count.unnumberedReserve+' reserve'));
+ return b;
+}
+function sectionView(u,s){
+ const panel=e('section','panel section-overview'),header=e('div','section-heading'),headingBox=e('div');
+ headingBox.append(e('p','eyebrow','Section overview'),e('h2','',s.title));
+ header.append(headingBox,e('span','section-hours',s.lessons.length+' lesson'+(s.lessons.length===1?'':'s')+(s.recommendedLessons?' · recommended '+timeLabel(s.recommendedLessons):'')));panel.append(header);
+ if(s.references){
+  const refs=[s.references.textbook?.length?'SB '+refsText(s.references.textbook):'',s.references.workbook?.length?'WB '+refsText(s.references.workbook):''].filter(Boolean);
+  if(refs.length)panel.append(e('p','section-refs',refs.join('  |  ')));
+ }
+ if(s.recommendedLessons?.reference)panel.append(e('p','hint','Lehrerband: '+s.recommendedLessons.reference));
+ const o=s.sectionOverview;
+ if(o){
+  const overviewGrid=e('div','section-facts'),goals=e('div','section-fact'),focus=e('div','section-fact');
+  goals.append(e('h3','','Learning goals'),o.learningGoals.length?textlist(o.learningGoals):empt('No additional goals.'));
+  focus.append(e('h3','','Texts, vocabulary & grammar'));
+  if(o.texts.length){const texts=e('ul','clean compact-texts');for(const t of o.texts){const li=e('li','',t.title);li.append(e('small','note',nice(t.type)+' · '+formatRef(t.reference)));texts.append(li);}focus.append(texts);}
+  for(const [label,values] of [['Vocabulary',o.vocabularyFocus],['Grammar',o.grammarFocus]]){if(values.length)focus.append(e('h4','focus-label',label),textlist(values));}
+  if(!o.texts.length&&!o.vocabularyFocus.length&&!o.grammarFocus.length)focus.append(empt('No additional language focus.'));
+  overviewGrid.append(goals,focus);panel.append(overviewGrid);
+  const counts=e('div','exercise-counts');counts.append(exerciseCountCard('Student’s Book (SB)',o.exerciseCounts.textbook),exerciseCountCard('Workbook (WB)',o.exerciseCounts.workbook));panel.append(counts);
+  const checklist=e('div','checklist-host');panel.append(checklist);
+  checkPaint=()=>drawChecklist(checklist,u,s);checkPaint();
+  if(o.teachingTips.length){const tips=e('div','section-extra');tips.append(e('h3','','Teaching notes'));for(const tip of o.teachingTips)tips.append(tipView(tip));panel.append(tips);}
+  if(o.preparation.length){const prep=e('div','section-extra');prep.append(e('h3','','Preparation'),textlist(o.preparation));panel.append(prep);}
+ }else panel.append(e('p','hint','This sequence uses Schema v1. Its full lesson plans are available below. Import a v2 sequence for the Section Overview and exercise checklist.'));
+ const all=core.lessons(u),plans=e('div','section-lesson-plans');
+ for(const l of s.lessons)plans.append(lessonView(l,s,all.findIndex(v=>v.id===l.id)+1));
+ if(o)panel.append(detail('Detailed lesson plans · '+s.lessons.length,plans,'section-plans',u.id+':'+s.id+':plans'));
+ else {panel.append(e('h3','section-extra','Detailed lesson plans'),plans);}
+ return panel;
+}
+function drawChecklist(host,u,s){
+ const key=sectionKey(u.id,s.id),o=s.sectionOverview,done=checkSet(key),items=o.checklist,remaining=!!remainingOnly.get(key);
+ const oldActive=document.activeElement,focusId=oldActive?.dataset?.checkItem;
+ host.replaceChildren();
+ const heading=e('div','checklist-heading'),head=e('div'),count=items.filter(c=>done.has(c.id)).length,pending=items.some(c=>pendingChecks.has(c.id))||pendingResets.has(key);
+ const counter=e('p','check-counter',count+' completed · '+(items.length-count)+' remaining');counter.setAttribute('aria-live','polite');
+ head.append(e('h3','','Exercise checklist'),counter);heading.append(head);
+ const actions=e('div','check-actions'),filter=e('label','remaining-filter'),toggle=inp('','checkbox');
+ toggle.checked=remaining;toggle.onchange=()=>{remainingOnly.set(key,toggle.checked);drawChecklist(host,u,s);};filter.append(toggle,document.createTextNode('Show remaining items only'));
+ const reset=btn('Reset checklist',()=>resetSectionChecks(u,s),'btn tiny quiet danger');reset.disabled=busy||!checkReady||pending||count===0;actions.append(filter,reset);heading.append(actions);host.append(heading);
+ const bar=e('div','bar check-progress'),fill=e('span');fill.style.width=(100*count/Math.max(1,items.length))+'%';bar.append(fill);host.append(bar);
+ const state=e('p','check-state',!checkReady?'Checklist unavailable — run UPDATE_UNIT_PLANNING_V2.sql in Supabase and select Refresh.':pending?'Saving checklist…':'Checklist marks are saved automatically.');state.setAttribute('aria-live','polite');host.append(state);
+ if(!checkReady&&checkLoadError)host.append(e('p','note',checkLoadError));
+ if(checkErrors.has(key))host.append(e('p','status error',checkErrors.get(key)));
+ let focusTarget=null,shown=0;
+ for(const priority of ['core','flexible','reserve']){
+  const groupItems=items.filter(c=>c.priority===priority),visible=remaining?groupItems.filter(c=>!done.has(c.id)):groupItems;
+  if(!visible.length)continue;
+  const group=e('div','check-group'),groupHead=e('div','check-group-head '+priority);
+  groupHead.append(e('h4','',nice(priority)),e('span','',groupItems.filter(c=>done.has(c.id)).length+'/'+groupItems.length+' completed'));group.append(groupHead);
+  for(const item of visible){
+   const marked=done.has(item.id),row=e('div','check-row'+(marked?' checked':'')),check=inp('','checkbox');
+   check.checked=marked;check.dataset.checkItem=item.id;check.setAttribute('aria-label','Mark '+item.title+' complete');check.disabled=busy||!checkReady||pendingChecks.has(item.id)||pendingResets.has(key);
+   check.onchange=()=>changeCheck(u,s,item,check.checked);
+   if(focusId===item.id)focusTarget=check;
+   const reference=e('div','check-reference'),kind=e('span','book-kind '+item.kind,bookName[item.kind]||nice(item.kind));reference.append(kind,e('span','',formatRef(item.reference)));
+   const desc=e('div','check-desc'),label=e('label','check-label',item.title);const ctrlId='check-'+item.id;check.id=ctrlId;label.htmlFor=ctrlId;
+   const type=e('span','activity-type',item.activityType);desc.append(label,type);
+   if(item.lessonIds.length){const lessonNumbers=item.lessonIds.map(id=>core.lessons(u).findIndex(l=>l.id===id)+1).filter(n=>n>0);if(lessonNumbers.length)desc.append(e('small','check-lessons','Lesson'+(lessonNumbers.length===1?' ':'s ')+lessonNumbers.join(', ')));}
+   if(item.recommendation)desc.append(tipView(item.recommendation,'check-recommendation'));
+   row.append(check,reference,desc);group.append(row);shown++;
+  }host.append(group);
+ }
+ if(!shown)host.append(e('p','check-empty',remaining?'No remaining checklist items.':'No checklist items.'));
+ if(focusTarget&&!focusTarget.disabled)focusTarget.focus({preventScroll:true});
+}
+async function changeCheck(u,s,item,value){
+ const key=sectionKey(u.id,s.id);if(!active||busy||!checkReady||pendingChecks.has(item.id)||pendingResets.has(key))return;
+ const token=checkGeneration,done=checkSet(key),before=done.has(item.id);
+ if(before===value)return;
+ pendingChecks.add(item.id);checkErrors.delete(key);value?done.add(item.id):done.delete(item.id);controlState();checkPaint?.();
+ try{await cloud.setChecklist(u.id,s.id,item.id,value);}
+ catch(err){if(active&&token===checkGeneration){before?done.add(item.id):done.delete(item.id);checkErrors.set(key,'Checklist change was not confirmed. Try again. '+errorText(err));}}
+ finally{if(active&&token===checkGeneration){pendingChecks.delete(item.id);controlState();checkPaint?.();}}
+}
+async function resetSectionChecks(u,s){
+ const key=sectionKey(u.id,s.id);
+ if(!active||busy||!checkReady||pendingResets.has(key)||s.sectionOverview.checklist.some(c=>pendingChecks.has(c.id)))return;
+ if(!confirm('Reset every checklist mark for '+s.title+'? Lesson plans, materials and other sections will not be changed.'))return;
+ const token=checkGeneration;pendingResets.add(key);checkErrors.delete(key);controlState();checkPaint?.();
+ try{await cloud.resetChecklist(u.id,s.id);if(active&&token===checkGeneration)checkSet(key).clear();}
+ catch(err){if(active&&token===checkGeneration)checkErrors.set(key,'Checklist reset was not confirmed. Try again. '+errorText(err));}
+ finally{if(active&&token===checkGeneration){pendingResets.delete(key);controlState();checkPaint?.();}}
+}
+
 function renderTaskOverview(){
  const content=$('content');content.append(e('h2','','Materials to Create'));
  const all=[...rows.values()].flatMap(r=>r.content.unit.materialsToCreate.filter(t=>t.status!=='ready').map(task=>({r,task}))).sort((a,b)=>a.r.unit_id.localeCompare(b.r.unit_id));
  if(!all.length){const b=e('div','empty');b.append(e('h2','','No outstanding materials'),e('p','','Import a sequence to see its preparation tasks here.'));content.append(b);return;}
  const groups=new Map();for(const x of all){if(!groups.has(x.r.unit_id))groups.set(x.r.unit_id,[]);groups.get(x.r.unit_id).push(x);}
- for(const [id,items] of groups){const u=items[0].r.content.unit,p=e('div','panel overview');p.append(e('h3','','Klasse '+u.grade+' · Unit '+u.number+' — '+u.title));for(const {task:t} of items){const row=e('div','resource-line resource'),label=e('div');label.append(e('div','resource-title',t.title),e('div','note',t.optional?'Optional':'To create'));row.append(label,btn('Open unit',()=>{selectUnit(id,u.grade);opens.add(id+':tasks');render();},'btn tiny'));p.append(row);}content.append(p);}
+ for(const [id,items] of groups){const u=items[0].r.content.unit,p=e('div','panel overview');p.append(e('h3','','Klasse '+u.grade+' · Unit '+u.number+' — '+u.title));for(const {task:t} of items){const row=e('div','resource-line resource'),label=e('div');label.append(e('div','resource-title',t.title),e('div','note',t.optional?'Optional':'To create'));row.append(label,btn('Open unit',()=>{selectUnit(id,u.grade);opens.add(id+':tasks');sectionSelections.set(id,'overview');render();},'btn tiny'));p.append(row);}content.append(p);}
 }
 function render(){
- if(!active)return;rememberOpens();controlState();
+ if(!active)return;rememberOpens();checkPaint=null;controlState();
  $('showUnits').setAttribute('aria-pressed',mode==='units');$('showTasks').setAttribute('aria-pressed',mode==='tasks');
  $('grades').replaceChildren(...[5,6,7,8].map(g=>{const b=btn('Klasse '+g,()=>setGrade(g),'btn tiny');b.setAttribute('aria-pressed',g===grade);return b;}));
  const list=unitList(grade);$('units').replaceChildren(...list.map(u=>{const row=rows.get(u.id),b=btn('',()=>selectUnit(u.id),'unit-button'+(mode==='units'&&selected===u.id?' active':'')+(!row?' empty-unit':''));
@@ -165,8 +269,20 @@ function render(){
  if(!loaded){const b=e('div','empty');b.append(e('h2','','Unit Planning'),e('p','',busy?'Loading your sequences…':'Connect the private sequence library to get started.'));content.append(b);return;}
  if(mode==='tasks'){renderTaskOverview();return;}
  if(!draft){const b=e('div','empty');b.append(e('h2','','No sequence imported'),e('p','',list.find(x=>x.id===selected)?.title||'Choose a unit or import a sequence.'),btn('Import JSON',()=>$('importFile').click(),'btn primary'));content.append(b);return;}
- const u=unit();content.append(overview(u));let n=0;
- for(const s of u.sections){const header=e('div','section-title');header.append(e('h2','',s.title),e('span','',s.lessons.length+' lesson'+(s.lessons.length===1?'':'s')));content.append(header);for(const l of s.lessons)content.append(lessonView(l,s,++n));}
+ const u=unit();
+ let current=sectionSelections.get(u.id);
+ if(current!=='overview'&&!u.sections.some(s=>s.id===current))current=u.sections[0]?.id||'overview';
+ const unitHead=e('div','unit-heading'),unitInfo=e('div');
+ unitInfo.append(e('p','eyebrow','Klasse '+u.grade+' · '+u.textbook),e('h2','','Unit '+u.number+' — '+u.title),e('p','hint',u.plannedLessons+' lessons · Lehrerband: '+timeLabel(u.recommendedLessons)));
+ unitHead.append(unitInfo);content.append(unitHead);
+ const nav=e('nav','section-nav');nav.setAttribute('aria-label','Unit sections');
+ const navItem=(id,label,sub)=>{const b=btn('',()=>{sectionSelections.set(u.id,id);render();},'section-tab');b.setAttribute('aria-pressed',String(current===id));b.append(e('strong','',label));if(sub)b.append(e('small','',sub));return b;};
+ nav.append(navItem('overview','Unit overview',''));
+ for(const s of u.sections)nav.append(navItem(s.id,s.title,s.lessons.length+' lesson'+(s.lessons.length===1?'':'s')));
+ content.append(nav);
+ if(current==='overview'){content.append(overview(u));return;}
+ const section=u.sections.find(s=>s.id===current);
+ content.append(sectionView(u,section));
 }
 function refsEditor(parent,source,withBook=false){
  const host=e('div'),fields=[];parent.append(host);
@@ -219,9 +335,15 @@ function download(doc,filename){const blob=new Blob([JSON.stringify(doc,null,2)+
 function warnBox(warnings){const b=e('div','status warn');b.append(e('strong','',warnings.length+' review note'+(warnings.length===1?'':'s')));const list=e('ul','warning-list');for(const w of warnings)list.append(e('li','',w));b.append(list);return b;}
 function applySaved(r){rows.set(r.unit_id,r);grade=r.content.unit.grade;selected=r.unit_id;mode='units';loadDraft(selected);render();}
 async function refresh(force=false){
- if(!active||busy)return;if(!force&&!discardOK())return;const token=++epoch;busy=true;status('Loading your private sequences…');render();
+ if(!active||busy||checking())return;if(!force&&!discardOK())return;const token=++epoch;busy=true;status('Loading your private sequences…');render();
  try{const data=await cloud.list();if(!active||token!==epoch)return;const next=new Map();let w=0;
   for(const r of data){if(!r?.content||r.unit_id!==r.content.unit?.id)throw Error('An existing unit has inconsistent storage metadata. Export or repair it before importing another sequence.');const check=core.assess(r.content,true);if(check.errors.length)throw Error('Could not read '+r.unit_id+': '+check.errors.join('; '));w+=check.warnings.length;next.set(r.unit_id,{...r,content:check.document});}
+  // A missing migration must not prevent v1 units from being opened.
+  let savedChecks=[],checkError='';
+  try{savedChecks=await cloud.listChecklist();}catch(err){checkError=errorText(err);}
+  if(!active||token!==epoch)return;
+  checkedBySection=new Map();checkErrors.clear();checkReady=!checkError;checkLoadError=checkError;
+  for(const entry of savedChecks)checkSet(sectionKey(entry.unit_id,entry.section_id)).add(entry.item_id);
   rows=next;loaded=true;let id=selected;const list=unitList(grade);if(!list.some(u=>u.id===id))id=list.find(u=>next.has(u.id))?.id||list[0]?.id||null;loadDraft(id);status(w?'Sequences loaded. Some materials or estimates need review.':'',w?'warn':'');
  }catch(err){if(!active||token!==epoch)return;const msg=errorText(err);loaded=false;status('Could not load Unit Planning. If this is the first launch, run SETUP_UNIT_PLANNING.sql in your existing Supabase SQL Editor, then select Refresh.\n'+msg,'error');}
  finally{if(active&&token===epoch){busy=false;render();}}
@@ -232,19 +354,22 @@ async function commit(document,overrides,revision,importing=false){
  catch(err){if(!active||token!==epoch)return false;status('No changes were confirmed: '+errorText(err),'error');if($('dialog').open)errorIn($('dialogBody'),'Could not save: '+errorText(err));return false;}
  finally{if(active&&token===epoch){busy=false;render();}}
 }
-async function saveDraft(){if(!draft||!dirty||busy)return;const check=core.assess(draft,true);if(check.errors.length){status(check.errors.join('\n'),'error');return;}if(check.warnings.some(w=>w.includes('marked To create'))&&!confirm('A task marked ready has no recognized resource and will be set to To create. Continue?'))return;
+async function saveDraft(){if(!draft||!dirty||busy||checking())return;const check=core.assess(draft,true);if(check.errors.length){status(check.errors.join('\n'),'error');return;}if(check.warnings.some(w=>w.includes('marked To create'))&&!confirm('A task marked ready has no recognized resource and will be set to To create. Continue?'))return;
  const r=rowFor(draft.unit.id);await commit(check.document,manual,r?.revision);}
 async function importFile(file){
- if(!active||busy||!loaded)return;if(!file)return;if(file.size>2*1024*1024){status('Please choose one JSON unit file smaller than 2 MB.','error');return;}
+ if(!active||busy||checking()||!loaded)return;if(!file)return;if(file.size>2*1024*1024){status('Please choose one JSON unit file smaller than 2 MB.','error');return;}
  if(!discardOK())return;
  let input;try{input=JSON.parse(await file.text());}catch(err){status('Could not read JSON: '+errorText(err),'error');return;}if(!active)return;
  const checked=core.assess(input,true);if(checked.errors.length){const d=openDialog('Import could not be validated');d.body.append(e('p','hint','No data has been changed.'),e('pre','status error',checked.errors.join('\n')));d.foot.append(btn('Close',closeDialog));return;}
  const doc=checked.document,u=doc.unit,old=rowFor(u.id);
+ if(doc.schemaVersion===1&&old?.content.schemaVersion===2){status('This unit already has a v2 Section Overview. Import a v2 file to update it; the existing overview and checklist have been retained.','warn');return;}
+
  if(old&&core.stableStringify(old.content)===core.stableStringify(doc)){selectUnit(u.id,u.grade);status('This exact sequence is already saved. No duplicate was created.');return;}
  const d=openDialog(old?'Review sequence update':'Review new sequence');
- d.body.append(e('h3','','Klasse '+u.grade+' · '+u.textbook+' · Unit '+u.number+' — '+u.title),e('p','hint',u.plannedLessons+' lessons · '+u.sections.length+' sections'),distribution(u.sections.map(s=>[s.title,s.lessons.length]),u.plannedLessons));
+ d.body.append(e('h3','','Klasse '+u.grade+' · '+u.textbook+' · Unit '+u.number+' — '+u.title),e('p','hint',u.plannedLessons+' lessons · '+u.sections.length+' sections · Schema v'+doc.schemaVersion+(doc.schemaVersion===2?' · '+u.sections.reduce((n,s)=>n+s.sectionOverview.checklist.length,0)+' checklist items':'')),distribution(u.sections.map(s=>[s.title,s.lessons.length]),u.plannedLessons));
  const review=e('div');d.body.append(review);let keep=null;
- if(old){keep=inp('','checkbox');keep.checked=true;const label=e('label','inline');label.append(keep,document.createTextNode('Preserve manual material links and completed material tasks'));d.body.append(label);const prev=new Set(core.lessons(old.content.unit).map(l=>l.id)),now=new Set(core.lessons(u).map(l=>l.id));d.body.append(e('p','hint',[...prev].filter(id=>!now.has(id)).length+' removed lesson IDs · '+[...now].filter(id=>!prev.has(id)).length+' new lesson IDs. Existing lesson text and order will be replaced by the imported version.'));d.foot.append(btn('Export previous version',()=>download(old.content,u.id+'-previous.json')));}
+ if(doc.schemaVersion===2&&!checkReady)d.body.append(e('p','status warn','Checklist storage is not available. Run UPDATE_UNIT_PLANNING_V2.sql in Supabase and refresh before using checklist marks.'));
+ if(old){if(doc.schemaVersion===2)d.body.append(e('p','hint','Existing checklist marks are retained separately by item ID. New items begin unchecked.'));keep=inp('','checkbox');keep.checked=true;const label=e('label','inline');label.append(keep,document.createTextNode('Preserve manual material links and completed material tasks'));d.body.append(label);const prev=new Set(core.lessons(old.content.unit).map(l=>l.id)),now=new Set(core.lessons(u).map(l=>l.id));d.body.append(e('p','hint',[...prev].filter(id=>!now.has(id)).length+' removed lesson IDs · '+[...now].filter(id=>!prev.has(id)).length+' new lesson IDs. Existing lesson text and order will be replaced by the imported version.'));d.foot.append(btn('Export previous version',()=>download(old.content,u.id+'-previous.json')));}
  const preview=()=>{const merge=old&&keep?.checked?core.preserve(doc,old.content,old.manual_links):{document:doc,manual:{}};const final=core.assess(merge.document,true);return{...final,manual:merge.manual};};
  const draw=()=>{const final=preview();review.replaceChildren(e('p','hint',(final.stats?.linked||0)+' recognized material links · '+(final.stats?.unresolved||0)+' unrecognized / ambiguous'),...((checked.warnings.length||final.warnings.length)?[warnBox([...new Set([...checked.warnings,...final.warnings])])]:[]));if(final.errors.length)review.append(e('p','status error',final.errors.join('\n')));};
  if(keep)keep.onchange=draw;draw();
@@ -255,6 +380,6 @@ $('showUnits').onclick=()=>setMode('units');$('showTasks').onclick=()=>setMode('
 $('importButton').onclick=()=>$('importFile').click();$('importFile').onchange=()=>{const file=$('importFile').files?.[0];$('importFile').value='';if(file)importFile(file);};
 $('exportButton').onclick=()=>{if(draft)download(draft,draft.unit.id+'-sequence.json');};
 $('saveButton').onclick=saveDraft;$('refresh').onclick=()=>refresh();
-window.addEventListener('beforeunload',event=>{if(dirty){event.preventDefault();event.returnValue='';}});
-window.ETS_UNIT_PLANNER={start(s){status=s;active=true;loaded=false;busy=false;refresh(true);},clear(){epoch++;active=false;loaded=false;busy=false;rows.clear();draft=null;manual={};dirty=false;selected=null;opens.clear();$('content').replaceChildren();$('units').replaceChildren();closeDialog();closePicker();},hasDirty:()=>dirty};
+window.addEventListener('beforeunload',event=>{if(dirty||checking()){event.preventDefault();event.returnValue='';}});
+window.ETS_UNIT_PLANNER={start(s){status=s;active=true;loaded=false;busy=false;refresh(true);},clear(){epoch++;checkGeneration++;checkReady=false;checkLoadError='';checkErrors.clear();checkedBySection.clear();pendingChecks.clear();pendingResets.clear();remainingOnly.clear();sectionSelections.clear();checkPaint=null;active=false;loaded=false;busy=false;rows.clear();draft=null;manual={};dirty=false;selected=null;opens.clear();$('content').replaceChildren();$('units').replaceChildren();closeDialog();closePicker();},hasDirty:()=>dirty,hasPendingChecks:checking};
 })();

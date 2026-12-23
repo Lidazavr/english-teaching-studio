@@ -1,16 +1,17 @@
 'use strict';
 (() => {
-const schema=window.ETS_SEQUENCE_SCHEMA, registry=window.ETS_MATERIAL_REGISTRY;
+const schemas=window.ETS_SEQUENCE_SCHEMAS, schema=window.ETS_SEQUENCE_SCHEMA, registry=window.ETS_MATERIAL_REGISTRY;
 const clone=x=>JSON.parse(JSON.stringify(x));
 const nice=s=>String(s||'').replace(/-/g,' ').replace(/^./,c=>c.toUpperCase());
 const blankRefs=()=>({textbook:[],workbook:[],grammar:[],vocabulary:[]});
 const competence=schema.$defs.competence.enum, activityTypes=schema.$defs.activity.properties.type.enum, sources=schema.$defs.source.enum;
 const own=(o,k)=>Object.prototype.hasOwnProperty.call(o,k);
-function validateShape(input,sub=schema){
+function validateShape(input,sub, root=schemas?.[input?.schemaVersion]||schema){
+ sub=sub||root;
  const errors=[];
  function check(v,s,p,out){
   if(out.length>=40)return;
-  if(s.$ref){const def=schema.$defs[s.$ref.split('/').pop()];if(!def){out.push(p+': unknown schema definition');return;}check(v,def,p,out);return;}
+  if(s.$ref){const def=root.$defs[s.$ref.split('/').pop()];if(!def){out.push(p+': unknown schema definition');return;}check(v,def,p,out);return;}
   if(own(s,'const')&&v!==s.const){out.push(p+': expected '+JSON.stringify(s.const));return;}
   if(s.enum&&!s.enum.includes(v)){out.push(p+': invalid value');return;}
   if(s.oneOf||s.anyOf){const alt=s.oneOf||s.anyOf,passes=alt.map(a=>{const e=[];check(v,a,p,e);return e;});const count=passes.filter(e=>!e.length).length;if(s.oneOf?count!==1:!count){const best=passes.sort((a,b)=>a.length-b.length)[0];out.push(...(best?.length?best:[p+': invalid alternative']));return;}}
@@ -49,6 +50,7 @@ const lessons=u=>u.sections.flatMap(s=>s.lessons);
 const totals=u=>({lessons:lessons(u).length,sections:u.sections.length,competence:lessons(u).reduce((a,l)=>(a[l.primaryCompetence]=(a[l.primaryCompetence]||0)+1,a),{}),tasks:u.materialsToCreate.filter(t=>!t.optional&&t.status!=='ready').length});
 function assess(input,normalize=false){
  let errors=validateShape(input),warnings=[];
+ if(input?.schemaVersion!==1&&input?.schemaVersion!==2)errors.unshift("Unsupported schema version. Use JSON Schema v1 or v2.");
  if(errors.length)return{errors,warnings,document:null};
  const doc=clone(input),u=doc.unit;
  const key=u.textbookId+'-U'+String(u.number).padStart(2,'0');
@@ -65,6 +67,20 @@ function assess(input,normalize=false){
  }
  if(lesIds.size!==u.plannedLessons||lessons(u).length!==u.plannedLessons)errors.push('Planned lessons must equal actual scheduled lessons ('+lessons(u).length+').');
  if(u.recommendedLessons&&(u.plannedLessons<u.recommendedLessons.minLessons||u.plannedLessons>u.recommendedLessons.maxLessons))warnings.push('Planned lesson count differs from the Lehrerband range.');
+ if(doc.schemaVersion===2){
+  const checklistIds=new Set();
+  for(const s of u.sections){
+   const o=s.sectionOverview;
+   for(const c of o.checklist){
+    unique(checklistIds,c.id,'checklist item');prefix(c.id,s.id+'-C');
+    for(const id of c.lessonIds)if(!lesIds.has(id))errors.push(c.id+': unknown lesson ID '+id);
+   }
+   for(const kind of ['textbook','workbook']){
+    const count=o.exerciseCounts[kind];
+    if(count.planned!==count.core+count.flexible||count.total!==count.planned+count.reserve)errors.push(s.title+': inconsistent '+kind+' exercise totals.');
+   }
+  }
+ }
  for(const t of u.materialsToCreate){unique(allIds,t.id,'task');prefix(t.id,'T');for(const id of t.lessonIds)if(!lesIds.has(id))errors.push(t.title+': unknown lesson ID '+id);}
  for(const a of u.optionalActivities){unique(allIds,a.id,'optional activity');prefix(a.id,'O');}
  const stats={linked:0,unresolved:0};

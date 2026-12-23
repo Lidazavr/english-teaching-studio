@@ -15,6 +15,6 @@
  }
  if($('planningLink')){const grade=new URLSearchParams(location.search).get('grade');if(/^[5-8]$/.test(grade||''))$('planningLink').href='unit-planning.html?grade='+grade;}
  $('loginForm').onsubmit=async e=>{e.preventDefault();$('loginButton').disabled=true;status('Signing in…');try{await cloud.signIn($('email').value.trim(),$('password').value);$('password').value='';}catch(err){status(reason(err),'error');}finally{$('loginButton').disabled=false;}};
- $('logout').onclick=async()=>{if(planner?.hasDirty()&&!confirm('Discard unsaved lesson changes and sign out?'))return;$('logout').disabled=true;try{await cloud.signOut();}catch(e){status(reason(e),'error');}finally{$('logout').disabled=false;}};
+ $('logout').onclick=async()=>{if(planner?.hasPendingChecks?.())return;if(planner?.hasDirty()&&!confirm('Discard unsaved lesson changes and sign out?'))return;$('logout').disabled=true;try{await cloud.signOut();}catch(e){status(reason(e),'error');}finally{$('logout').disabled=false;}};
  cloud.start(sessionChanged).catch(e=>{show('login');status(reason(e),'error');});
 })();
