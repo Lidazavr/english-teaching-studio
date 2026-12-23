@@ -130,7 +130,7 @@ function activityView(activities){
  table.append(tbody);wrap.append(table);box.append(wrap);const estimated=activities.filter(a=>a.minutes!=null);if(estimated.length)box.append(e('p','hint','Estimated activity time: '+estimated.reduce((sum,a)=>sum+a.minutes,0)+' min'+(estimated.length!==activities.length?' (timed activities only)':'')));return box;
 }
 function lessonView(l,s,number){
- const id=l.id,d=e('details','lesson');d.dataset.key=id;d.open=opens.has(id);
+ const id=l.id,d=e('details','lesson');d.id='lesson-'+id;d.dataset.key=id;d.open=opens.has(id);
  const sm=e('summary'),label=e('div','lesson-label'),title=e('h3','', 'Lesson '+number+' — '+l.title),tags=e('div','tags');
  tags.append(tag(nice(l.primaryCompetence),'info'));for(const c of l.supportingCompetences)tags.append(tag(nice(c),'neutral'));
  label.append(title,tags);if(l.languageFocus.length)label.append(e('p','',l.languageFocus.join(' · ')));
@@ -178,13 +178,33 @@ function exerciseCountCard(label,count){
  if(count.unnumberedPlanned||count.unnumberedReserve)b.append(e('div','count-detail','Unnumbered: '+count.unnumberedPlanned+' planned · '+count.unnumberedReserve+' reserve'));
  return b;
 }
-function teachingGuideView(o){
+function openGuideLesson(u,id){
+ if(busy||unit()?.id!==u.id)return;
+ const target=u.sections.find(s=>s.lessons.some(l=>l.id===id));if(!target)return;
+ sectionSelections.set(u.id,target.id);sectionViews.set(u.id+':'+target.id,'lessons');
+ opens.add(id);closed.delete(id);render();
+ const card=$('lesson-'+id);if(!card)return;
+ card.querySelector('summary')?.focus({preventScroll:true});card.scrollIntoView({block:'start'});
+}
+function teachingGuideView(u,s){
+ const o=s.sectionOverview;
  const box=e('div','guide-body');
  if(!o?.teachingGuide?.length){box.append(empt('No Teaching Guide supplied in this sequence. Import a Schema v3 sequence to add it.'));return box;}
  const steps=e('ol','guide-steps');
  for(const item of o.teachingGuide){
   const step=e('li','guide-step'),copy=e('div','guide-copy'),top=e('div','guide-step-heading');
   top.append(e('h4','',item.title),tag(sourceName(item),item.source==='lehrerband'?'info':'neutral'));
+  if(item.lessonIds?.length){
+   const wanted=new Set(item.lessonIds),badges=e('div','guide-lesson-links');
+   // Follow the current order, never the number embedded in an ID.
+   for(const section of u.sections)for(const [i,l] of section.lessons.entries())if(wanted.has(l.id)){
+    const label=(section.id===s.id?'':section.title+' · ')+'Lesson '+(i+1);
+    const jump=btn(label,()=>openGuideLesson(u,l.id),'btn tiny guide-lesson-link');
+    jump.title=section.title+' — Lesson '+(i+1)+': '+l.title;
+    jump.setAttribute('aria-label','Open '+jump.title);badges.append(jump);
+   }
+   if(badges.children.length)top.append(badges);
+  }
   copy.append(top,e('p','guide-recommendation',item.recommendation));
   const refs=[];
   for(const [k,name] of Object.entries(bookName))if(item.references[k]?.length)refs.push(name+' '+refsText(item.references[k]));
@@ -215,9 +235,14 @@ function sectionView(u,s){
  }
  panel.append(tabs,tabPanel);
  if(view==='lessons'){
-  const all=core.lessons(u),plans=e('div','section-lesson-plans');
-  for(const l of s.lessons)plans.append(lessonView(l,s,all.findIndex(v=>v.id===l.id)+1));
-  tabPanel.append(plans);return panel;
+  const plans=e('div','section-lesson-plans'),toolbar=e('div','lesson-plans-toolbar');
+  const cards=s.lessons.map((l,i)=>lessonView(l,s,i+1));
+  const toggleAll=btn('',()=>{const open=!cards.some(c=>c.open);for(const c of cards){c.open=open;if(open){opens.add(c.dataset.key);closed.delete(c.dataset.key);}else{opens.delete(c.dataset.key);closed.add(c.dataset.key);}}paintToggle();},'btn tiny');
+  toggleAll.id='toggleAllLessons';toggleAll.setAttribute('aria-controls','section-lesson-plans');
+  const paintToggle=()=>{toggleAll.textContent=cards.some(c=>c.open)?'Collapse all':'Expand all';};
+  for(const card of cards)card.addEventListener('toggle',paintToggle);
+  plans.id='section-lesson-plans';plans.append(...cards);paintToggle();toolbar.append(toggleAll);
+  tabPanel.append(toolbar,plans);return panel;
  }
  const o=s.sectionOverview;
  if(!o){
@@ -226,7 +251,7 @@ function sectionView(u,s){
   return panel;
  }
  // Primary blocks are open on first visit. The guide is read from JSON only.
- tabPanel.append(detail('Teaching Guide',teachingGuideView(o),'section-primary',viewKey+':guide',true));
+ tabPanel.append(detail('Teaching Guide',teachingGuideView(u,s),'section-primary',viewKey+':guide',true));
  const checklist=e('div','checklist-host');tabPanel.append(detail('Exercise Checklist',checklist,'section-primary checklist-block',viewKey+':checklist',true));
  checkPaint=()=>drawChecklist(checklist,u,s);checkPaint();
  const overviewGrid=e('div','section-facts'),goals=e('div','section-fact'),focus=e('div','section-fact');

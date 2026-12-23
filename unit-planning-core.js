@@ -71,6 +71,7 @@ function assess(input,normalize=false){
   const checklistIds=new Set();
   for(const s of u.sections){
    const o=s.sectionOverview;
+   for(const step of o.teachingGuide||[])for(const id of step.lessonIds||[])if(!lesIds.has(id))errors.push(s.title+' — '+step.title+': unknown Teaching Guide lesson ID '+id);
    for(const c of o.checklist){
     unique(checklistIds,c.id,'checklist item');prefix(c.id,s.id+'-C');
     for(const id of c.lessonIds)if(!lesIds.has(id))errors.push(c.id+': unknown lesson ID '+id);

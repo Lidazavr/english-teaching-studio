@@ -941,6 +941,15 @@
         "sourceReference": {
           "type": "string",
           "minLength": 1
+        },
+        "lessonIds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^OL[1-4]-U\\d{2}-L\\d{2,4}$"
+          },
+          "uniqueItems": true,
+          "description": "Optional stable lesson IDs of the same unit. Display numbering is derived from the current order within each lesson’s section."
         }
       },
       "required": [
