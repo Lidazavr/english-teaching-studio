@@ -253,35 +253,40 @@ window.ETS_MATERIAL_CATALOG = {
               "category": "03. Worksheets",
               "role": "worksheet",
               "optional": false,
-              "originalName": "worksheet.pdf"
+              "originalName": "worksheet.pdf",
+              "id": "OL1-U01-S03-WS01-F001"
             },
             {
               "path": "01. Unit 1 – I'm from Greenwich/03. Station 2/03. Worksheets/01. Where Is the Football – Reading and Grammar – Key.pdf",
               "category": "03. Worksheets",
               "role": "key",
               "optional": false,
-              "originalName": "worksheet_solution.pdf"
+              "originalName": "worksheet_solution.pdf",
+              "id": "OL1-U01-S03-WS01-F002"
             },
             {
               "path": "01. Unit 1 – I'm from Greenwich/03. Station 2/03. Worksheets/01. Where Is the Football – Comic.pdf",
               "category": "03. Worksheets",
               "role": "reading_text",
               "optional": false,
-              "originalName": "comic.pdf"
+              "originalName": "comic.pdf",
+              "id": "OL1-U01-S03-WS01-F003"
             },
             {
               "path": "01. Unit 1 – I'm from Greenwich/03. Station 2/03. Worksheets/01. Where Is the Football – Comic – 2 per Page.pdf",
               "category": "03. Worksheets",
               "role": "reading_text_2up",
               "optional": false,
-              "originalName": "2 pages.pdf"
+              "originalName": "2 pages.pdf",
+              "id": "OL1-U01-S03-WS01-F004"
             },
             {
               "path": "01. Unit 1 – I'm from Greenwich/03. Station 2/02. Images/Where Is the Football – Slides.zip",
               "category": "02. Images",
               "role": "Images",
               "optional": false,
-              "originalName": "Where_is_the_football_Folien.zip"
+              "originalName": "Where_is_the_football_Folien.zip",
+              "id": "OL1-U01-S03-WS01-F005"
             }
           ],
           "optional": false,
@@ -311,56 +316,64 @@ window.ETS_MATERIAL_CATALOG = {
               "category": "03. Worksheets",
               "role": "worksheet",
               "optional": false,
-              "originalName": "01. worksheet. Quest.pdf"
+              "originalName": "01. worksheet. Quest.pdf",
+              "id": "OL1-U01-S08-WS01-F001"
             },
             {
               "path": "01. Unit 1 – I'm from Greenwich/08. Extra Activities/03. Worksheets/01. The Missing Football – Comic – A4.pdf",
               "category": "03. Worksheets",
               "role": "reading_text",
               "optional": false,
-              "originalName": "The_Missing_Football_Comic_A4.pdf"
+              "originalName": "The_Missing_Football_Comic_A4.pdf",
+              "id": "OL1-U01-S08-WS01-F002"
             },
             {
               "path": "01. Unit 1 – I'm from Greenwich/08. Extra Activities/03. Worksheets/01. The Missing Football – Comic – 2 per Page.pdf",
               "category": "03. Worksheets",
               "role": "reading_text_2up",
               "optional": false,
-              "originalName": "comic_2xA5.pdf"
+              "originalName": "comic_2xA5.pdf",
+              "id": "OL1-U01-S08-WS01-F003"
             },
             {
               "path": "01. Unit 1 – I'm from Greenwich/08. Extra Activities/03. Worksheets/01. The Missing Football – Final Crossword.pdf",
               "category": "03. Worksheets",
               "role": "final_crossword",
               "optional": false,
-              "originalName": "02.crossword.pdf"
+              "originalName": "02.crossword.pdf",
+              "id": "OL1-U01-S08-WS01-F004"
             },
             {
               "path": "01. Unit 1 – I'm from Greenwich/08. Extra Activities/04. Audio and Video/01. The Missing Football – Listening – Combined.mp3",
               "category": "04. Audio and Video",
               "role": "Audio and Video",
               "optional": false,
-              "originalName": "The_Missing_Football_Audio_Combined.mp3"
+              "originalName": "The_Missing_Football_Audio_Combined.mp3",
+              "id": "OL1-U01-S08-WS01-F005"
             },
             {
               "path": "01. Unit 1 – I'm from Greenwich/08. Extra Activities/04. Audio and Video/01. The Missing Football – Listening – Dot.mp3",
               "category": "04. Audio and Video",
               "role": "Audio and Video",
               "optional": false,
-              "originalName": "01. Dot.mp3"
+              "originalName": "01. Dot.mp3",
+              "id": "OL1-U01-S08-WS01-F006"
             },
             {
               "path": "01. Unit 1 – I'm from Greenwich/08. Extra Activities/04. Audio and Video/01. The Missing Football – Listening – Luke.mp3",
               "category": "04. Audio and Video",
               "role": "Audio and Video",
               "optional": false,
-              "originalName": "02. Luke.mp3"
+              "originalName": "02. Luke.mp3",
+              "id": "OL1-U01-S08-WS01-F007"
             },
             {
               "path": "01. Unit 1 – I'm from Greenwich/08. Extra Activities/04. Audio and Video/01. The Missing Football – Listening – Dave.mp3",
               "category": "04. Audio and Video",
               "role": "Audio and Video",
               "optional": false,
-              "originalName": "03. Dave.mp3"
+              "originalName": "03. Dave.mp3",
+              "id": "OL1-U01-S08-WS01-F008"
             }
           ],
           "optional": false,
@@ -385,14 +398,16 @@ window.ETS_MATERIAL_CATALOG = {
               "category": "03. Worksheets",
               "role": "worksheet",
               "optional": false,
-              "originalName": "5K. School things_ worksheet.pdf"
+              "originalName": "5K. School things_ worksheet.pdf",
+              "id": "OL1-U02-S02-WS01-F001"
             },
             {
               "path": "02. Unit 2 – This is my school/02. Station 1/02. Images/School Things – Board.pdf",
               "category": "02. Images",
               "role": "Images",
               "optional": false,
-              "originalName": "Things_4_Board.pdf"
+              "originalName": "Things_4_Board.pdf",
+              "id": "OL1-U02-S02-WS01-F002"
             }
           ],
           "optional": false,
@@ -416,21 +431,24 @@ window.ETS_MATERIAL_CATALOG = {
               "category": "03. Worksheets",
               "role": "worksheet",
               "optional": false,
-              "originalName": "01.imperative_worksheet.pdf"
+              "originalName": "01.imperative_worksheet.pdf",
+              "id": "OL1-U02-S02-WS02-F001"
             },
             {
               "path": "02. Unit 2 – This is my school/02. Station 1/03. Worksheets/02. Imperative – School Rules – Reading – Key.pdf",
               "category": "03. Worksheets",
               "role": "key",
               "optional": false,
-              "originalName": "01.imperative_solution.pdf"
+              "originalName": "01.imperative_solution.pdf",
+              "id": "OL1-U02-S02-WS02-F002"
             },
             {
               "path": "02. Unit 2 – This is my school/02. Station 1/02. Images/Imperative – Grammar Explanation.webp",
               "category": "02. Images",
               "role": "Images",
               "optional": false,
-              "originalName": "03(3).webp"
+              "originalName": "03(3).webp",
+              "id": "OL1-U02-S02-WS02-F003"
             }
           ],
           "optional": false,
@@ -453,14 +471,16 @@ window.ETS_MATERIAL_CATALOG = {
               "category": "03. Worksheets",
               "role": "worksheet",
               "optional": false,
-              "originalName": "00.imperative_worksheet_v2.pdf"
+              "originalName": "00.imperative_worksheet_v2.pdf",
+              "id": "OL1-U02-S02-WS03-F001"
             },
             {
               "path": "02. Unit 2 – This is my school/02. Station 1/03. Worksheets/03. Imperative – Do and Don't – Key.pdf",
               "category": "03. Worksheets",
               "role": "key",
               "optional": false,
-              "originalName": "00.imperative_solution_v2.pdf"
+              "originalName": "00.imperative_solution_v2.pdf",
+              "id": "OL1-U02-S02-WS03-F002"
             }
           ],
           "optional": false,
@@ -483,14 +503,16 @@ window.ETS_MATERIAL_CATALOG = {
               "category": "03. Worksheets",
               "role": "worksheet",
               "optional": false,
-              "originalName": "04.imperative_worksheet_v3.pdf"
+              "originalName": "04.imperative_worksheet_v3.pdf",
+              "id": "OL1-U02-S02-WS04-F001"
             },
             {
               "path": "02. Unit 2 – This is my school/02. Station 1/03. Worksheets/04. Imperative – Do and Don't – Visual Support – Key.pdf",
               "category": "03. Worksheets",
               "role": "key",
               "optional": false,
-              "originalName": "04. imperative_solution_v3.pdf"
+              "originalName": "04. imperative_solution_v3.pdf",
+              "id": "OL1-U02-S02-WS04-F002"
             }
           ],
           "optional": false,
@@ -515,14 +537,16 @@ window.ETS_MATERIAL_CATALOG = {
               "category": "03. Worksheets",
               "role": "worksheet",
               "optional": false,
-              "originalName": "01. Imperativ (short) 2.pdf"
+              "originalName": "01. Imperativ (short) 2.pdf",
+              "id": "OL1-U02-S02-WS05-F001"
             },
             {
               "path": "02. Unit 2 – This is my school/02. Station 1/03. Worksheets/05. Imperative – Short Practice – 2 per Page.pdf",
               "category": "03. Worksheets",
               "role": "worksheet_2up",
               "optional": false,
-              "originalName": "01. Imperativ (short).pdf"
+              "originalName": "01. Imperativ (short).pdf",
+              "id": "OL1-U02-S02-WS05-F002"
             }
           ],
           "optional": false,
@@ -547,14 +571,16 @@ window.ETS_MATERIAL_CATALOG = {
               "category": "03. Worksheets",
               "role": "worksheet",
               "optional": false,
-              "originalName": "02. Comics and Tasks.pdf"
+              "originalName": "02. Comics and Tasks.pdf",
+              "id": "OL1-U02-S02-WS06-F001"
             },
             {
               "path": "02. Unit 2 – This is my school/02. Station 1/03. Worksheets/06. Jay’s First Day at TTS – Comic and Tasks – Key.pdf",
               "category": "03. Worksheets",
               "role": "key",
               "optional": false,
-              "originalName": "jay_comic_tasks_solution.pdf"
+              "originalName": "jay_comic_tasks_solution.pdf",
+              "id": "OL1-U02-S02-WS06-F002"
             }
           ],
           "optional": false,
@@ -579,14 +605,16 @@ window.ETS_MATERIAL_CATALOG = {
               "category": "03. Worksheets",
               "role": "worksheet_2up",
               "optional": false,
-              "originalName": "a_an.pdf"
+              "originalName": "a_an.pdf",
+              "id": "OL1-U02-S02-WS07-F001"
             },
             {
               "path": "02. Unit 2 – This is my school/02. Station 1/02. Images/Articles – A, An and The – Grammar Explanation.png",
               "category": "02. Images",
               "role": "Images",
               "optional": false,
-              "originalName": "03.png"
+              "originalName": "03.png",
+              "id": "OL1-U02-S02-WS07-F002"
             }
           ],
           "optional": false,
@@ -611,14 +639,16 @@ window.ETS_MATERIAL_CATALOG = {
               "category": "03. Worksheets",
               "role": "worksheet",
               "optional": false,
-              "originalName": "school_things_A5.pdf"
+              "originalName": "school_things_A5.pdf",
+              "id": "OL1-U02-S02-WS08-F001"
             },
             {
               "path": "02. Unit 2 – This is my school/02. Station 1/03. Worksheets/08. School Things – Picture Labelling and Articles – 2 per Page.pdf",
               "category": "03. Worksheets",
               "role": "worksheet_2up",
               "optional": false,
-              "originalName": "school_things_2xA5.pdf"
+              "originalName": "school_things_2xA5.pdf",
+              "id": "OL1-U02-S02-WS08-F002"
             }
           ],
           "optional": false,
@@ -643,14 +673,16 @@ window.ETS_MATERIAL_CATALOG = {
               "category": "03. Worksheets",
               "role": "worksheet_2up",
               "optional": false,
-              "originalName": "imperative_2xA5_beidseitig.pdf"
+              "originalName": "imperative_2xA5_beidseitig.pdf",
+              "id": "OL1-U02-S02-WS09-F001"
             },
             {
               "path": "02. Unit 2 – This is my school/02. Station 1/03. Worksheets/09. Imperative – School Rules – Bilingual Short Practice – Key.pdf",
               "category": "03. Worksheets",
               "role": "key",
               "optional": false,
-              "originalName": "imperative_2xA5_beidseitig_Loesungen.pdf"
+              "originalName": "imperative_2xA5_beidseitig_Loesungen.pdf",
+              "id": "OL1-U02-S02-WS09-F002"
             }
           ],
           "optional": false,
@@ -674,35 +706,40 @@ window.ETS_MATERIAL_CATALOG = {
               "category": "03. Worksheets",
               "role": "worksheet",
               "optional": false,
-              "originalName": "5K. School subjects_worksheet.pdf"
+              "originalName": "5K. School subjects_worksheet.pdf",
+              "id": "OL1-U02-S03-WS01-F001"
             },
             {
               "path": "02. Unit 2 – This is my school/03. Station 2/03. Worksheets/01. My School Day – Listening – Key.pdf",
               "category": "03. Worksheets",
               "role": "key",
               "optional": false,
-              "originalName": "5K_School_subjects_worksheet_answers.pdf"
+              "originalName": "5K_School_subjects_worksheet_answers.pdf",
+              "id": "OL1-U02-S03-WS01-F002"
             },
             {
               "path": "02. Unit 2 – This is my school/03. Station 2/03. Worksheets/01. My School Day – Listening.docx",
               "category": "03. Worksheets",
               "role": "editable",
               "optional": false,
-              "originalName": "My_School_Day_Listening_Worksheet.docx"
+              "originalName": "My_School_Day_Listening_Worksheet.docx",
+              "id": "OL1-U02-S03-WS01-F003"
             },
             {
               "path": "02. Unit 2 – This is my school/03. Station 2/01. Preps/My School Day – Transcript.webp",
               "category": "01. Preps",
               "role": "Preps",
               "optional": false,
-              "originalName": "Text.webp"
+              "originalName": "Text.webp",
+              "id": "OL1-U02-S03-WS01-F004"
             },
             {
               "path": "02. Unit 2 – This is my school/03. Station 2/04. Audio and Video/My School Day.mp3",
               "category": "04. Audio and Video",
               "role": "Audio and Video",
               "optional": false,
-              "originalName": "My School.mp3"
+              "originalName": "My School.mp3",
+              "id": "OL1-U02-S03-WS01-F005"
             }
           ],
           "optional": false,
@@ -725,7 +762,8 @@ window.ETS_MATERIAL_CATALOG = {
               "category": "03. Worksheets",
               "role": "worksheet",
               "optional": false,
-              "originalName": "school_subjects_tasks1-3.pdf"
+              "originalName": "school_subjects_tasks1-3.pdf",
+              "id": "OL1-U02-S03-WS02-F001"
             }
           ],
           "optional": false,
@@ -748,7 +786,8 @@ window.ETS_MATERIAL_CATALOG = {
               "category": "03. Worksheets",
               "role": "worksheet",
               "optional": false,
-              "originalName": "school_subjects_grade5 (1).pdf"
+              "originalName": "school_subjects_grade5 (1).pdf",
+              "id": "OL1-U02-S03-WS03-F001"
             }
           ],
           "optional": false,
@@ -771,14 +810,16 @@ window.ETS_MATERIAL_CATALOG = {
               "category": "03. Worksheets",
               "role": "worksheet",
               "optional": false,
-              "originalName": "School Subjects Extra.pdf"
+              "originalName": "School Subjects Extra.pdf",
+              "id": "OL1-U02-S03-WS04-F001"
             },
             {
               "path": "02. Unit 2 – This is my school/03. Station 2/03. Worksheets/04. School Subjects – Reading and Vocabulary – Key.pdf",
               "category": "03. Worksheets",
               "role": "key",
               "optional": false,
-              "originalName": "school_subjects_answer_key.pdf"
+              "originalName": "school_subjects_answer_key.pdf",
+              "id": "OL1-U02-S03-WS04-F002"
             }
           ],
           "optional": false,
@@ -801,7 +842,8 @@ window.ETS_MATERIAL_CATALOG = {
               "category": "03. Worksheets",
               "role": "worksheet",
               "optional": false,
-              "originalName": "connect_pairs_subjects.pdf"
+              "originalName": "connect_pairs_subjects.pdf",
+              "id": "OL1-U02-S03-WS05-F001"
             }
           ],
           "optional": false,
@@ -823,7 +865,8 @@ window.ETS_MATERIAL_CATALOG = {
               "category": "03. Worksheets",
               "role": "worksheet",
               "optional": false,
-              "originalName": "connect_pairs_subjects (1).pdf"
+              "originalName": "connect_pairs_subjects (1).pdf",
+              "id": "OL1-U02-S03-WS06-F001"
             }
           ],
           "optional": false,
@@ -845,14 +888,16 @@ window.ETS_MATERIAL_CATALOG = {
               "category": "03. Worksheets",
               "role": "worksheet",
               "optional": false,
-              "originalName": "word_search_subjects.pdf"
+              "originalName": "word_search_subjects.pdf",
+              "id": "OL1-U02-S03-WS07-F001"
             },
             {
               "path": "02. Unit 2 – This is my school/03. Station 2/03. Worksheets/07. School Subjects – Word Search – Key.pdf",
               "category": "03. Worksheets",
               "role": "key",
               "optional": false,
-              "originalName": "word_search_subjects_solution.pdf"
+              "originalName": "word_search_subjects_solution.pdf",
+              "id": "OL1-U02-S03-WS07-F002"
             }
           ],
           "optional": false,
@@ -874,7 +919,8 @@ window.ETS_MATERIAL_CATALOG = {
               "category": "03. Worksheets",
               "role": "worksheet",
               "optional": false,
-              "originalName": "School_Subjects_Comtinue.pdf"
+              "originalName": "School_Subjects_Comtinue.pdf",
+              "id": "OL1-U02-S03-WS08-F001"
             }
           ],
           "optional": false,
@@ -899,14 +945,16 @@ window.ETS_MATERIAL_CATALOG = {
               "category": "03. Worksheets",
               "role": "worksheet",
               "optional": false,
-              "originalName": "02. to_be_worksheet.pdf"
+              "originalName": "02. to_be_worksheet.pdf",
+              "id": "OL1-U02-S03-WS09-F001"
             },
             {
               "path": "02. Unit 2 – This is my school/03. Station 2/03. Worksheets/09. To Be – Grammar and Vocabulary – Key.pdf",
               "category": "03. Worksheets",
               "role": "key",
               "optional": false,
-              "originalName": "02. to_be_solution.pdf"
+              "originalName": "02. to_be_solution.pdf",
+              "id": "OL1-U02-S03-WS09-F002"
             }
           ],
           "optional": false,
@@ -931,14 +979,16 @@ window.ETS_MATERIAL_CATALOG = {
               "category": "03. Worksheets",
               "role": "worksheet",
               "optional": false,
-              "originalName": "revision.pdf"
+              "originalName": "revision.pdf",
+              "id": "OL1-U02-S03-WS10-F001"
             },
             {
               "path": "02. Unit 2 – This is my school/03. Station 2/03. Worksheets/10. School Timetable and Partner Interview – Key.pdf",
               "category": "03. Worksheets",
               "role": "key",
               "optional": false,
-              "originalName": "revision_solution.pdf"
+              "originalName": "revision_solution.pdf",
+              "id": "OL1-U02-S03-WS10-F002"
             }
           ],
           "optional": false,
@@ -964,14 +1014,16 @@ window.ETS_MATERIAL_CATALOG = {
               "category": "03. Worksheets",
               "role": "worksheet_2up",
               "optional": false,
-              "originalName": "days_subjects_2xA5_beidseitig.pdf"
+              "originalName": "days_subjects_2xA5_beidseitig.pdf",
+              "id": "OL1-U02-S03-WS11-F001"
             },
             {
               "path": "02. Unit 2 – This is my school/03. Station 2/03. Worksheets/11. Days and School Subjects – Vocabulary and Practice – Key.pdf",
               "category": "03. Worksheets",
               "role": "key",
               "optional": false,
-              "originalName": "days_subjects_2xA5_Loesungen.pdf"
+              "originalName": "days_subjects_2xA5_Loesungen.pdf",
+              "id": "OL1-U02-S03-WS11-F002"
             }
           ],
           "optional": false,
@@ -1001,14 +1053,16 @@ window.ETS_MATERIAL_CATALOG = {
               "category": "03. Worksheets",
               "role": "worksheet_bw_2up",
               "optional": false,
-              "originalName": "find_someone_who_2xA5 BW.pdf"
+              "originalName": "find_someone_who_2xA5 BW.pdf",
+              "id": "OL1-U02-S04-WS01-F001"
             },
             {
               "path": "02. Unit 2 – This is my school/04. Reading Corner/03. Worksheets/01. Find Someone Who – Can and Abilities – Colour.pdf",
               "category": "03. Worksheets",
               "role": "worksheet_colour_2up",
               "optional": false,
-              "originalName": "find_someone_who_2xA5.pdf"
+              "originalName": "find_someone_who_2xA5.pdf",
+              "id": "OL1-U02-S04-WS01-F002"
             }
           ],
           "optional": false,
@@ -1034,14 +1088,16 @@ window.ETS_MATERIAL_CATALOG = {
               "category": "03. Worksheets",
               "role": "worksheet",
               "optional": false,
-              "originalName": "A_new_school_Arbeitsblatt.pdf"
+              "originalName": "A_new_school_Arbeitsblatt.pdf",
+              "id": "OL1-U02-S05-WS01-F001"
             },
             {
               "path": "02. Unit 2 – This is my school/05. Mediation/03. Worksheets/01. A New School – Mediation – Key.pdf",
               "category": "03. Worksheets",
               "role": "key",
               "optional": false,
-              "originalName": "A_new_school_Loesungen.pdf"
+              "originalName": "A_new_school_Loesungen.pdf",
+              "id": "OL1-U02-S05-WS01-F002"
             }
           ],
           "optional": false,
@@ -1067,14 +1123,16 @@ window.ETS_MATERIAL_CATALOG = {
               "category": "03. Worksheets",
               "role": "worksheet_2up",
               "optional": false,
-              "originalName": "making_friends_2xA5.pdf"
+              "originalName": "making_friends_2xA5.pdf",
+              "id": "OL1-U02-S06-WS01-F001"
             },
             {
               "path": "02. Unit 2 – This is my school/06. Film Corner/03. Worksheets/01. Making Friends – Viewing – Key.webp",
               "category": "03. Worksheets",
               "role": "key",
               "optional": false,
-              "originalName": "making_friends_Loesungen.webp"
+              "originalName": "making_friends_Loesungen.webp",
+              "id": "OL1-U02-S06-WS01-F002"
             }
           ],
           "optional": false,
@@ -1099,14 +1157,16 @@ window.ETS_MATERIAL_CATALOG = {
               "category": "03. Worksheets",
               "role": "worksheet",
               "optional": false,
-              "originalName": "03.school_revision_worksheet.pdf"
+              "originalName": "03.school_revision_worksheet.pdf",
+              "id": "OL1-U02-S07-WS01-F001"
             },
             {
               "path": "02. Unit 2 – This is my school/07. Checkpoint/03. Worksheets/01. Unit Revision – School Vocabulary and Grammar – Key.pdf",
               "category": "03. Worksheets",
               "role": "key",
               "optional": false,
-              "originalName": "03.school_revision_solution.pdf"
+              "originalName": "03.school_revision_solution.pdf",
+              "id": "OL1-U02-S07-WS01-F002"
             }
           ],
           "optional": false,
@@ -1133,14 +1193,16 @@ window.ETS_MATERIAL_CATALOG = {
               "category": "03. Worksheets",
               "role": "worksheet",
               "optional": false,
-              "originalName": "01(2).webp"
+              "originalName": "01(2).webp",
+              "id": "OL1-U02-S07-WS02-F001"
             },
             {
               "path": "02. Unit 2 – This is my school/07. Checkpoint/03. Worksheets/02. Workbook – Step by Step – pp. 32-33.webp",
               "category": "03. Worksheets",
               "role": "worksheet_scaffolded",
               "optional": false,
-              "originalName": "03.webp"
+              "originalName": "03.webp",
+              "id": "OL1-U02-S07-WS02-F002"
             }
           ],
           "optional": false,
@@ -1164,21 +1226,24 @@ window.ETS_MATERIAL_CATALOG = {
               "category": "03. Worksheets",
               "role": "cards",
               "optional": false,
-              "originalName": "bingo_cards_words.pdf"
+              "originalName": "bingo_cards_words.pdf",
+              "id": "OL1-U02-S08-WS01-F001"
             },
             {
               "path": "02. Unit 2 – This is my school/08. Extra Activities/03. Worksheets/01. School Vocabulary – Bingo Call List.pdf",
               "category": "03. Worksheets",
               "role": "call_list",
               "optional": false,
-              "originalName": "bingo_calllist.pdf"
+              "originalName": "bingo_calllist.pdf",
+              "id": "OL1-U02-S08-WS01-F002"
             },
             {
               "path": "02. Unit 2 – This is my school/08. Extra Activities/02. Images/School Vocabulary – Bingo Slides.zip",
               "category": "02. Images",
               "role": "Images",
               "optional": false,
-              "originalName": "bingo_slides.zip"
+              "originalName": "bingo_slides.zip",
+              "id": "OL1-U02-S08-WS01-F003"
             }
           ],
           "optional": false,
@@ -1202,14 +1267,16 @@ window.ETS_MATERIAL_CATALOG = {
               "category": "03. Worksheets",
               "role": "worksheet",
               "optional": false,
-              "originalName": "EXTRA_detective.pdf"
+              "originalName": "EXTRA_detective.pdf",
+              "id": "OL1-U02-S08-WS02-F001"
             },
             {
               "path": "02. Unit 2 – This is my school/08. Extra Activities/03. Worksheets/02. The Secret Message – Detective Story – Key.pdf",
               "category": "03. Worksheets",
               "role": "key",
               "optional": false,
-              "originalName": "EXTRA_detective_solution.pdf"
+              "originalName": "EXTRA_detective_solution.pdf",
+              "id": "OL1-U02-S08-WS02-F002"
             }
           ],
           "optional": false,
@@ -1231,7 +1298,8 @@ window.ETS_MATERIAL_CATALOG = {
               "category": "03. Worksheets",
               "role": "worksheet",
               "optional": false,
-              "originalName": "my_passport_A5_2up.pdf"
+              "originalName": "my_passport_A5_2up.pdf",
+              "id": "OL1-U02-S08-WS03-F001"
             }
           ],
           "optional": false,
@@ -1255,14 +1323,16 @@ window.ETS_MATERIAL_CATALOG = {
               "category": "03. Worksheets",
               "role": "worksheet",
               "optional": false,
-              "originalName": "fastfinishers.pdf"
+              "originalName": "fastfinishers.pdf",
+              "id": "OL1-U02-S08-WS04-F001"
             },
             {
               "path": "02. Unit 2 – This is my school/08. Extra Activities/03. Worksheets/04. School Vocabulary – Fast Finishers – Key.pdf",
               "category": "03. Worksheets",
               "role": "key",
               "optional": false,
-              "originalName": "fastfinishers_solution.pdf"
+              "originalName": "fastfinishers_solution.pdf",
+              "id": "OL1-U02-S08-WS04-F002"
             }
           ],
           "optional": false,
@@ -1287,28 +1357,32 @@ window.ETS_MATERIAL_CATALOG = {
               "category": "03. Worksheets",
               "role": "writing_support_and_cutouts",
               "optional": false,
-              "originalName": "handout_wishes_cutouts.pdf"
+              "originalName": "handout_wishes_cutouts.pdf",
+              "id": "OL1-U02-S08-WS05-F001"
             },
             {
               "path": "02. Unit 2 – This is my school/08. Extra Activities/03. Worksheets/05. Christmas Cards – Reindeer.pdf",
               "category": "03. Worksheets",
               "role": "card_template",
               "optional": false,
-              "originalName": "rudolph_card_print.pdf"
+              "originalName": "rudolph_card_print.pdf",
+              "id": "OL1-U02-S08-WS05-F002"
             },
             {
               "path": "02. Unit 2 – This is my school/08. Extra Activities/03. Worksheets/05. Christmas Cards – Christmas Tree.pdf",
               "category": "03. Worksheets",
               "role": "card_template",
               "optional": false,
-              "originalName": "tree_card_print.pdf"
+              "originalName": "tree_card_print.pdf",
+              "id": "OL1-U02-S08-WS05-F003"
             },
             {
               "path": "02. Unit 2 – This is my school/08. Extra Activities/03. Worksheets/05. Christmas Cards – Snowman.pdf",
               "category": "03. Worksheets",
               "role": "card_template",
               "optional": false,
-              "originalName": "snowman_card_print.pdf"
+              "originalName": "snowman_card_print.pdf",
+              "id": "OL1-U02-S08-WS05-F004"
             }
           ],
           "optional": false,
@@ -1333,21 +1407,24 @@ window.ETS_MATERIAL_CATALOG = {
               "category": "03. Worksheets",
               "role": "worksheet",
               "optional": false,
-              "originalName": "free_time_A4.pdf"
+              "originalName": "free_time_A4.pdf",
+              "id": "OL1-U03-S01-WS01-F001"
             },
             {
               "path": "03. Unit 3 – My free time/01. Way In/03. Worksheets/01. My Free Time – Vocabulary Practice – 2 per Page.pdf",
               "category": "03. Worksheets",
               "role": "worksheet_2up",
               "optional": false,
-              "originalName": "free_time_2xA5.pdf"
+              "originalName": "free_time_2xA5.pdf",
+              "id": "OL1-U03-S01-WS01-F002"
             },
             {
               "path": "03. Unit 3 – My free time/01. Way In/03. Worksheets/01. My Free Time – Vocabulary Practice – Key.pdf",
               "category": "03. Worksheets",
               "role": "key",
               "optional": false,
-              "originalName": "free_time_Loesungen.pdf"
+              "originalName": "free_time_Loesungen.pdf",
+              "id": "OL1-U03-S01-WS01-F003"
             }
           ],
           "optional": false,
@@ -1372,14 +1449,16 @@ window.ETS_MATERIAL_CATALOG = {
               "category": "03. Worksheets",
               "role": "worksheet_2up",
               "optional": false,
-              "originalName": "speaking_card_2xA5.pdf"
+              "originalName": "speaking_card_2xA5.pdf",
+              "id": "OL1-U03-S01-WS02-F001"
             },
             {
               "path": "03. Unit 3 – My free time/01. Way In/02. Images/My Free Time – Speaking Activity – Board.png",
               "category": "02. Images",
               "role": "Images",
               "optional": false,
-              "originalName": "Talking About Free Time.png"
+              "originalName": "Talking About Free Time.png",
+              "id": "OL1-U03-S01-WS02-F002"
             }
           ],
           "optional": false,
@@ -1406,28 +1485,32 @@ window.ETS_MATERIAL_CATALOG = {
               "category": "03. Worksheets",
               "role": "worksheet",
               "optional": false,
-              "originalName": "zoo_Loesungen_beidseitig (1).pdf"
+              "originalName": "zoo_Loesungen_beidseitig (1).pdf",
+              "id": "OL1-U03-S02-WS01-F001"
             },
             {
               "path": "03. Unit 3 – My free time/02. Station 1/03. Worksheets/01. At the Zoo – Reading and Listening – Key.pdf",
               "category": "03. Worksheets",
               "role": "key",
               "optional": false,
-              "originalName": "zoo_Arbeitsblatt_beidseitig.pdf"
+              "originalName": "zoo_Arbeitsblatt_beidseitig.pdf",
+              "id": "OL1-U03-S02-WS01-F002"
             },
             {
               "path": "03. Unit 3 – My free time/02. Station 1/03. Worksheets/01. At the Zoo – Reading Only.pdf",
               "category": "03. Worksheets",
               "role": "worksheet_reading_only",
               "optional": false,
-              "originalName": "zoo_reading_A4.pdf"
+              "originalName": "zoo_reading_A4.pdf",
+              "id": "OL1-U03-S02-WS01-F003"
             },
             {
               "path": "03. Unit 3 – My free time/02. Station 1/04. Audio and Video/At the Zoo – Ben’s Zoo Story.mp3",
               "category": "04. Audio and Video",
               "role": "Audio and Video",
               "optional": false,
-              "originalName": "At the zoo.mp3"
+              "originalName": "At the zoo.mp3",
+              "id": "OL1-U03-S02-WS01-F004"
             }
           ],
           "optional": false,
@@ -1459,14 +1542,16 @@ window.ETS_MATERIAL_CATALOG = {
               "category": "03. Worksheets",
               "role": "worksheet",
               "optional": false,
-              "originalName": "Animal_Facts_A4_Doppelseitig_2xA5.pdf"
+              "originalName": "Animal_Facts_A4_Doppelseitig_2xA5.pdf",
+              "id": "OL1-U03-S02-WS02-F001"
             },
             {
               "path": "03. Unit 3 – My free time/02. Station 1/03. Worksheets/02. Animal Facts – Animal Profiles – Key.pdf",
               "category": "03. Worksheets",
               "role": "key",
               "optional": false,
-              "originalName": "Animal_Facts_Loesungen_A4_Doppelseitig_2xA5.pdf"
+              "originalName": "Animal_Facts_Loesungen_A4_Doppelseitig_2xA5.pdf",
+              "id": "OL1-U03-S02-WS02-F002"
             }
           ],
           "optional": false,
@@ -1490,7 +1575,8 @@ window.ETS_MATERIAL_CATALOG = {
               "category": "03. Worksheets",
               "role": "worksheet",
               "optional": true,
-              "originalName": "02.png"
+              "originalName": "02.png",
+              "id": "OL1-U03-S02-WS03-F001"
             }
           ],
           "optional": true,
@@ -1516,14 +1602,16 @@ window.ETS_MATERIAL_CATALOG = {
               "category": "03. Worksheets",
               "role": "worksheet_2up",
               "optional": false,
-              "originalName": "At_the_Zoo_Arbeitsblatt_2xA5.pdf"
+              "originalName": "At_the_Zoo_Arbeitsblatt_2xA5.pdf",
+              "id": "OL1-U03-S02-WS04-F001"
             },
             {
               "path": "03. Unit 3 – My free time/02. Station 1/03. Worksheets/04. At the Zoo – Listening and Crack the Code – Key.pdf",
               "category": "03. Worksheets",
               "role": "key",
               "optional": false,
-              "originalName": "At_the_Zoo_Loesungen_2xA5.pdf"
+              "originalName": "At_the_Zoo_Loesungen_2xA5.pdf",
+              "id": "OL1-U03-S02-WS04-F002"
             }
           ],
           "optional": false,
@@ -1551,28 +1639,32 @@ window.ETS_MATERIAL_CATALOG = {
               "category": "03. Worksheets",
               "role": "worksheet",
               "optional": false,
-              "originalName": "zoo_v2_beidseitig.pdf"
+              "originalName": "zoo_v2_beidseitig.pdf",
+              "id": "OL1-U03-S02-WS05-F001"
             },
             {
               "path": "03. Unit 3 – My free time/02. Station 1/03. Worksheets/05. At the Zoo – Listening, Riddles and Simple Present – Key.pdf",
               "category": "03. Worksheets",
               "role": "key",
               "optional": false,
-              "originalName": "zoo_v2_Loesungen.pdf"
+              "originalName": "zoo_v2_Loesungen.pdf",
+              "id": "OL1-U03-S02-WS05-F002"
             },
             {
               "path": "03. Unit 3 – My free time/02. Station 1/02. Images/Simple Present – Affirmative – Grammar Explanation.webp",
               "category": "02. Images",
               "role": "Images",
               "optional": false,
-              "originalName": "01(3).webp"
+              "originalName": "01(3).webp",
+              "id": "OL1-U03-S02-WS05-F003"
             },
             {
               "path": "03. Unit 3 – My free time/02. Station 1/02. Images/Simple Present – I Like Chain – Speaking Activity.webp",
               "category": "02. Images",
               "role": "Images",
               "optional": false,
-              "originalName": "02.webp"
+              "originalName": "02.webp",
+              "id": "OL1-U03-S02-WS05-F004"
             }
           ],
           "optional": false,
@@ -1597,7 +1689,8 @@ window.ETS_MATERIAL_CATALOG = {
               "category": "03. Worksheets",
               "role": "worksheet",
               "optional": true,
-              "originalName": "03(1).webp"
+              "originalName": "03(1).webp",
+              "id": "OL1-U03-S02-WS06-F001"
             }
           ],
           "optional": true,
@@ -1623,21 +1716,24 @@ window.ETS_MATERIAL_CATALOG = {
               "category": "03. Worksheets",
               "role": "worksheet_2up",
               "optional": false,
-              "originalName": "zoo_extras_2xA5.pdf"
+              "originalName": "zoo_extras_2xA5.pdf",
+              "id": "OL1-U03-S08-WS01-F001"
             },
             {
               "path": "03. Unit 3 – My free time/08. Extra Activities/03. Worksheets/01. Zoo Animals – Word Search and Crossword – Key.pdf",
               "category": "03. Worksheets",
               "role": "key",
               "optional": false,
-              "originalName": "zoo_extras_Loesungen.pdf"
+              "originalName": "zoo_extras_Loesungen.pdf",
+              "id": "OL1-U03-S08-WS01-F002"
             },
             {
               "path": "03. Unit 3 – My free time/08. Extra Activities/03. Worksheets/01. Zoo Animals – Word Search and Crossword – No Pictures.pdf",
               "category": "03. Worksheets",
               "role": "worksheet_2up_text_only",
               "optional": false,
-              "originalName": "zoo_extras_2xA5.pdf"
+              "originalName": "zoo_extras_2xA5.pdf",
+              "id": "OL1-U03-S08-WS01-F003"
             }
           ],
           "optional": false,
@@ -1662,7 +1758,8 @@ window.ETS_MATERIAL_CATALOG = {
               "category": "03. Worksheets",
               "role": "worksheet_2up",
               "optional": false,
-              "originalName": "My_school_timetable_2xA5.pdf"
+              "originalName": "My_school_timetable_2xA5.pdf",
+              "id": "OL1-U02-S03-WS12-F001"
             }
           ],
           "optional": false,
@@ -1687,21 +1784,24 @@ window.ETS_MATERIAL_CATALOG = {
               "category": "03. Worksheets",
               "role": "test_2up",
               "optional": false,
-              "originalName": "vocab_test_26_Varianten_2xA5.pdf"
+              "originalName": "vocab_test_26_Varianten_2xA5.pdf",
+              "id": "OL1-U02-S03-WS13-F001"
             },
             {
               "path": "02. Unit 2 – This is my school/03. Station 2/03. Worksheets/13. Days and School Subjects – Vocabulary Test – Key.pdf",
               "category": "03. Worksheets",
               "role": "key",
               "optional": false,
-              "originalName": "vocab_test_26_Varianten_Loesungen.pdf"
+              "originalName": "vocab_test_26_Varianten_Loesungen.pdf",
+              "id": "OL1-U02-S03-WS13-F002"
             },
             {
               "path": "02. Unit 2 – This is my school/03. Station 2/03. Worksheets/13. Days and School Subjects – Vocabulary Test – Assessment Criteria.pdf",
               "category": "03. Worksheets",
               "role": "assessment_criteria",
               "optional": false,
-              "originalName": "Bewertung_Legende_A5.pdf"
+              "originalName": "Bewertung_Legende_A5.pdf",
+              "id": "OL1-U02-S03-WS13-F003"
             }
           ],
           "optional": false,
@@ -1726,7 +1826,8 @@ window.ETS_MATERIAL_CATALOG = {
               "category": "03. Worksheets",
               "role": "reading_assessment",
               "optional": false,
-              "originalName": "Lesekontrolle.pdf"
+              "originalName": "Lesekontrolle.pdf",
+              "id": "OL1-U02-S03-WS14-F001"
             }
           ],
           "optional": false,
@@ -1756,14 +1857,16 @@ window.ETS_MATERIAL_CATALOG = {
               "category": "03. Worksheets",
               "role": "worksheet",
               "optional": false,
-              "originalName": "Schule_to_be_beidseitig.pdf"
+              "originalName": "Schule_to_be_beidseitig.pdf",
+              "id": "OL1-U02-S03-WS15-F001"
             },
             {
               "path": "02. Unit 2 – This is my school/03. Station 2/03. Worksheets/15. To Be – Questions, Negatives and School Vocabulary – Key.pdf",
               "category": "03. Worksheets",
               "role": "key",
               "optional": false,
-              "originalName": "Schule_to_be_Loesungen.pdf"
+              "originalName": "Schule_to_be_Loesungen.pdf",
+              "id": "OL1-U02-S03-WS15-F002"
             }
           ],
           "optional": false,
@@ -1789,21 +1892,24 @@ window.ETS_MATERIAL_CATALOG = {
               "category": "03. Worksheets",
               "role": "card_template",
               "optional": false,
-              "originalName": "handout1_card.pdf"
+              "originalName": "handout1_card.pdf",
+              "id": "OL1-U02-S08-WS06-F001"
             },
             {
               "path": "02. Unit 2 – This is my school/08. Extra Activities/03. Worksheets/06. Christmas Cards – 3D Figures and Wishes.pdf",
               "category": "03. Worksheets",
               "role": "cutouts_and_writing_support",
               "optional": false,
-              "originalName": "handout2_figures_wishes.pdf"
+              "originalName": "handout2_figures_wishes.pdf",
+              "id": "OL1-U02-S08-WS06-F002"
             },
             {
               "path": "02. Unit 2 – This is my school/08. Extra Activities/02. Images/06. Christmas Cards – 3D Card Instructions.png",
               "category": "02. Images",
               "role": "Images",
               "optional": false,
-              "originalName": "Download.png"
+              "originalName": "Download.png",
+              "id": "OL1-U02-S08-WS06-F003"
             }
           ],
           "optional": false,
@@ -1829,7 +1935,8 @@ window.ETS_MATERIAL_CATALOG = {
               "category": "03. Worksheets",
               "role": "worksheet",
               "optional": false,
-              "originalName": "01. 5K Worksheet. Rooms.pdf"
+              "originalName": "01. 5K Worksheet. Rooms.pdf",
+              "id": "OL1-U01-S03-WS02-F001"
             }
           ],
           "optional": false,
@@ -1856,7 +1963,8 @@ window.ETS_MATERIAL_CATALOG = {
               "category": "03. Worksheets",
               "role": "worksheet",
               "optional": false,
-              "originalName": "5K Worksheet. Rooms v2.pdf"
+              "originalName": "5K Worksheet. Rooms v2.pdf",
+              "id": "OL1-U01-S03-WS03-F001"
             }
           ],
           "optional": false,
@@ -1875,7 +1983,8 @@ window.ETS_MATERIAL_CATALOG = {
               "category": "02. Images",
               "role": "Images",
               "optional": false,
-              "originalName": "Wimmelbild_school_things_prepositions.png"
+              "originalName": "Wimmelbild_school_things_prepositions.png",
+              "id": "OL1-AUX01-F001"
             }
           ],
           "links": [],
@@ -1893,7 +2002,8 @@ window.ETS_MATERIAL_CATALOG = {
               "category": "02. Images",
               "role": "Images",
               "optional": false,
-              "originalName": "Guess the Subject.pptx"
+              "originalName": "Guess the Subject.pptx",
+              "id": "OL1-AUX04-F001"
             }
           ],
           "links": [],
@@ -1911,7 +2021,8 @@ window.ETS_MATERIAL_CATALOG = {
               "category": "04. Audio and Video",
               "role": "Audio and Video",
               "optional": false,
-              "originalName": "school_dialogues_numbered.mp3"
+              "originalName": "school_dialogues_numbered.mp3",
+              "id": "OL1-AUX08-F001"
             }
           ],
           "links": [],
@@ -1929,7 +2040,8 @@ window.ETS_MATERIAL_CATALOG = {
               "category": "02. Images",
               "role": "Images",
               "optional": false,
-              "originalName": "listening_school_timetable.png"
+              "originalName": "listening_school_timetable.png",
+              "id": "OL1-AUX09-F001"
             }
           ],
           "links": [],
@@ -1947,7 +2059,8 @@ window.ETS_MATERIAL_CATALOG = {
               "category": "02. Images",
               "role": "Images",
               "optional": false,
-              "originalName": "school_vocab_3x3.png"
+              "originalName": "school_vocab_3x3.png",
+              "id": "OL1-AUX14-F001"
             }
           ],
           "links": [],
@@ -1965,7 +2078,8 @@ window.ETS_MATERIAL_CATALOG = {
               "category": "02. Images",
               "role": "Images",
               "optional": false,
-              "originalName": "02.png"
+              "originalName": "02.png",
+              "id": "OL1-AUX15-F001"
             }
           ],
           "links": [],
@@ -1983,7 +2097,8 @@ window.ETS_MATERIAL_CATALOG = {
               "category": "02. Images",
               "role": "Images",
               "optional": false,
-              "originalName": "06.webp"
+              "originalName": "06.webp",
+              "id": "OL1-AUX19-F001"
             }
           ],
           "links": [],
@@ -2001,7 +2116,8 @@ window.ETS_MATERIAL_CATALOG = {
               "category": "02. Images",
               "role": "Images",
               "optional": false,
-              "originalName": "02(1).webp"
+              "originalName": "02(1).webp",
+              "id": "OL1-AUX22-F001"
             }
           ],
           "links": [],
@@ -2247,14 +2363,16 @@ window.ETS_MATERIAL_CATALOG = {
               "category": "03. Worksheets",
               "role": "worksheet",
               "optional": false,
-              "originalName": "01. What Did Jay Do.pdf"
+              "originalName": "01. What Did Jay Do.pdf",
+              "id": "OL2-U01-S02-WS01-F001"
             },
             {
               "path": "01. Unit 1 – Friends/02. Station 1/03. Worksheets/01. What Did Jay Do in the Holidays – Board Cards.pdf",
               "category": "03. Worksheets",
               "role": "board_cards",
               "optional": false,
-              "originalName": "01. Jay_Holidays_A4_Board_Cards.pdf"
+              "originalName": "01. Jay_Holidays_A4_Board_Cards.pdf",
+              "id": "OL2-U01-S02-WS01-F002"
             }
           ],
           "optional": false,
@@ -2279,7 +2397,8 @@ window.ETS_MATERIAL_CATALOG = {
               "category": "03. Worksheets",
               "role": "worksheet",
               "optional": false,
-              "originalName": "02. Worksheet.pdf"
+              "originalName": "02. Worksheet.pdf",
+              "id": "OL2-U01-S02-WS02-F001"
             }
           ],
           "optional": false,
@@ -2305,7 +2424,8 @@ window.ETS_MATERIAL_CATALOG = {
               "category": "03. Worksheets",
               "role": "worksheet",
               "optional": false,
-              "originalName": "03 Exit_Ticket_Last_Weekend_A4.pdf"
+              "originalName": "03 Exit_Ticket_Last_Weekend_A4.pdf",
+              "id": "OL2-U01-S02-WS03-F001"
             }
           ],
           "optional": false,
@@ -2329,7 +2449,8 @@ window.ETS_MATERIAL_CATALOG = {
               "category": "03. Worksheets",
               "role": "cards",
               "optional": false,
-              "originalName": "Warm Up.pdf"
+              "originalName": "Warm Up.pdf",
+              "id": "OL2-U01-S08-WS01-F001"
             }
           ],
           "optional": false,
@@ -2353,14 +2474,16 @@ window.ETS_MATERIAL_CATALOG = {
               "category": "03. Worksheets",
               "role": "reference_sheet",
               "optional": false,
-              "originalName": "Feelings_Worksheet_A4_landscape.pdf.pdf"
+              "originalName": "Feelings_Worksheet_A4_landscape.pdf.pdf",
+              "id": "OL2-U01-S03-WS01-F001"
             },
             {
               "path": "01. Unit 1 – Friends/03. Station 2/03. Worksheets/01. Feelings – Chain Cards.pdf",
               "category": "03. Worksheets",
               "role": "chain_cards",
               "optional": false,
-              "originalName": "Feelings_Chain_Cards_A4_landscape.pdf"
+              "originalName": "Feelings_Chain_Cards_A4_landscape.pdf",
+              "id": "OL2-U01-S03-WS01-F002"
             }
           ],
           "optional": false,
@@ -2388,63 +2511,72 @@ window.ETS_MATERIAL_CATALOG = {
               "category": "03. Worksheets",
               "role": "grammar_handout",
               "optional": false,
-              "originalName": "Simple_Past_Revision_Handout_GOOD.pdf"
+              "originalName": "Simple_Past_Revision_Handout_GOOD.pdf",
+              "id": "OL2-U01-S03-WS02-F001"
             },
             {
               "path": "01. Unit 1 – Friends/03. Station 2/03. Worksheets/02. Simple Past – Practice.pdf",
               "category": "03. Worksheets",
               "role": "worksheet",
               "optional": false,
-              "originalName": "Simple_Past_Practice_Worksheet_GOOD.pdf"
+              "originalName": "Simple_Past_Practice_Worksheet_GOOD.pdf",
+              "id": "OL2-U01-S03-WS02-F002"
             },
             {
               "path": "01. Unit 1 – Friends/03. Station 2/03. Worksheets/02. Simple Past – Practice – Key.pdf",
               "category": "03. Worksheets",
               "role": "key",
               "optional": false,
-              "originalName": "Simple_Past_Practice_Loesungen.pdf"
+              "originalName": "Simple_Past_Practice_Loesungen.pdf",
+              "id": "OL2-U01-S03-WS02-F003"
             },
             {
               "path": "01. Unit 1 – Friends/03. Station 2/02. Images/02. Simple Past – Regular and Irregular Verbs.png",
               "category": "02. Images",
               "role": "Images",
               "optional": false,
-              "originalName": "02.png"
+              "originalName": "02.png",
+              "id": "OL2-U01-S03-WS02-F004"
             },
             {
               "path": "01. Unit 1 – Friends/03. Station 2/02. Images/03. Simple Past – Regular Verbs Spelling.png",
               "category": "02. Images",
               "role": "Images",
               "optional": false,
-              "originalName": "03.png"
+              "originalName": "03.png",
+              "id": "OL2-U01-S03-WS02-F005"
             },
             {
               "path": "01. Unit 1 – Friends/03. Station 2/02. Images/04. Simple Past – To Be.png",
               "category": "02. Images",
               "role": "Images",
               "optional": false,
-              "originalName": "04.png"
+              "originalName": "04.png",
+              "id": "OL2-U01-S03-WS02-F006"
             },
             {
               "path": "01. Unit 1 – Friends/03. Station 2/02. Images/05. Simple Past – Negative Form.png",
               "category": "02. Images",
               "role": "Images",
               "optional": false,
-              "originalName": "05.png"
+              "originalName": "05.png",
+              "id": "OL2-U01-S03-WS02-F007"
             },
             {
               "path": "01. Unit 1 – Friends/03. Station 2/02. Images/06. Simple Past – Yes or No Questions.png",
               "category": "02. Images",
               "role": "Images",
               "optional": false,
-              "originalName": "06.png"
+              "originalName": "06.png",
+              "id": "OL2-U01-S03-WS02-F008"
             },
             {
               "path": "01. Unit 1 – Friends/03. Station 2/02. Images/07. Simple Past – Questions with Question Words.png",
               "category": "02. Images",
               "role": "Images",
               "optional": false,
-              "originalName": "07.png"
+              "originalName": "07.png",
+              "id": "OL2-U01-S03-WS02-F009"
             }
           ],
           "optional": false,
@@ -2472,14 +2604,16 @@ window.ETS_MATERIAL_CATALOG = {
               "category": "03. Worksheets",
               "role": "worksheet",
               "optional": false,
-              "originalName": "Worksheet_Weekend_Activities.pdf"
+              "originalName": "Worksheet_Weekend_Activities.pdf",
+              "id": "OL2-U01-S03-WS03-F001"
             },
             {
               "path": "01. Unit 1 – Friends/03. Station 2/02. Images/08. Weekend Dialogue – Board Version.pdf",
               "category": "02. Images",
               "role": "Images",
               "optional": false,
-              "originalName": "Weekend_Dialogue_Choice_Builder.pdf"
+              "originalName": "Weekend_Dialogue_Choice_Builder.pdf",
+              "id": "OL2-U01-S03-WS03-F002"
             }
           ],
           "optional": false,
@@ -2505,7 +2639,8 @@ window.ETS_MATERIAL_CATALOG = {
               "category": "03. Worksheets",
               "role": "worksheet",
               "optional": false,
-              "originalName": "21. 09 6. Klasse Worksheet.pdf"
+              "originalName": "21. 09 6. Klasse Worksheet.pdf",
+              "id": "OL2-U01-S04-WS01-F001"
             }
           ],
           "optional": false,
@@ -2532,7 +2667,8 @@ window.ETS_MATERIAL_CATALOG = {
               "category": "03. Worksheets",
               "role": "worksheet",
               "optional": false,
-              "originalName": "FilmCorner Worksheet.pdf"
+              "originalName": "FilmCorner Worksheet.pdf",
+              "id": "OL2-U01-S06-WS01-F001"
             }
           ],
           "optional": false,
@@ -2560,14 +2696,16 @@ window.ETS_MATERIAL_CATALOG = {
               "category": "03. Worksheets",
               "role": "worksheet_and_support",
               "optional": false,
-              "originalName": "28.08. 6 Klasse. Worksheet(1).pdf"
+              "originalName": "28.08. 6 Klasse. Worksheet(1).pdf",
+              "id": "OL2-U01-S07-WS01-F001"
             },
             {
               "path": "01. Unit 1 – Friends/07. Checkpoint/04. Audio and Video/01. A New Friend.mp3",
               "category": "04. Audio and Video",
               "role": "Audio and Video",
               "optional": false,
-              "originalName": "A New Friend.mp3"
+              "originalName": "A New Friend.mp3",
+              "id": "OL2-U01-S07-WS01-F002"
             }
           ],
           "optional": false,
@@ -2591,21 +2729,24 @@ window.ETS_MATERIAL_CATALOG = {
               "category": "03. Worksheets",
               "role": "print_cards",
               "optional": false,
-              "originalName": "01. To print. House duties.pdf"
+              "originalName": "01. To print. House duties.pdf",
+              "id": "OL2-U02-S02-WS01-F001"
             },
             {
               "path": "02. Unit 2 – Stars!/02. Station 1/02. Images/01. Jobs around the House – Mixed Up Jobs.zip",
               "category": "02. Images",
               "role": "Images",
               "optional": false,
-              "originalName": "mixed_up_jobs_slides.zip"
+              "originalName": "mixed_up_jobs_slides.zip",
+              "id": "OL2-U02-S02-WS01-F002"
             },
             {
               "path": "02. Unit 2 – Stars!/02. Station 1/02. Images/02. Jobs around the House – Right or Wrong.zip",
               "category": "02. Images",
               "role": "Images",
               "optional": false,
-              "originalName": "right_or_wrong_slides.zip"
+              "originalName": "right_or_wrong_slides.zip",
+              "id": "OL2-U02-S02-WS01-F003"
             }
           ],
           "optional": false,
@@ -2631,7 +2772,8 @@ window.ETS_MATERIAL_CATALOG = {
               "category": "03. Worksheets",
               "role": "worksheet",
               "optional": false,
-              "originalName": "Jobs around the House. Worksheet.pdf"
+              "originalName": "Jobs around the House. Worksheet.pdf",
+              "id": "OL2-U02-S02-WS02-F001"
             }
           ],
           "optional": false,
@@ -2660,14 +2802,16 @@ window.ETS_MATERIAL_CATALOG = {
               "category": "03. Worksheets",
               "role": "worksheet",
               "optional": false,
-              "originalName": "01. jobs_house_worksheet.pdf"
+              "originalName": "01. jobs_house_worksheet.pdf",
+              "id": "OL2-U02-S02-WS03-F001"
             },
             {
               "path": "02. Unit 2 – Stars!/02. Station 1/03. Worksheets/03. Mum’s Coming Home – Present Perfect – Key.pdf",
               "category": "03. Worksheets",
               "role": "key",
               "optional": false,
-              "originalName": "01. jobs_house_solution.pdf"
+              "originalName": "01. jobs_house_solution.pdf",
+              "id": "OL2-U02-S02-WS03-F002"
             }
           ],
           "optional": false,
@@ -2692,14 +2836,16 @@ window.ETS_MATERIAL_CATALOG = {
               "category": "03. Worksheets",
               "role": "bingo_cards",
               "optional": false,
-              "originalName": "job_bingo_cards.pdf"
+              "originalName": "job_bingo_cards.pdf",
+              "id": "OL2-U02-S03-WS01-F001"
             },
             {
               "path": "02. Unit 2 – Stars!/03. Station 2/02. Images/01. Jobs – Bingo and Who Am I.zip",
               "category": "02. Images",
               "role": "Images",
               "optional": false,
-              "originalName": "job_lesson_slides.zip"
+              "originalName": "job_lesson_slides.zip",
+              "id": "OL2-U02-S03-WS01-F002"
             }
           ],
           "optional": false,
@@ -2729,21 +2875,24 @@ window.ETS_MATERIAL_CATALOG = {
               "category": "03. Worksheets",
               "role": "worksheet",
               "optional": false,
-              "originalName": "interview_listening.pdf"
+              "originalName": "interview_listening.pdf",
+              "id": "OL2-U02-S03-WS02-F001"
             },
             {
               "path": "02. Unit 2 – Stars!/03. Station 2/03. Worksheets/02. Interview with a Star – Listening – Key.pdf",
               "category": "03. Worksheets",
               "role": "key",
               "optional": false,
-              "originalName": "interview_listening_solution.pdf"
+              "originalName": "interview_listening_solution.pdf",
+              "id": "OL2-U02-S03-WS02-F002"
             },
             {
               "path": "02. Unit 2 – Stars!/03. Station 2/04. Audio and Video/02. Interview with a Star.mp3",
               "category": "04. Audio and Video",
               "role": "Audio and Video",
               "optional": false,
-              "originalName": "interview_with_a_star.mp3"
+              "originalName": "interview_with_a_star.mp3",
+              "id": "OL2-U02-S03-WS02-F003"
             }
           ],
           "optional": false,
@@ -2770,14 +2919,16 @@ window.ETS_MATERIAL_CATALOG = {
               "category": "03. Worksheets",
               "role": "worksheet_with_comic",
               "optional": false,
-              "originalName": "Mia-Comics_2_Pages.pdf"
+              "originalName": "Mia-Comics_2_Pages.pdf",
+              "id": "OL2-U02-S03-WS03-F001"
             },
             {
               "path": "02. Unit 2 – Stars!/03. Station 2/03. Worksheets/03. Mia’s Crazy Job Day – Comic and Tasks – Key.pdf",
               "category": "03. Worksheets",
               "role": "key",
               "optional": false,
-              "originalName": "mia_comic_tasks_solution.pdf"
+              "originalName": "mia_comic_tasks_solution.pdf",
+              "id": "OL2-U02-S03-WS03-F002"
             }
           ],
           "optional": false,
@@ -2805,21 +2956,24 @@ window.ETS_MATERIAL_CATALOG = {
               "category": "03. Worksheets",
               "role": "worksheet",
               "optional": false,
-              "originalName": "02. Mia_s_Job_Day_worksheet.pdf"
+              "originalName": "02. Mia_s_Job_Day_worksheet.pdf",
+              "id": "OL2-U02-S03-WS04-F001"
             },
             {
               "path": "02. Unit 2 – Stars!/03. Station 2/03. Worksheets/04. Mia's Job Day – Listening – Key.pdf",
               "category": "03. Worksheets",
               "role": "key_and_audio_script",
               "optional": false,
-              "originalName": "02. Mia_s_Job_Day_teacher_key.pdf"
+              "originalName": "02. Mia_s_Job_Day_teacher_key.pdf",
+              "id": "OL2-U02-S03-WS04-F002"
             },
             {
               "path": "02. Unit 2 – Stars!/03. Station 2/04. Audio and Video/04. Mia's Job Day.mp3",
               "category": "04. Audio and Video",
               "role": "Audio and Video",
               "optional": false,
-              "originalName": "Mias_Job_Day.mp3"
+              "originalName": "Mias_Job_Day.mp3",
+              "id": "OL2-U02-S03-WS04-F003"
             }
           ],
           "optional": false,
@@ -2847,21 +3001,24 @@ window.ETS_MATERIAL_CATALOG = {
               "category": "03. Worksheets",
               "role": "worksheet",
               "optional": false,
-              "originalName": "Who_has_eaten_the_cake_A5_2up.pdf"
+              "originalName": "Who_has_eaten_the_cake_A5_2up.pdf",
+              "id": "OL2-U02-S02-WS04-F001"
             },
             {
               "path": "02. Unit 2 – Stars!/02. Station 1/03. Worksheets/04. Who Has Eaten the Cake – Key.pdf",
               "category": "03. Worksheets",
               "role": "key",
               "optional": false,
-              "originalName": "Who_has_eaten_the_cake_key.pdf"
+              "originalName": "Who_has_eaten_the_cake_key.pdf",
+              "id": "OL2-U02-S02-WS04-F002"
             },
             {
               "path": "02. Unit 2 – Stars!/02. Station 1/03. Worksheets/04. Who Has Eaten the Cake – Teacher Key with Points.pdf",
               "category": "03. Worksheets",
               "role": "teacher_key_with_points",
               "optional": false,
-              "originalName": "Who_has_eaten_the_cake_Teacher_Key.pdf"
+              "originalName": "Who_has_eaten_the_cake_Teacher_Key.pdf",
+              "id": "OL2-U02-S02-WS04-F003"
             }
           ],
           "optional": false,
@@ -2889,14 +3046,16 @@ window.ETS_MATERIAL_CATALOG = {
               "category": "03. Worksheets",
               "role": "worksheet",
               "optional": false,
-              "originalName": "Interview_star_A5_2up.pdf"
+              "originalName": "Interview_star_A5_2up.pdf",
+              "id": "OL2-U02-S03-WS05-F001"
             },
             {
               "path": "02. Unit 2 – Stars!/03. Station 2/03. Worksheets/05. Interview with a Star – Jamila – Key.pdf",
               "category": "03. Worksheets",
               "role": "key",
               "optional": false,
-              "originalName": "Interview_key.pdf"
+              "originalName": "Interview_key.pdf",
+              "id": "OL2-U02-S03-WS05-F002"
             }
           ],
           "optional": false,
@@ -2921,7 +3080,8 @@ window.ETS_MATERIAL_CATALOG = {
               "category": "03. Worksheets",
               "role": "worksheet",
               "optional": false,
-              "originalName": "Jobs_words_A5_2up.pdf"
+              "originalName": "Jobs_words_A5_2up.pdf",
+              "id": "OL2-U02-S03-WS06-F001"
             }
           ],
           "optional": false,
@@ -2953,14 +3113,16 @@ window.ETS_MATERIAL_CATALOG = {
               "category": "03. Worksheets",
               "role": "worksheet",
               "optional": false,
-              "originalName": "MrBean_worksheet.pdf"
+              "originalName": "MrBean_worksheet.pdf",
+              "id": "OL2-U02-S08-WS01-F001"
             },
             {
               "path": "02. Unit 2 – Stars!/08. Extra Activities/03. Worksheets/01. Merry Christmas, Mr Bean – Present Perfect – Key.pdf",
               "category": "03. Worksheets",
               "role": "key",
               "optional": false,
-              "originalName": "MrBean_key.pdf"
+              "originalName": "MrBean_key.pdf",
+              "id": "OL2-U02-S08-WS01-F002"
             }
           ],
           "optional": false,
@@ -2987,14 +3149,16 @@ window.ETS_MATERIAL_CATALOG = {
               "category": "03. Worksheets",
               "role": "worksheet",
               "optional": false,
-              "originalName": "Present_Perfect_A4_worksheet.pdf"
+              "originalName": "Present_Perfect_A4_worksheet.pdf",
+              "id": "OL2-U02-S03-WS07-F001"
             },
             {
               "path": "02. Unit 2 – Stars!/03. Station 2/03. Worksheets/07. Present Perfect – Have You Done It Yet – Key.pdf",
               "category": "03. Worksheets",
               "role": "key",
               "optional": false,
-              "originalName": "Present_Perfect_A4_teacher_key.pdf"
+              "originalName": "Present_Perfect_A4_teacher_key.pdf",
+              "id": "OL2-U02-S03-WS07-F002"
             }
           ],
           "optional": false,
@@ -3022,7 +3186,8 @@ window.ETS_MATERIAL_CATALOG = {
               "category": "03. Worksheets",
               "role": "speaking_card",
               "optional": false,
-              "originalName": "Have_you_ever_card.pdf"
+              "originalName": "Have_you_ever_card.pdf",
+              "id": "OL2-U02-S03-WS08-F001"
             }
           ],
           "optional": false,
@@ -3048,14 +3213,16 @@ window.ETS_MATERIAL_CATALOG = {
               "category": "03. Worksheets",
               "role": "worksheet",
               "optional": false,
-              "originalName": "Pantomime_vocab_worksheet.pdf"
+              "originalName": "Pantomime_vocab_worksheet.pdf",
+              "id": "OL2-U02-S04-WS01-F001"
             },
             {
               "path": "02. Unit 2 – Stars!/04. Reading Corner/03. Worksheets/01. The Pantomime Audition – Vocabulary – Key.pdf",
               "category": "03. Worksheets",
               "role": "key",
               "optional": false,
-              "originalName": "Pantomime_vocab_teacher_key.pdf"
+              "originalName": "Pantomime_vocab_teacher_key.pdf",
+              "id": "OL2-U02-S04-WS01-F002"
             }
           ],
           "optional": false,
@@ -3084,7 +3251,8 @@ window.ETS_MATERIAL_CATALOG = {
               "category": "03. Worksheets",
               "role": "print_cards",
               "optional": false,
-              "originalName": "Klasse6_Pantomime_cards.pdf"
+              "originalName": "Klasse6_Pantomime_cards.pdf",
+              "id": "OL2-U02-S04-WS02-F001"
             }
           ],
           "optional": false,
@@ -3112,14 +3280,16 @@ window.ETS_MATERIAL_CATALOG = {
               "category": "03. Worksheets",
               "role": "worksheet",
               "optional": false,
-              "originalName": "Whats_on_TV_worksheet.pdf"
+              "originalName": "Whats_on_TV_worksheet.pdf",
+              "id": "OL2-U02-S05-WS01-F001"
             },
             {
               "path": "02. Unit 2 – Stars!/05. Mediation/03. Worksheets/01. What's on TV – Mediation – Key.pdf",
               "category": "03. Worksheets",
               "role": "key",
               "optional": false,
-              "originalName": "Whats_on_TV_teacher_key.pdf"
+              "originalName": "Whats_on_TV_teacher_key.pdf",
+              "id": "OL2-U02-S05-WS01-F002"
             }
           ],
           "optional": false,
@@ -3148,7 +3318,8 @@ window.ETS_MATERIAL_CATALOG = {
               "category": "03. Worksheets",
               "role": "worksheet",
               "optional": false,
-              "originalName": "Arbeitsheft.pdf"
+              "originalName": "Arbeitsheft.pdf",
+              "id": "OL2-U02-S07-WS01-F001"
             }
           ],
           "optional": false,
@@ -3174,21 +3345,24 @@ window.ETS_MATERIAL_CATALOG = {
               "category": "03. Worksheets",
               "role": "worksheet",
               "optional": false,
-              "originalName": "Doctor_A5_2up.pdf"
+              "originalName": "Doctor_A5_2up.pdf",
+              "id": "OL2-U02-S08-WS02-F001"
             },
             {
               "path": "02. Unit 2 – Stars!/08. Extra Activities/03. Worksheets/02. At the Doctors – Body Parts and Health – Key.pdf",
               "category": "03. Worksheets",
               "role": "key",
               "optional": false,
-              "originalName": "Doctor_key.pdf"
+              "originalName": "Doctor_key.pdf",
+              "id": "OL2-U02-S08-WS02-F002"
             },
             {
               "path": "02. Unit 2 – Stars!/08. Extra Activities/01. Preps/01. At the Doctors – Classroom Assistant.pdf",
               "category": "01. Preps",
               "role": "Preps",
               "optional": false,
-              "originalName": "At_the_Doctors_Assistent_der_Lehrerin.pdf"
+              "originalName": "At_the_Doctors_Assistent_der_Lehrerin.pdf",
+              "id": "OL2-U02-S08-WS02-F003"
             }
           ],
           "optional": false,
@@ -3214,28 +3388,32 @@ window.ETS_MATERIAL_CATALOG = {
               "category": "03. Worksheets",
               "role": "bingo_cards",
               "optional": false,
-              "originalName": "Doctor_bingo_cards.pdf"
+              "originalName": "Doctor_bingo_cards.pdf",
+              "id": "OL2-U02-S08-WS03-F001"
             },
             {
               "path": "02. Unit 2 – Stars!/08. Extra Activities/03. Worksheets/03. At the Doctors – Bingo – Key.pdf",
               "category": "03. Worksheets",
               "role": "teacher_overview",
               "optional": false,
-              "originalName": "Bingo_teacher_overview.pdf"
+              "originalName": "Bingo_teacher_overview.pdf",
+              "id": "OL2-U02-S08-WS03-F002"
             },
             {
               "path": "02. Unit 2 – Stars!/08. Extra Activities/02. Images/01. Health Bingo – Instructions.png",
               "category": "02. Images",
               "role": "Images",
               "optional": false,
-              "originalName": "02.png"
+              "originalName": "02.png",
+              "id": "OL2-U02-S08-WS03-F003"
             },
             {
               "path": "02. Unit 2 – Stars!/08. Extra Activities/02. Images/02. Health Bingo – Picture Slides.zip",
               "category": "02. Images",
               "role": "Images",
               "optional": false,
-              "originalName": "Ouch_Bingo_12_Pictures.zip"
+              "originalName": "Ouch_Bingo_12_Pictures.zip",
+              "id": "OL2-U02-S08-WS03-F004"
             }
           ],
           "optional": false,
@@ -3262,14 +3440,16 @@ window.ETS_MATERIAL_CATALOG = {
               "category": "03. Worksheets",
               "role": "role_cards",
               "optional": false,
-              "originalName": "Doctor_dialogue_cards_all.pdf"
+              "originalName": "Doctor_dialogue_cards_all.pdf",
+              "id": "OL2-U02-S08-WS04-F001"
             },
             {
               "path": "02. Unit 2 – Stars!/08. Extra Activities/02. Images/03. At the Doctors – Dialogue Instructions.png",
               "category": "02. Images",
               "role": "Images",
               "optional": false,
-              "originalName": "03.png"
+              "originalName": "03.png",
+              "id": "OL2-U02-S08-WS04-F002"
             }
           ],
           "optional": false,
@@ -3295,7 +3475,8 @@ window.ETS_MATERIAL_CATALOG = {
               "category": "03. Worksheets",
               "role": "worksheet",
               "optional": false,
-              "originalName": "London_words_A5_2up.pdf"
+              "originalName": "London_words_A5_2up.pdf",
+              "id": "OL2-U03-S01-WS01-F001"
             }
           ],
           "optional": false,
@@ -3324,7 +3505,8 @@ window.ETS_MATERIAL_CATALOG = {
               "category": "03. Worksheets",
               "role": "worksheet",
               "optional": false,
-              "originalName": "Places_in_town_A5_2up.pdf"
+              "originalName": "Places_in_town_A5_2up.pdf",
+              "id": "OL2-U03-S02-WS01-F001"
             }
           ],
           "optional": false,
@@ -3353,7 +3535,8 @@ window.ETS_MATERIAL_CATALOG = {
               "category": "03. Worksheets",
               "role": "game_cards",
               "optional": false,
-              "originalName": "Impostor_cards_Holidays_Winter.pdf"
+              "originalName": "Impostor_cards_Holidays_Winter.pdf",
+              "id": "OL2-U03-S08-WS01-F001"
             }
           ],
           "optional": false,
@@ -3378,7 +3561,8 @@ window.ETS_MATERIAL_CATALOG = {
               "category": "02. Images",
               "role": "Images",
               "optional": false,
-              "originalName": "03(4).webp"
+              "originalName": "03(4).webp",
+              "id": "OL2-AUX01-F001"
             }
           ],
           "optional": false,
@@ -3402,7 +3586,8 @@ window.ETS_MATERIAL_CATALOG = {
               "category": "02. Images",
               "role": "Images",
               "optional": false,
-              "originalName": "01(4).webp"
+              "originalName": "01(4).webp",
+              "id": "OL2-AUX02-F001"
             }
           ],
           "optional": false,
@@ -3426,7 +3611,8 @@ window.ETS_MATERIAL_CATALOG = {
               "category": "02. Images",
               "role": "Images",
               "optional": false,
-              "originalName": "08.png"
+              "originalName": "08.png",
+              "id": "OL2-AUX16-F001"
             }
           ],
           "optional": false,
@@ -3450,7 +3636,8 @@ window.ETS_MATERIAL_CATALOG = {
               "category": "02. Images",
               "role": "Images",
               "optional": false,
-              "originalName": "03(5).webp"
+              "originalName": "03(5).webp",
+              "id": "OL2-AUX17-F001"
             }
           ],
           "optional": false,
@@ -3475,7 +3662,8 @@ window.ETS_MATERIAL_CATALOG = {
               "category": "02. Images",
               "role": "Images",
               "optional": false,
-              "originalName": "Download.webp"
+              "originalName": "Download.webp",
+              "id": "OL2-AUX18-F001"
             }
           ],
           "optional": false,
@@ -3499,7 +3687,8 @@ window.ETS_MATERIAL_CATALOG = {
               "category": "02. Images",
               "role": "Images",
               "optional": false,
-              "originalName": "01(5).webp"
+              "originalName": "01(5).webp",
+              "id": "OL2-AUX23-F001"
             }
           ],
           "optional": false,
@@ -3523,7 +3712,8 @@ window.ETS_MATERIAL_CATALOG = {
               "category": "02. Images",
               "role": "Images",
               "optional": false,
-              "originalName": "03(6).webp"
+              "originalName": "03(6).webp",
+              "id": "OL2-AUX24-F001"
             }
           ],
           "optional": false,
@@ -3547,7 +3737,8 @@ window.ETS_MATERIAL_CATALOG = {
               "category": "02. Images",
               "role": "Images",
               "optional": false,
-              "originalName": "04(2).webp"
+              "originalName": "04(2).webp",
+              "id": "OL2-AUX25-F001"
             }
           ],
           "optional": false,
@@ -3571,7 +3762,8 @@ window.ETS_MATERIAL_CATALOG = {
               "category": "02. Images",
               "role": "Images",
               "optional": false,
-              "originalName": "05.webp"
+              "originalName": "05.webp",
+              "id": "OL2-AUX26-F001"
             }
           ],
           "optional": false,
@@ -3595,7 +3787,8 @@ window.ETS_MATERIAL_CATALOG = {
               "category": "02. Images",
               "role": "Images",
               "optional": false,
-              "originalName": "06(1).webp"
+              "originalName": "06(1).webp",
+              "id": "OL2-AUX27-F001"
             }
           ],
           "optional": false,
@@ -3903,14 +4096,16 @@ window.ETS_MATERIAL_CATALOG = {
               "category": "03. Worksheets",
               "role": "worksheet",
               "optional": false,
-              "originalName": "01. robin_hood_worksheet.pdf"
+              "originalName": "01. robin_hood_worksheet.pdf",
+              "id": "OL3-U01-S08-WS01-F001"
             },
             {
               "path": "01. Unit 1 – England/08. Extra Activities/03. Worksheets/01. The Legend of Robin Hood – Key.pdf",
               "category": "03. Worksheets",
               "role": "key",
               "optional": false,
-              "originalName": "01. robin_hood_solution.pdf"
+              "originalName": "01. robin_hood_solution.pdf",
+              "id": "OL3-U01-S08-WS01-F002"
             }
           ],
           "optional": false,
@@ -3936,14 +4131,16 @@ window.ETS_MATERIAL_CATALOG = {
               "category": "03. Worksheets",
               "role": "worksheet",
               "optional": false,
-              "originalName": "02. king_arthur_worksheet.pdf"
+              "originalName": "02. king_arthur_worksheet.pdf",
+              "id": "OL3-U01-S08-WS02-F001"
             },
             {
               "path": "01. Unit 1 – England/08. Extra Activities/03. Worksheets/02. The Legend of King Arthur – Film – Key.pdf",
               "category": "03. Worksheets",
               "role": "key",
               "optional": false,
-              "originalName": "02. king_arthur_solution.pdf"
+              "originalName": "02. king_arthur_solution.pdf",
+              "id": "OL3-U01-S08-WS02-F002"
             }
           ],
           "optional": false,
@@ -3970,21 +4167,24 @@ window.ETS_MATERIAL_CATALOG = {
               "category": "03. Worksheets",
               "role": "worksheet_standard",
               "optional": false,
-              "originalName": "7K. King Arthur.pdf"
+              "originalName": "7K. King Arthur.pdf",
+              "id": "OL3-U01-S08-WS03-F001"
             },
             {
               "path": "01. Unit 1 – England/08. Extra Activities/03. Worksheets/03. The Legend of King Arthur – Past Simple – Support.pdf",
               "category": "03. Worksheets",
               "role": "worksheet_support",
               "optional": false,
-              "originalName": "7K. King Arthur v2.pdf"
+              "originalName": "7K. King Arthur v2.pdf",
+              "id": "OL3-U01-S08-WS03-F002"
             },
             {
               "path": "01. Unit 1 – England/08. Extra Activities/03. Worksheets/03. The Legend of King Arthur – Past Simple – Key (Tasks 1–3).docx",
               "category": "03. Worksheets",
               "role": "key",
               "optional": false,
-              "originalName": "7K_King_Arthur_Answer_Key.docx"
+              "originalName": "7K_King_Arthur_Answer_Key.docx",
+              "id": "OL3-U01-S08-WS03-F003"
             }
           ],
           "optional": false,
@@ -4012,14 +4212,16 @@ window.ETS_MATERIAL_CATALOG = {
               "category": "03. Worksheets",
               "role": "worksheet",
               "optional": false,
-              "originalName": "Adventures_in_Wales_Arbeitsblatt_A4_final.pdf"
+              "originalName": "Adventures_in_Wales_Arbeitsblatt_A4_final.pdf",
+              "id": "OL3-U02-S08-WS01-F001"
             },
             {
               "path": "02. Unit 2 – Wales/08. Extra Activities/03. Worksheets/01. Adventures in Wales – Key.pdf",
               "category": "03. Worksheets",
               "role": "key",
               "optional": false,
-              "originalName": "Adventures_in_Wales_Loesungen_final.pdf"
+              "originalName": "Adventures_in_Wales_Loesungen_final.pdf",
+              "id": "OL3-U02-S08-WS01-F002"
             }
           ],
           "optional": false,
@@ -4048,21 +4250,24 @@ window.ETS_MATERIAL_CATALOG = {
               "category": "03. Worksheets",
               "role": "worksheet",
               "optional": false,
-              "originalName": "christmas-films-worksheet(2).pdf"
+              "originalName": "christmas-films-worksheet(2).pdf",
+              "id": "OL3-U02-S08-WS02-F001"
             },
             {
               "path": "02. Unit 2 – Wales/08. Extra Activities/03. Worksheets/02. Christmas Stories – Film Worksheets – Key.pdf",
               "category": "03. Worksheets",
               "role": "key",
               "optional": false,
-              "originalName": "christmas-films-worksheet-key(1).pdf"
+              "originalName": "christmas-films-worksheet-key(1).pdf",
+              "id": "OL3-U02-S08-WS02-F002"
             },
             {
               "path": "02. Unit 2 – Wales/08. Extra Activities/02. Images/01. Christmas Stories – Tasks and Answers.pptx",
               "category": "02. Images",
               "role": "Images",
               "optional": false,
-              "originalName": "Christmas_Films_Tasks_and_Answers.pptx"
+              "originalName": "Christmas_Films_Tasks_and_Answers.pptx",
+              "id": "OL3-U02-S08-WS02-F003"
             }
           ],
           "optional": false,
@@ -4089,14 +4294,16 @@ window.ETS_MATERIAL_CATALOG = {
               "category": "03. Worksheets",
               "role": "worksheet",
               "optional": false,
-              "originalName": "All_About_the_UK_EDITABLE.docx"
+              "originalName": "All_About_the_UK_EDITABLE.docx",
+              "id": "OL3-U01-S08-WS04-F001"
             },
             {
               "path": "01. Unit 1 – England/08. Extra Activities/03. Worksheets/04. All About the UK – Key.docx",
               "category": "03. Worksheets",
               "role": "key",
               "optional": false,
-              "originalName": "All_About_the_UK_Loesungen.docx"
+              "originalName": "All_About_the_UK_Loesungen.docx",
+              "id": "OL3-U01-S08-WS04-F002"
             }
           ],
           "optional": false,
@@ -4123,7 +4330,8 @@ window.ETS_MATERIAL_CATALOG = {
               "category": "03. Worksheets",
               "role": "worksheet",
               "optional": false,
-              "originalName": "Simple_Past_A_Day_in_London_EDITABLE_v2.docx"
+              "originalName": "Simple_Past_A_Day_in_London_EDITABLE_v2.docx",
+              "id": "OL3-U01-S03-WS01-F001"
             }
           ],
           "optional": false,
@@ -4150,7 +4358,8 @@ window.ETS_MATERIAL_CATALOG = {
               "category": "03. Worksheets",
               "role": "worksheet",
               "optional": false,
-              "originalName": "What_Makes_a_Good_Friend_Worksheet.docx"
+              "originalName": "What_Makes_a_Good_Friend_Worksheet.docx",
+              "id": "OL3-U04-S08-WS01-F001"
             }
           ],
           "optional": false,
@@ -4179,21 +4388,24 @@ window.ETS_MATERIAL_CATALOG = {
               "category": "03. Worksheets",
               "role": "activity",
               "optional": false,
-              "originalName": "titanic_matching_A4.pdf"
+              "originalName": "titanic_matching_A4.pdf",
+              "id": "OL3-U04-S04-WS01-F001"
             },
             {
               "path": "04. Unit 4 – Northern Ireland/04. Reading Corner/03. Worksheets/01. The Titanic – True or False Quiz.pdf",
               "category": "03. Worksheets",
               "role": "worksheet",
               "optional": false,
-              "originalName": "titanic_quiz_A4-1.pdf"
+              "originalName": "titanic_quiz_A4-1.pdf",
+              "id": "OL3-U04-S04-WS01-F002"
             },
             {
               "path": "04. Unit 4 – Northern Ireland/04. Reading Corner/03. Worksheets/01. The Titanic – Gap Fill Key and Writing Support.webp",
               "category": "03. Worksheets",
               "role": "key and writing support",
               "optional": false,
-              "originalName": "Titanic_Gaps.webp"
+              "originalName": "Titanic_Gaps.webp",
+              "id": "OL3-U04-S04-WS01-F003"
             }
           ],
           "optional": false,
@@ -4219,7 +4431,8 @@ window.ETS_MATERIAL_CATALOG = {
               "category": "03. Worksheets",
               "role": "activity",
               "optional": false,
-              "originalName": "Game.pdf"
+              "originalName": "Game.pdf",
+              "id": "OL3-U04-S06-WS01-F001"
             }
           ],
           "optional": false,
@@ -4246,28 +4459,32 @@ window.ETS_MATERIAL_CATALOG = {
               "category": "03. Worksheets",
               "role": "handout",
               "optional": false,
-              "originalName": "describing_picture_handout.pdf"
+              "originalName": "describing_picture_handout.pdf",
+              "id": "OL3-U04-S08-WS02-F001"
             },
             {
               "path": "04. Unit 4 – Northern Ireland/08. Extra Activities/03. Worksheets/02. Describing a Picture – Questions and Answers.pdf",
               "category": "03. Worksheets",
               "role": "teacher sheet",
               "optional": false,
-              "originalName": "04. Q&A.pdf"
+              "originalName": "04. Q&A.pdf",
+              "id": "OL3-U04-S08-WS02-F002"
             },
             {
               "path": "04. Unit 4 – Northern Ireland/08. Extra Activities/02. Images/02. Describing a Picture – Presentation.pdf",
               "category": "02. Images",
               "role": "Images",
               "optional": false,
-              "originalName": "02. Describe the Picture (PPP).pdf"
+              "originalName": "02. Describe the Picture (PPP).pdf",
+              "id": "OL3-U04-S08-WS02-F003"
             },
             {
               "path": "04. Unit 4 – Northern Ireland/08. Extra Activities/02. Images/03. Describing a Picture – City Scene.webp",
               "category": "02. Images",
               "role": "Images",
               "optional": false,
-              "originalName": "Picture_upscayl_2x_realesrgan-x4plus.webp"
+              "originalName": "Picture_upscayl_2x_realesrgan-x4plus.webp",
+              "id": "OL3-U04-S08-WS02-F004"
             }
           ],
           "optional": false,
@@ -4295,14 +4512,16 @@ window.ETS_MATERIAL_CATALOG = {
               "category": "03. Worksheets",
               "role": "teacher sheet",
               "optional": false,
-              "originalName": "Clap your hands once if you see a red car on the right side of the picture.docx"
+              "originalName": "Clap your hands once if you see a red car on the right side of the picture.docx",
+              "id": "OL3-U04-S08-WS03-F001"
             },
             {
               "path": "04. Unit 4 – Northern Ireland/08. Extra Activities/02. Images/04. Picture Description – Clap if You See It.webp",
               "category": "02. Images",
               "role": "Images",
               "optional": false,
-              "originalName": "01. Warm up pic.webp"
+              "originalName": "01. Warm up pic.webp",
+              "id": "OL3-U04-S08-WS03-F002"
             }
           ],
           "optional": false,
@@ -4329,7 +4548,8 @@ window.ETS_MATERIAL_CATALOG = {
               "category": "03. Worksheets",
               "role": "illustrated vocabulary activity",
               "optional": false,
-              "originalName": "Pics.pdf"
+              "originalName": "Pics.pdf",
+              "id": "OL3-U05-S01-WS01-F001"
             }
           ],
           "optional": false,
@@ -4355,7 +4575,8 @@ window.ETS_MATERIAL_CATALOG = {
               "category": "03. Worksheets",
               "role": "activity cards",
               "optional": false,
-              "originalName": "Facts Chain.pdf"
+              "originalName": "Facts Chain.pdf",
+              "id": "OL3-U05-S01-WS02-F001"
             }
           ],
           "optional": false,
@@ -4381,14 +4602,16 @@ window.ETS_MATERIAL_CATALOG = {
               "category": "03. Worksheets",
               "role": "worksheet",
               "optional": false,
-              "originalName": "ireland_vocabulary_worksheet_A4.pdf"
+              "originalName": "ireland_vocabulary_worksheet_A4.pdf",
+              "id": "OL3-U05-S01-WS03-F001"
             },
             {
               "path": "05. Unit 5 – Ireland/01. Way In/03. Worksheets/03. Ireland – Vocabulary Practice – Key.docx",
               "category": "03. Worksheets",
               "role": "key",
               "optional": false,
-              "originalName": "ANSWERS.docx"
+              "originalName": "ANSWERS.docx",
+              "id": "OL3-U05-S01-WS03-F002"
             }
           ],
           "optional": false,
@@ -4416,49 +4639,56 @@ window.ETS_MATERIAL_CATALOG = {
               "category": "03. Worksheets",
               "role": "worksheet variant",
               "optional": false,
-              "originalName": "01. Ireland.webp"
+              "originalName": "01. Ireland.webp",
+              "id": "OL3-U05-S02-WS01-F001"
             },
             {
               "path": "05. Unit 5 – Ireland/02. Station 1/03. Worksheets/01. Suitcase Challenge – Canada.webp",
               "category": "03. Worksheets",
               "role": "worksheet variant",
               "optional": false,
-              "originalName": "02. Canada.webp"
+              "originalName": "02. Canada.webp",
+              "id": "OL3-U05-S02-WS01-F002"
             },
             {
               "path": "05. Unit 5 – Ireland/02. Station 1/03. Worksheets/01. Suitcase Challenge – Australia.webp",
               "category": "03. Worksheets",
               "role": "worksheet variant",
               "optional": false,
-              "originalName": "03.Australia.webp"
+              "originalName": "03.Australia.webp",
+              "id": "OL3-U05-S02-WS01-F003"
             },
             {
               "path": "05. Unit 5 – Ireland/02. Station 1/03. Worksheets/01. Suitcase Challenge – Alaska.webp",
               "category": "03. Worksheets",
               "role": "worksheet variant",
               "optional": false,
-              "originalName": "04. Alaska v2.webp"
+              "originalName": "04. Alaska v2.webp",
+              "id": "OL3-U05-S02-WS01-F004"
             },
             {
               "path": "05. Unit 5 – Ireland/02. Station 1/03. Worksheets/01. Suitcase Challenge – Scotland.webp",
               "category": "03. Worksheets",
               "role": "worksheet variant",
               "optional": false,
-              "originalName": "05. Scotland v2.webp"
+              "originalName": "05. Scotland v2.webp",
+              "id": "OL3-U05-S02-WS01-F005"
             },
             {
               "path": "05. Unit 5 – Ireland/02. Station 1/02. Images/01. Things for a Trip – I’m Going to Take.webp",
               "category": "02. Images",
               "role": "Images",
               "optional": false,
-              "originalName": "06. Im going to take.webp"
+              "originalName": "06. Im going to take.webp",
+              "id": "OL3-U05-S02-WS01-F006"
             },
             {
               "path": "05. Unit 5 – Ireland/02. Station 1/02. Images/02. Suitcase Challenge – Presentation Prompts.webp",
               "category": "02. Images",
               "role": "Images",
               "optional": false,
-              "originalName": "06(2).webp"
+              "originalName": "06(2).webp",
+              "id": "OL3-U05-S02-WS01-F007"
             }
           ],
           "optional": false,
@@ -4487,14 +4717,16 @@ window.ETS_MATERIAL_CATALOG = {
               "category": "03. Worksheets",
               "role": "handout",
               "optional": false,
-              "originalName": "Grammar.pdf"
+              "originalName": "Grammar.pdf",
+              "id": "OL3-U05-S02-WS02-F001"
             },
             {
               "path": "05. Unit 5 – Ireland/02. Station 1/02. Images/06. Simple Present vs Present Progressive – Grammar Overview.webp",
               "category": "02. Images",
               "role": "Images",
               "optional": false,
-              "originalName": "Table.webp"
+              "originalName": "Table.webp",
+              "id": "OL3-U05-S02-WS02-F002"
             }
           ],
           "optional": false,
@@ -4521,7 +4753,8 @@ window.ETS_MATERIAL_CATALOG = {
               "category": "03. Worksheets",
               "role": "activity cards",
               "optional": false,
-              "originalName": "Warm Up(1).pdf"
+              "originalName": "Warm Up(1).pdf",
+              "id": "OL3-U05-S02-WS03-F001"
             }
           ],
           "optional": false,
@@ -4548,7 +4781,8 @@ window.ETS_MATERIAL_CATALOG = {
               "category": "03. Worksheets",
               "role": "worksheet",
               "optional": false,
-              "originalName": "Untitled design(1).pdf"
+              "originalName": "Untitled design(1).pdf",
+              "id": "OL3-U05-S02-WS04-F001"
             }
           ],
           "optional": false,
@@ -4575,7 +4809,8 @@ window.ETS_MATERIAL_CATALOG = {
               "category": "03. Worksheets",
               "role": "activity cards",
               "optional": false,
-              "originalName": "Domino.pdf"
+              "originalName": "Domino.pdf",
+              "id": "OL3-U05-S03-WS01-F001"
             }
           ],
           "optional": false,
@@ -4602,14 +4837,16 @@ window.ETS_MATERIAL_CATALOG = {
               "category": "03. Worksheets",
               "role": "activity cards",
               "optional": false,
-              "originalName": "Getting around Cards.pdf"
+              "originalName": "Getting around Cards.pdf",
+              "id": "OL3-U05-S03-WS02-F001"
             },
             {
               "path": "05. Unit 5 – Ireland/03. Station 2/03. Worksheets/02. Getting Around in Dublin – Blank Route Template.webp",
               "category": "03. Worksheets",
               "role": "blank template",
               "optional": false,
-              "originalName": "Getting Around Cards.webp"
+              "originalName": "Getting Around Cards.webp",
+              "id": "OL3-U05-S03-WS02-F002"
             }
           ],
           "optional": false,
@@ -4637,21 +4874,24 @@ window.ETS_MATERIAL_CATALOG = {
               "category": "03. Worksheets",
               "role": "worksheet template",
               "optional": false,
-              "originalName": "Template.pdf"
+              "originalName": "Template.pdf",
+              "id": "OL3-U05-S03-WS03-F001"
             },
             {
               "path": "05. Unit 5 – Ireland/03. Station 2/02. Images/04. Funny School Rules – Instructions.webp",
               "category": "02. Images",
               "role": "Images",
               "optional": false,
-              "originalName": "04(3).webp"
+              "originalName": "04(3).webp",
+              "id": "OL3-U05-S03-WS03-F002"
             },
             {
               "path": "05. Unit 5 – Ireland/03. Station 2/02. Images/05. Funny School Rules – Example.webp",
               "category": "02. Images",
               "role": "Images",
               "optional": false,
-              "originalName": "03(7).webp"
+              "originalName": "03(7).webp",
+              "id": "OL3-U05-S03-WS03-F003"
             }
           ],
           "optional": false,
@@ -4677,7 +4917,8 @@ window.ETS_MATERIAL_CATALOG = {
               "category": "03. Worksheets",
               "role": "activity cards",
               "optional": false,
-              "originalName": "Taboo.pdf"
+              "originalName": "Taboo.pdf",
+              "id": "OL3-U05-S03-WS04-F001"
             }
           ],
           "optional": false,
@@ -4704,21 +4945,24 @@ window.ETS_MATERIAL_CATALOG = {
               "category": "03. Worksheets",
               "role": "worksheet",
               "optional": false,
-              "originalName": "Naomi_Arbeitsblatt.pdf"
+              "originalName": "Naomi_Arbeitsblatt.pdf",
+              "id": "OL3-U05-S04-WS01-F001"
             },
             {
               "path": "05. Unit 5 – Ireland/04. Reading Corner/03. Worksheets/01. Feelings and St. Patrick’s Day – Answers.webp",
               "category": "03. Worksheets",
               "role": "teacher key",
               "optional": false,
-              "originalName": "answers.webp"
+              "originalName": "answers.webp",
+              "id": "OL3-U05-S04-WS01-F002"
             },
             {
               "path": "05. Unit 5 – Ireland/04. Reading Corner/02. Images/01. Feelings – How Do You Feel Today.webp",
               "category": "02. Images",
               "role": "Images",
               "optional": false,
-              "originalName": "Emotions v2.webp"
+              "originalName": "Emotions v2.webp",
+              "id": "OL3-U05-S04-WS01-F003"
             }
           ],
           "optional": false,
@@ -4745,14 +4989,16 @@ window.ETS_MATERIAL_CATALOG = {
               "category": "03. Worksheets",
               "role": "role cards",
               "optional": false,
-              "originalName": "Moving to Ireland – a family meeting.pdf"
+              "originalName": "Moving to Ireland – a family meeting.pdf",
+              "id": "OL3-U05-S04-WS02-F001"
             },
             {
               "path": "05. Unit 5 – Ireland/04. Reading Corner/02. Images/02. Moving to Another Country – Discussion Prompt.webp",
               "category": "02. Images",
               "role": "Images",
               "optional": false,
-              "originalName": "03(9).webp"
+              "originalName": "03(9).webp",
+              "id": "OL3-U05-S04-WS02-F002"
             }
           ],
           "optional": false,
@@ -4779,7 +5025,8 @@ window.ETS_MATERIAL_CATALOG = {
               "category": "03. Worksheets",
               "role": "activity cards",
               "optional": false,
-              "originalName": "Charades.pdf"
+              "originalName": "Charades.pdf",
+              "id": "OL3-U05-S08-WS01-F001"
             }
           ],
           "optional": false,
@@ -4802,7 +5049,8 @@ window.ETS_MATERIAL_CATALOG = {
               "category": "02. Images",
               "role": "Images",
               "optional": false,
-              "originalName": "03.png"
+              "originalName": "03.png",
+              "id": "OL3-AUX01-F001"
             }
           ],
           "optional": false,
@@ -4825,7 +5073,8 @@ window.ETS_MATERIAL_CATALOG = {
               "category": "02. Images",
               "role": "Images",
               "optional": false,
-              "originalName": "04.png"
+              "originalName": "04.png",
+              "id": "OL3-AUX02-F001"
             }
           ],
           "optional": false,
@@ -4848,7 +5097,8 @@ window.ETS_MATERIAL_CATALOG = {
               "category": "02. Images",
               "role": "Images",
               "optional": false,
-              "originalName": "05.png"
+              "originalName": "05.png",
+              "id": "OL3-AUX03-F001"
             }
           ],
           "optional": false,
@@ -4871,7 +5121,8 @@ window.ETS_MATERIAL_CATALOG = {
               "category": "02. Images",
               "role": "Images",
               "optional": false,
-              "originalName": "06.png"
+              "originalName": "06.png",
+              "id": "OL3-AUX04-F001"
             }
           ],
           "optional": false,
@@ -4894,7 +5145,8 @@ window.ETS_MATERIAL_CATALOG = {
               "category": "02. Images",
               "role": "Images",
               "optional": false,
-              "originalName": "Robin Hood Helps Nottingham’s Poor.png"
+              "originalName": "Robin Hood Helps Nottingham’s Poor.png",
+              "id": "OL3-AUX05-F001"
             }
           ],
           "optional": false,
@@ -4918,7 +5170,8 @@ window.ETS_MATERIAL_CATALOG = {
               "category": "02. Images",
               "role": "Images",
               "optional": false,
-              "originalName": "01. This_or_That_Warm_Up_ Nothern_Ireland.pdf"
+              "originalName": "01. This_or_That_Warm_Up_ Nothern_Ireland.pdf",
+              "id": "OL3-AUX06-F001"
             }
           ],
           "optional": false,
@@ -4942,7 +5195,8 @@ window.ETS_MATERIAL_CATALOG = {
               "category": "02. Images",
               "role": "Images",
               "optional": false,
-              "originalName": "07.webp"
+              "originalName": "07.webp",
+              "id": "OL3-AUX07-F001"
             }
           ],
           "optional": false,
@@ -4966,7 +5220,8 @@ window.ETS_MATERIAL_CATALOG = {
               "category": "02. Images",
               "role": "Images",
               "optional": false,
-              "originalName": "08.webp"
+              "originalName": "08.webp",
+              "id": "OL3-AUX08-F001"
             }
           ],
           "optional": false,
@@ -4991,7 +5246,8 @@ window.ETS_MATERIAL_CATALOG = {
               "category": "02. Images",
               "role": "Images",
               "optional": false,
-              "originalName": "09.webp"
+              "originalName": "09.webp",
+              "id": "OL3-AUX09-F001"
             }
           ],
           "optional": false,
@@ -5015,7 +5271,8 @@ window.ETS_MATERIAL_CATALOG = {
               "category": "02. Images",
               "role": "Images",
               "optional": false,
-              "originalName": "Gram.webp"
+              "originalName": "Gram.webp",
+              "id": "OL3-AUX10-F001"
             }
           ],
           "optional": false,
@@ -5039,7 +5296,8 @@ window.ETS_MATERIAL_CATALOG = {
               "category": "02. Images",
               "role": "Images",
               "optional": false,
-              "originalName": "08(1).webp"
+              "originalName": "08(1).webp",
+              "id": "OL3-AUX11-F001"
             }
           ],
           "optional": false,
@@ -5063,7 +5321,8 @@ window.ETS_MATERIAL_CATALOG = {
               "category": "02. Images",
               "role": "Images",
               "optional": false,
-              "originalName": "09(1).webp"
+              "originalName": "09(1).webp",
+              "id": "OL3-AUX12-F001"
             }
           ],
           "optional": false,
@@ -5089,7 +5348,8 @@ window.ETS_MATERIAL_CATALOG = {
               "category": "02. Images",
               "role": "Images",
               "optional": false,
-              "originalName": "02(3).webp"
+              "originalName": "02(3).webp",
+              "id": "OL3-AUX13-F001"
             }
           ],
           "optional": false,
@@ -5115,7 +5375,8 @@ window.ETS_MATERIAL_CATALOG = {
               "category": "02. Images",
               "role": "Images",
               "optional": false,
-              "originalName": "04(4).webp"
+              "originalName": "04(4).webp",
+              "id": "OL3-AUX14-F001"
             }
           ],
           "optional": false,
@@ -5355,7 +5616,8 @@ window.ETS_MATERIAL_CATALOG = {
               "category": "03. Worksheets",
               "role": "worksheet",
               "optional": false,
-              "originalName": "My Summer. Bingo.pdf"
+              "originalName": "My Summer. Bingo.pdf",
+              "id": "OL4-U00-S08-WS01-F001"
             }
           ],
           "optional": false,
@@ -5381,21 +5643,24 @@ window.ETS_MATERIAL_CATALOG = {
               "category": "03. Worksheets",
               "role": "worksheet",
               "optional": false,
-              "originalName": "Summer Holiday Worksheet 2 Pages.pdf"
+              "originalName": "Summer Holiday Worksheet 2 Pages.pdf",
+              "id": "OL4-U00-S08-WS02-F001"
             },
             {
               "path": "00. Zoom in – The USA/08. Extra Activities/01. Preps/02. Mia’s Story – Transcript.docx",
               "category": "01. Preps",
               "role": "Preps",
               "optional": false,
-              "originalName": "Mia's Story. Text.docx"
+              "originalName": "Mia's Story. Text.docx",
+              "id": "OL4-U00-S08-WS02-F002"
             },
             {
               "path": "00. Zoom in – The USA/08. Extra Activities/04. Audio and Video/02. Mia’s Story – Listening.mp3",
               "category": "04. Audio and Video",
               "role": "Audio and Video",
               "optional": false,
-              "originalName": "My_Summer_Short.mp3"
+              "originalName": "My_Summer_Short.mp3",
+              "id": "OL4-U00-S08-WS02-F003"
             }
           ],
           "optional": false,
@@ -5421,21 +5686,24 @@ window.ETS_MATERIAL_CATALOG = {
               "category": "03. Worksheets",
               "role": "worksheet_2up",
               "optional": false,
-              "originalName": "Zoom in the USA – Video Tasks 2 Sides.pdf"
+              "originalName": "Zoom in the USA – Video Tasks 2 Sides.pdf",
+              "id": "OL4-U00-S01-WS01-F001"
             },
             {
               "path": "00. Zoom in – The USA/01. Zoom in/03. Worksheets/01. Zoom in the USA – Video Tasks – Gap Fill.pdf",
               "category": "03. Worksheets",
               "role": "worksheet_alternative",
               "optional": false,
-              "originalName": "USA_video_listening_A5.pdf"
+              "originalName": "USA_video_listening_A5.pdf",
+              "id": "OL4-U00-S01-WS01-F002"
             },
             {
               "path": "00. Zoom in – The USA/01. Zoom in/04. Audio and Video/01. Zoom in the USA – Geography Video.mp4",
               "category": "04. Audio and Video",
               "role": "Audio and Video",
               "optional": false,
-              "originalName": "Where is USA_ _ Geography of the United States of America 🌏.mp4"
+              "originalName": "Where is USA_ _ Geography of the United States of America 🌏.mp4",
+              "id": "OL4-U00-S01-WS01-F003"
             }
           ],
           "optional": false,
@@ -5461,7 +5729,8 @@ window.ETS_MATERIAL_CATALOG = {
               "category": "03. Worksheets",
               "role": "worksheet",
               "optional": false,
-              "originalName": "The USA Worksheet.pdf"
+              "originalName": "The USA Worksheet.pdf",
+              "id": "OL4-U00-S01-WS02-F001"
             }
           ],
           "optional": false,
@@ -5486,7 +5755,8 @@ window.ETS_MATERIAL_CATALOG = {
               "category": "03. Worksheets",
               "role": "speaking_cards",
               "optional": false,
-              "originalName": "01. Conversational Card.png"
+              "originalName": "01. Conversational Card.png",
+              "id": "OL4-U00-S01-WS03-F001"
             }
           ],
           "optional": false,
@@ -5514,35 +5784,40 @@ window.ETS_MATERIAL_CATALOG = {
               "category": "03. Worksheets",
               "role": "research_cards",
               "optional": false,
-              "originalName": "Cards.pdf"
+              "originalName": "Cards.pdf",
+              "id": "OL4-U00-S01-WS04-F001"
             },
             {
               "path": "00. Zoom in – The USA/01. Zoom in/03. Worksheets/04. Photos of America – Information Sheets.pdf",
               "category": "03. Worksheets",
               "role": "reading_texts",
               "optional": false,
-              "originalName": "Photos_of_America_Cards_1-9.pdf"
+              "originalName": "Photos_of_America_Cards_1-9.pdf",
+              "id": "OL4-U00-S01-WS04-F002"
             },
             {
               "path": "00. Zoom in – The USA/01. Zoom in/03. Worksheets/04. Photos of America – Explorer Notes.pdf",
               "category": "03. Worksheets",
               "role": "notes_worksheet",
               "optional": false,
-              "originalName": "America_Explorer_Notes_A4.pdf"
+              "originalName": "America_Explorer_Notes_A4.pdf",
+              "id": "OL4-U00-S01-WS04-F003"
             },
             {
               "path": "00. Zoom in – The USA/01. Zoom in/03. Worksheets/04. Photos of America – Research Cards – Editable.docx",
               "category": "03. Worksheets",
               "role": "editable_research_cards",
               "optional": false,
-              "originalName": "Presentation Material.docx"
+              "originalName": "Presentation Material.docx",
+              "id": "OL4-U00-S01-WS04-F004"
             },
             {
               "path": "00. Zoom in – The USA/01. Zoom in/03. Worksheets/04. Photos of America – White House – Extra Topic.docx",
               "category": "03. Worksheets",
               "role": "optional_reading_text",
               "optional": false,
-              "originalName": "10. White_House_Information_Sheet.docx"
+              "originalName": "10. White_House_Information_Sheet.docx",
+              "id": "OL4-U00-S01-WS04-F005"
             }
           ],
           "optional": false,
@@ -5568,21 +5843,24 @@ window.ETS_MATERIAL_CATALOG = {
               "category": "03. Worksheets",
               "role": "worksheet_2up",
               "optional": false,
-              "originalName": "While Watching 2 copy.pdf"
+              "originalName": "While Watching 2 copy.pdf",
+              "id": "OL4-U01-S01-WS01-F001"
             },
             {
               "path": "01. Unit 1 – Gateway NYC/01. Way In/03. Worksheets/01. Gateway NYC – While Watching – Editable.docx",
               "category": "03. Worksheets",
               "role": "editable_worksheet",
               "optional": false,
-              "originalName": "NYC_While_Watching_A5.docx"
+              "originalName": "NYC_While_Watching_A5.docx",
+              "id": "OL4-U01-S01-WS01-F002"
             },
             {
               "path": "01. Unit 1 – Gateway NYC/01. Way In/01. Preps/01. Gateway NYC – Film Transcript.docx",
               "category": "01. Preps",
               "role": "Preps",
               "optional": false,
-              "originalName": "Film Script.docx"
+              "originalName": "Film Script.docx",
+              "id": "OL4-U01-S01-WS01-F003"
             }
           ],
           "optional": false,
@@ -5608,14 +5886,16 @@ window.ETS_MATERIAL_CATALOG = {
               "category": "03. Worksheets",
               "role": "worksheet",
               "optional": false,
-              "originalName": "Gateway_NYC_Answer_Sheet.pdf"
+              "originalName": "Gateway_NYC_Answer_Sheet.pdf",
+              "id": "OL4-U01-S01-WS02-F001"
             },
             {
               "path": "01. Unit 1 – Gateway NYC/01. Way In/03. Worksheets/02. Gateway NYC – Film and Texts – Key.pdf",
               "category": "03. Worksheets",
               "role": "key",
               "optional": false,
-              "originalName": "Gateway_NYC_Answer_Sheet_KEY.pdf"
+              "originalName": "Gateway_NYC_Answer_Sheet_KEY.pdf",
+              "id": "OL4-U01-S01-WS02-F002"
             }
           ],
           "optional": false,
@@ -5641,21 +5921,24 @@ window.ETS_MATERIAL_CATALOG = {
               "category": "03. Worksheets",
               "role": "topic_cards",
               "optional": false,
-              "originalName": "NYC_Presentation_Cards.pdf"
+              "originalName": "NYC_Presentation_Cards.pdf",
+              "id": "OL4-U01-S02-WS01-F001"
             },
             {
               "path": "01. Unit 1 – Gateway NYC/02. Station 1/03. Worksheets/01. Famous Places in New York – Presentation Criteria – 2 per Page.pdf",
               "category": "03. Worksheets",
               "role": "assessment_rubric_2up",
               "optional": false,
-              "originalName": "Untitled design.pdf"
+              "originalName": "Untitled design.pdf",
+              "id": "OL4-U01-S02-WS01-F002"
             },
             {
               "path": "01. Unit 1 – Gateway NYC/02. Station 1/02. Images/01. New York City – Who Am I.pdf",
               "category": "02. Images",
               "role": "Images",
               "optional": false,
-              "originalName": "NYC_Who_Am_I_HQ_illustrations.pdf"
+              "originalName": "NYC_Who_Am_I_HQ_illustrations.pdf",
+              "id": "OL4-U01-S02-WS01-F003"
             }
           ],
           "optional": false,
@@ -5682,7 +5965,8 @@ window.ETS_MATERIAL_CATALOG = {
               "category": "03. Worksheets",
               "role": "quiz_cards",
               "optional": false,
-              "originalName": "Quiz.docx"
+              "originalName": "Quiz.docx",
+              "id": "OL4-U01-S01-WS03-F001"
             }
           ],
           "optional": false,
@@ -5709,21 +5993,24 @@ window.ETS_MATERIAL_CATALOG = {
               "category": "03. Worksheets",
               "role": "worksheet_page1",
               "optional": false,
-              "originalName": "Worksheet_Page_1.pdf"
+              "originalName": "Worksheet_Page_1.pdf",
+              "id": "OL4-U01-S02-WS02-F001"
             },
             {
               "path": "01. Unit 1 – Gateway NYC/02. Station 1/03. Worksheets/02. A Taxi Ride in NYC – Route Map.pdf",
               "category": "03. Worksheets",
               "role": "worksheet_page2",
               "optional": false,
-              "originalName": "Worksheet_Page_2.pdf"
+              "originalName": "Worksheet_Page_2.pdf",
+              "id": "OL4-U01-S02-WS02-F002"
             },
             {
               "path": "01. Unit 1 – Gateway NYC/02. Station 1/02. Images/02. A Taxi Ride in NYC – Reading Lesson.pdf",
               "category": "02. Images",
               "role": "Images",
               "optional": false,
-              "originalName": "PRESENTATION.pdf"
+              "originalName": "PRESENTATION.pdf",
+              "id": "OL4-U01-S02-WS02-F003"
             }
           ],
           "optional": false,
@@ -5751,21 +6038,24 @@ window.ETS_MATERIAL_CATALOG = {
               "category": "03. Worksheets",
               "role": "worksheet",
               "optional": false,
-              "originalName": "WorkSheet (If I had 2 hours)….pdf"
+              "originalName": "WorkSheet (If I had 2 hours)….pdf",
+              "id": "OL4-U01-S02-WS03-F001"
             },
             {
               "path": "01. Unit 1 – Gateway NYC/02. Station 1/03. Worksheets/03. Choosing a Place in NYC – Voting Cards.pdf",
               "category": "03. Worksheets",
               "role": "board_cards",
               "optional": false,
-              "originalName": "Ranking.pdf"
+              "originalName": "Ranking.pdf",
+              "id": "OL4-U01-S02-WS03-F002"
             },
             {
               "path": "01. Unit 1 – Gateway NYC/02. Station 1/02. Images/03. Choosing a Place in NYC – Presentation.pdf",
               "category": "02. Images",
               "role": "Images",
               "optional": false,
-              "originalName": "If i had 2 hours in NYC... Presentation.pdf"
+              "originalName": "If i had 2 hours in NYC... Presentation.pdf",
+              "id": "OL4-U01-S02-WS03-F003"
             }
           ],
           "optional": false,
@@ -5791,7 +6081,8 @@ window.ETS_MATERIAL_CATALOG = {
               "category": "03. Worksheets",
               "role": "worksheet",
               "optional": false,
-              "originalName": "Worksheet 8Kl. Simple past.pdf"
+              "originalName": "Worksheet 8Kl. Simple past.pdf",
+              "id": "OL4-U01-S02-WS04-F001"
             }
           ],
           "optional": false,
@@ -5819,21 +6110,24 @@ window.ETS_MATERIAL_CATALOG = {
               "category": "03. Worksheets",
               "role": "worksheet",
               "optional": false,
-              "originalName": "8 Klasse American Dream Worksheet.pdf"
+              "originalName": "8 Klasse American Dream Worksheet.pdf",
+              "id": "OL4-U01-S03-WS01-F001"
             },
             {
               "path": "01. Unit 1 – Gateway NYC/03. Station 2/03. Worksheets/01. Living the Dream – Jose Blanco – Reading Text.pdf",
               "category": "03. Worksheets",
               "role": "reading_text",
               "optional": false,
-              "originalName": "Jose_Blanco_Interview_Print.pdf"
+              "originalName": "Jose_Blanco_Interview_Print.pdf",
+              "id": "OL4-U01-S03-WS01-F002"
             },
             {
               "path": "01. Unit 1 – Gateway NYC/03. Station 2/03. Worksheets/01. Living the Dream – American Dream Discussion Cards.pdf",
               "category": "03. Worksheets",
               "role": "discussion_cards",
               "optional": false,
-              "originalName": "American_Dream_Discussion_Cards_A4.pdf"
+              "originalName": "American_Dream_Discussion_Cards_A4.pdf",
+              "id": "OL4-U01-S03-WS01-F003"
             }
           ],
           "optional": false,
@@ -5860,28 +6154,32 @@ window.ETS_MATERIAL_CATALOG = {
               "category": "03. Worksheets",
               "role": "worksheet_differentiated_combined",
               "optional": false,
-              "originalName": "28.09. 8.Klasse. Worksheet.pdf"
+              "originalName": "28.09. 8.Klasse. Worksheet.pdf",
+              "id": "OL4-U01-S03-WS02-F001"
             },
             {
               "path": "01. Unit 1 – Gateway NYC/03. Station 2/01. Preps/02. Angela’s Story – Transcript.docx",
               "category": "01. Preps",
               "role": "Preps",
               "optional": false,
-              "originalName": "Interview_transcript.docx"
+              "originalName": "Interview_transcript.docx",
+              "id": "OL4-U01-S03-WS02-F002"
             },
             {
               "path": "01. Unit 1 – Gateway NYC/03. Station 2/02. Images/02. Angela’s Story – Exam Lesson Presentation.pdf",
               "category": "02. Images",
               "role": "Images",
               "optional": false,
-              "originalName": "Presentation. 28.09. 8. Klasse. Angelas Story.pdf"
+              "originalName": "Presentation. 28.09. 8. Klasse. Angelas Story.pdf",
+              "id": "OL4-U01-S03-WS02-F003"
             },
             {
               "path": "01. Unit 1 – Gateway NYC/03. Station 2/04. Audio and Video/02. Angela’s Story – Interview.mp3",
               "category": "04. Audio and Video",
               "role": "Audio and Video",
               "optional": false,
-              "originalName": "Interview_8_Klasse.mp3"
+              "originalName": "Interview_8_Klasse.mp3",
+              "id": "OL4-U01-S03-WS02-F004"
             }
           ],
           "optional": false,
@@ -5907,14 +6205,16 @@ window.ETS_MATERIAL_CATALOG = {
               "category": "03. Worksheets",
               "role": "worksheet",
               "optional": false,
-              "originalName": "julia_worksheet.pdf"
+              "originalName": "julia_worksheet.pdf",
+              "id": "OL4-U02-S02-WS01-F001"
             },
             {
               "path": "02. Unit 2 – Teens in the Midwest/02. Station 1/03. Worksheets/01. American High School – Julia’s Exchange Year – Key.pdf",
               "category": "03. Worksheets",
               "role": "key",
               "optional": false,
-              "originalName": "julia_solution.pdf"
+              "originalName": "julia_solution.pdf",
+              "id": "OL4-U02-S02-WS01-F002"
             }
           ],
           "optional": false,
@@ -5941,14 +6241,16 @@ window.ETS_MATERIAL_CATALOG = {
               "category": "03. Worksheets",
               "role": "worksheet",
               "optional": false,
-              "originalName": "agnes-high-school-handout.pdf"
+              "originalName": "agnes-high-school-handout.pdf",
+              "id": "OL4-U02-S02-WS02-F001"
             },
             {
               "path": "02. Unit 2 – Teens in the Midwest/02. Station 1/03. Worksheets/02. American High School – Agnes’s Exchange Year – Key.pdf",
               "category": "03. Worksheets",
               "role": "key",
               "optional": false,
-              "originalName": "agnes-high-school-reading-key.pdf"
+              "originalName": "agnes-high-school-reading-key.pdf",
+              "id": "OL4-U02-S02-WS02-F002"
             }
           ],
           "optional": false,
@@ -5974,7 +6276,8 @@ window.ETS_MATERIAL_CATALOG = {
               "category": "03. Worksheets",
               "role": "worksheet",
               "optional": false,
-              "originalName": "American High School worksheet.pdf"
+              "originalName": "American High School worksheet.pdf",
+              "id": "OL4-U02-S02-WS03-F001"
             }
           ],
           "optional": false,
@@ -5999,7 +6302,8 @@ window.ETS_MATERIAL_CATALOG = {
               "category": "03. Worksheets",
               "role": "game_cards",
               "optional": false,
-              "originalName": "taboo-cards.pdf"
+              "originalName": "taboo-cards.pdf",
+              "id": "OL4-U02-S08-WS01-F001"
             }
           ],
           "optional": false,
@@ -6027,14 +6331,16 @@ window.ETS_MATERIAL_CATALOG = {
               "category": "03. Worksheets",
               "role": "worksheet",
               "optional": false,
-              "originalName": "Worksheet Reading.pdf"
+              "originalName": "Worksheet Reading.pdf",
+              "id": "OL4-U03-S03-WS01-F001"
             },
             {
               "path": "03. Unit 3 – In the Northeast/03. Station 2/03. Worksheets/01. The Amish – Different Lifestyles – Vocabulary Cards.webp",
               "category": "03. Worksheets",
               "role": "vocabulary_cards",
               "optional": false,
-              "originalName": "Cards.webp"
+              "originalName": "Cards.webp",
+              "id": "OL4-U03-S03-WS01-F002"
             }
           ],
           "optional": false,
@@ -6060,7 +6366,8 @@ window.ETS_MATERIAL_CATALOG = {
               "category": "03. Worksheets",
               "role": "activity cards",
               "optional": false,
-              "originalName": "Cards(2).pdf"
+              "originalName": "Cards(2).pdf",
+              "id": "OL4-U03-S03-WS02-F001"
             }
           ],
           "optional": false,
@@ -6086,7 +6393,8 @@ window.ETS_MATERIAL_CATALOG = {
               "category": "03. Worksheets",
               "role": "partner worksheet",
               "optional": false,
-              "originalName": "Tandem.pdf"
+              "originalName": "Tandem.pdf",
+              "id": "OL4-U03-S03-WS03-F001"
             }
           ],
           "optional": false,
@@ -6112,7 +6420,8 @@ window.ETS_MATERIAL_CATALOG = {
               "category": "03. Worksheets",
               "role": "worksheet",
               "optional": false,
-              "originalName": "WorkSheet.pdf"
+              "originalName": "WorkSheet.pdf",
+              "id": "OL4-U03-S08-WS01-F001"
             }
           ],
           "optional": false,
@@ -6132,7 +6441,8 @@ window.ETS_MATERIAL_CATALOG = {
               "category": "02. Images",
               "role": "Images",
               "optional": false,
-              "originalName": "8. Klasse. Zoom In Presentation.pdf"
+              "originalName": "8. Klasse. Zoom In Presentation.pdf",
+              "id": "OL4-AUX01-F001"
             }
           ],
           "optional": false,
@@ -6152,7 +6462,8 @@ window.ETS_MATERIAL_CATALOG = {
               "category": "02. Images",
               "role": "Images",
               "optional": false,
-              "originalName": "Quiz.png"
+              "originalName": "Quiz.png",
+              "id": "OL4-AUX02-F001"
             }
           ],
           "optional": false,
@@ -6172,7 +6483,8 @@ window.ETS_MATERIAL_CATALOG = {
               "category": "01. Preps",
               "role": "Preps",
               "optional": false,
-              "originalName": "Listening. Guided Tour of One World Trade Center.docx"
+              "originalName": "Listening. Guided Tour of One World Trade Center.docx",
+              "id": "OL4-AUX03-F001"
             }
           ],
           "optional": false,
@@ -6192,7 +6504,8 @@ window.ETS_MATERIAL_CATALOG = {
               "category": "02. Images",
               "role": "Images",
               "optional": false,
-              "originalName": "02(2).webp"
+              "originalName": "02(2).webp",
+              "id": "OL4-AUX04-F001"
             }
           ],
           "optional": false,
@@ -6216,7 +6529,8 @@ window.ETS_MATERIAL_CATALOG = {
               "category": "02. Images",
               "role": "Images",
               "optional": false,
-              "originalName": "10.webp"
+              "originalName": "10.webp",
+              "id": "OL4-AUX05-F001"
             }
           ],
           "optional": false,
@@ -6240,7 +6554,8 @@ window.ETS_MATERIAL_CATALOG = {
               "category": "02. Images",
               "role": "Images",
               "optional": false,
-              "originalName": "10_2.webp"
+              "originalName": "10_2.webp",
+              "id": "OL4-AUX06-F001"
             }
           ],
           "optional": false,
@@ -6265,7 +6580,8 @@ window.ETS_MATERIAL_CATALOG = {
               "category": "02. Images",
               "role": "Images",
               "optional": false,
-              "originalName": "01(8).webp"
+              "originalName": "01(8).webp",
+              "id": "OL4-AUX07-F001"
             }
           ],
           "optional": false,
@@ -6290,7 +6606,8 @@ window.ETS_MATERIAL_CATALOG = {
               "category": "02. Images",
               "role": "Images",
               "optional": false,
-              "originalName": "02(4).webp"
+              "originalName": "02(4).webp",
+              "id": "OL4-AUX08-F001"
             }
           ],
           "optional": false,
@@ -6315,7 +6632,8 @@ window.ETS_MATERIAL_CATALOG = {
               "category": "02. Images",
               "role": "Images",
               "optional": false,
-              "originalName": "03(10).webp"
+              "originalName": "03(10).webp",
+              "id": "OL4-AUX09-F001"
             }
           ],
           "optional": false,
