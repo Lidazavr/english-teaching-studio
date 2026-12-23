@@ -8,12 +8,12 @@ const heading=(text)=>e('h3','',text), nice=core.nice, textlist=(arr)=>{const ul
 const empt=(text)=>e('p','hint',text);
 const tag=(text,color='')=>e('span','tag '+color,text);
 const params=new URLSearchParams(location.search);
-let grade=/^[5-8]$/.test(params.get('grade')||'')?Number(params.get('grade')):5, mode=params.get('view')==='tasks'?'tasks':'units', selected=null, rows=new Map(), draft=null, manual={},dirty=false,loaded=false,busy=false,active=false,epoch=0,status=()=>{},opens=new Set();
+let grade=/^[5-8]$/.test(params.get('grade')||'')?Number(params.get('grade')):5, mode=params.get('view')==='tasks'?'tasks':'units', selected=null, rows=new Map(), draft=null, manual={},dirty=false,loaded=false,busy=false,active=false,epoch=0,status=()=>{},opens=new Set(),closed=new Set();
 // The shared sequence never contains classroom data. Progress is scoped by group/unit/section.
 let checkedBySection=new Map(), checkReady=false, checkLoadError='', checkErrors=new Map(), checkGeneration=0, checkPaint=null, progressPaint=null, navPaint=null;
 let ownerId='', groups=[], groupsReady=false, groupLoading=false, groupError='', legacyCounts=new Map(), legacyTransfers=new Map(), transferPending=false;
 let progressScope='', progressLoading=false, progressToken=0, groupToken=0;
-const selectedGroups=new Map(), pendingChecks=new Set(), pendingResets=new Set(), remainingOnly=new Map(), sectionSelections=new Map();
+const selectedGroups=new Map(), pendingChecks=new Set(), pendingResets=new Set(), remainingOnly=new Map(), sectionSelections=new Map(), sectionViews=new Map(), responseFilters=new Map();
 const sectionKey=groupCore.sectionKey, progressKey=groupCore.progressKey;
 const checkSet=k=>{if(!checkedBySection.has(k))checkedBySection.set(k,new Set());return checkedBySection.get(k);};
 const checking=()=>pendingChecks.size>0||pendingResets.size>0||transferPending;
@@ -31,8 +31,8 @@ const ctx=section=>({grade:unit().grade,unit:unit().number,section});
 const key=(g,n)=>'OL'+(g-4)+'-U'+String(n).padStart(2,'0');
 const rowFor=id=>rows.get(id);
 function mark(){dirty=true;render();}
-function rememberOpens(){for(const d of $('content').querySelectorAll('details[data-key]')){if(d.open)opens.add(d.dataset.key);else opens.delete(d.dataset.key);}}
-function detail(title,body,cls,k,defaultOpen=false){const d=e('details',cls),s=e('summary','',title);if(k){d.dataset.key=k;d.open=opens.has(k)||defaultOpen;}d.append(s,body);return d;}
+function rememberOpens(){for(const d of $('content').querySelectorAll('details[data-key]')){if(d.open){opens.add(d.dataset.key);closed.delete(d.dataset.key);}else{opens.delete(d.dataset.key);closed.add(d.dataset.key);}}}
+function detail(title,body,cls,k,defaultOpen=false){const d=e('details',cls),s=e('summary','',title);if(k){d.dataset.key=k;d.open=opens.has(k)||(defaultOpen&&!closed.has(k));}d.append(s,body);return d;}
 function controlState(){const canEdit=loaded&&!busy&&!checking()&&!groupLoading&&active;$('importButton').disabled=!canEdit;$('refresh').disabled=busy||checking()||groupLoading;$('logout').disabled=checking();$('showUnits').disabled=checking();$('showTasks').disabled=checking();for(const id of ['grades','units'])for(const b of $(id).querySelectorAll('button'))b.disabled=busy||checking();$('exportButton').hidden=!draft||mode==='tasks';$('exportButton').disabled=busy;$('saveButton').hidden=!dirty;$('saveButton').disabled=!canEdit;$('dirtyLabel').hidden=!dirty;}
 function discardOK(){return !dirty||confirm('Discard unsaved changes? Export your current draft first if you need a backup.');}
 function loadDraft(id){selected=id;const row=rowFor(id);draft=row?core.clone(row.content):null;manual=row?core.clone(row.manual_links||{}):{};dirty=false;}
@@ -165,6 +165,7 @@ function overview(u){
  return box;
 }
 const bookName={textbook:'SB',workbook:'WB',grammar:'Grammar',vocabulary:'Vocabulary'};
+const responseNames={oral:'Oral',written:'Written',either:'Oral / Written',combined:'Oral + Written',receptive:'Receptive'};
 const sourceName=t=>t.source==='lehrerband'?'Lehrerband':'Teacher proposal';
 function tipView(t,cls='section-tip'){
  const line=e('div',cls),label=tag(sourceName(t),t.source==='lehrerband'?'info':'neutral');
@@ -177,54 +178,95 @@ function exerciseCountCard(label,count){
  if(count.unnumberedPlanned||count.unnumberedReserve)b.append(e('div','count-detail','Unnumbered: '+count.unnumberedPlanned+' planned · '+count.unnumberedReserve+' reserve'));
  return b;
 }
+function teachingGuideView(o){
+ const box=e('div','guide-body');
+ if(!o?.teachingGuide?.length){box.append(empt('No Teaching Guide supplied in this sequence. Import a Schema v3 sequence to add it.'));return box;}
+ const steps=e('ol','guide-steps');
+ for(const item of o.teachingGuide){
+  const step=e('li','guide-step'),copy=e('div','guide-copy'),top=e('div','guide-step-heading');
+  top.append(e('h4','',item.title),tag(sourceName(item),item.source==='lehrerband'?'info':'neutral'));
+  copy.append(top,e('p','guide-recommendation',item.recommendation));
+  const refs=[];
+  for(const [k,name] of Object.entries(bookName))if(item.references[k]?.length)refs.push(name+' '+refsText(item.references[k]));
+  if(item.sourceReference)refs.push(item.sourceReference);
+  if(refs.length)copy.append(e('p','guide-references',refs.join('  |  ')));
+  step.append(copy);steps.append(step);
+ }
+ box.append(steps);return box;
+}
 function sectionView(u,s){
  const panel=e('section','panel section-overview'),header=e('div','section-heading'),headingBox=e('div');
- headingBox.append(e('p','eyebrow','Section overview'),e('h2','',s.title));
+ const viewKey=u.id+':'+s.id,view=sectionViews.get(viewKey)||'overview';
+ headingBox.append(e('h2','',s.title));
  header.append(headingBox,e('span','section-hours',s.lessons.length+' lesson'+(s.lessons.length===1?'':'s')+(s.recommendedLessons?' · recommended '+timeLabel(s.recommendedLessons):'')));panel.append(header);
  if(s.references){
   const refs=[s.references.textbook?.length?'SB '+refsText(s.references.textbook):'',s.references.workbook?.length?'WB '+refsText(s.references.workbook):''].filter(Boolean);
   if(refs.length)panel.append(e('p','section-refs',refs.join('  |  ')));
  }
  if(s.recommendedLessons?.reference)panel.append(e('p','hint','Lehrerband: '+s.recommendedLessons.reference));
+ const tabs=e('div','section-view-tabs'),tabPanel=e('div','section-view-body');
+ tabs.setAttribute('role','tablist');tabs.setAttribute('aria-label','Section view');
+ tabPanel.id='section-view-panel';tabPanel.setAttribute('role','tabpanel');tabPanel.setAttribute('aria-labelledby','section-view-'+view);tabPanel.tabIndex=0;
+ const choose=(next)=>{if(view===next)return;sectionViews.set(viewKey,next);render();$('section-view-'+next)?.focus({preventScroll:true});};
+ for(const [id,title] of [['overview','Section Overview'],['lessons','Lesson Plans']]){
+  const b=btn(title,()=>choose(id),'section-view-tab');b.id='section-view-'+id;b.setAttribute('role','tab');b.setAttribute('aria-controls',tabPanel.id);b.setAttribute('aria-selected',String(view===id));b.tabIndex=view===id?0:-1;
+  b.onkeydown=event=>{const next=event.key==='Home'?'overview':event.key==='End'?'lessons':['ArrowLeft','ArrowRight'].includes(event.key)?(id==='overview'?'lessons':'overview'):null;if(next&&!busy){event.preventDefault();choose(next);}};
+  tabs.append(b);
+ }
+ panel.append(tabs,tabPanel);
+ if(view==='lessons'){
+  const all=core.lessons(u),plans=e('div','section-lesson-plans');
+  for(const l of s.lessons)plans.append(lessonView(l,s,all.findIndex(v=>v.id===l.id)+1));
+  tabPanel.append(plans);return panel;
+ }
  const o=s.sectionOverview;
- if(o){
-  const overviewGrid=e('div','section-facts'),goals=e('div','section-fact'),focus=e('div','section-fact');
-  goals.append(e('h3','','Learning goals'),o.learningGoals.length?textlist(o.learningGoals):empt('No additional goals.'));
-  focus.append(e('h3','','Texts, vocabulary & grammar'));
-  if(o.texts.length){const texts=e('ul','clean compact-texts');for(const t of o.texts){const li=e('li','',t.title);li.append(e('small','note',nice(t.type)+' · '+formatRef(t.reference)));texts.append(li);}focus.append(texts);}
-  for(const [label,values] of [['Vocabulary',o.vocabularyFocus],['Grammar',o.grammarFocus]]){if(values.length)focus.append(e('h4','focus-label',label),textlist(values));}
-  if(!o.texts.length&&!o.vocabularyFocus.length&&!o.grammarFocus.length)focus.append(empt('No additional language focus.'));
-  overviewGrid.append(goals,focus);panel.append(overviewGrid);
-  const counts=e('div','exercise-counts');counts.append(exerciseCountCard('Student’s Book (SB)',o.exerciseCounts.textbook),exerciseCountCard('Workbook (WB)',o.exerciseCounts.workbook));panel.append(counts);
-  const checklist=e('div','checklist-host');panel.append(checklist);
-  checkPaint=()=>drawChecklist(checklist,u,s);checkPaint();
-  if(o.teachingTips.length){const tips=e('div','section-extra');tips.append(e('h3','','Teaching notes'));for(const tip of o.teachingTips)tips.append(tipView(tip));panel.append(tips);}
-  if(o.preparation.length){const prep=e('div','section-extra');prep.append(e('h3','','Preparation'),textlist(o.preparation));panel.append(prep);}
- }else panel.append(e('p','hint','This sequence uses Schema v1. Its full lesson plans are available below. Import a v2 sequence for the Section Overview and exercise checklist.'));
- const all=core.lessons(u),plans=e('div','section-lesson-plans');
- for(const l of s.lessons)plans.append(lessonView(l,s,all.findIndex(v=>v.id===l.id)+1));
- if(o)panel.append(detail('Detailed lesson plans · '+s.lessons.length,plans,'section-plans',u.id+':'+s.id+':plans'));
- else {panel.append(e('h3','section-extra','Detailed lesson plans'),plans);}
+ if(!o){
+  tabPanel.append(empt('This sequence uses Schema v1. Open Lesson Plans to view the original lessons. Import a v2 or v3 sequence for an Exercise Checklist.'));
+  if(s.references)tabPanel.append(detail('Section references',refView(s.references),'section-support',viewKey+':references'));
+  return panel;
+ }
+ // Primary blocks are open on first visit. The guide is read from JSON only.
+ tabPanel.append(detail('Teaching Guide',teachingGuideView(o),'section-primary',viewKey+':guide',true));
+ const checklist=e('div','checklist-host');tabPanel.append(detail('Exercise Checklist',checklist,'section-primary checklist-block',viewKey+':checklist',true));
+ checkPaint=()=>drawChecklist(checklist,u,s);checkPaint();
+ const overviewGrid=e('div','section-facts'),goals=e('div','section-fact'),focus=e('div','section-fact');
+ goals.append(e('h3','','Learning goals'),o.learningGoals.length?textlist(o.learningGoals):empt('No additional goals.'));
+ focus.append(e('h3','','Texts, vocabulary & grammar'));
+ if(o.texts.length){const texts=e('ul','clean compact-texts');for(const t of o.texts){const li=e('li','',t.title);li.append(e('small','note',nice(t.type)+' · '+formatRef(t.reference)));texts.append(li);}focus.append(texts);}
+ for(const [label,values] of [['Vocabulary',o.vocabularyFocus],['Grammar',o.grammarFocus]]){if(values.length)focus.append(e('h4','focus-label',label),textlist(values));}
+ if(!o.texts.length&&!o.vocabularyFocus.length&&!o.grammarFocus.length)focus.append(empt('No additional language focus.'));
+ overviewGrid.append(goals,focus);
+ tabPanel.append(detail('Learning goals, texts & language focus',overviewGrid,'section-support',viewKey+':facts'));
+ const counts=e('div','exercise-counts');counts.append(exerciseCountCard('Student’s Book (SB)',o.exerciseCounts.textbook),exerciseCountCard('Workbook (WB)',o.exerciseCounts.workbook));
+ tabPanel.append(detail('Exercise counts · SB '+o.exerciseCounts.textbook.planned+' planned · WB '+o.exerciseCounts.workbook.planned+' planned',counts,'section-support',viewKey+':counts'));
+ if(o.teachingTips.length){const tips=e('div','section-extra');for(const tip of o.teachingTips)tips.append(tipView(tip));tabPanel.append(detail('Teaching notes',tips,'section-support',viewKey+':tips'));}
+ if(o.preparation.length){const prep=e('div','section-extra');prep.append(textlist(o.preparation));tabPanel.append(detail('Preparation',prep,'section-support',viewKey+':prep'));}
  return panel;
 }
 function drawChecklist(host,u,s){
  const group=selectedGroup(u),ready=progressReadyFor(u,group),key=sectionKey(group?.id||'unselected',u.id,s.id),o=s.sectionOverview,done=ready?checkSet(key):new Set(),items=o.checklist,remaining=ready&&!!remainingOnly.get(key);
  const pendingKey=item=>key+'/'+item.id;
- const oldActive=document.activeElement,focusId=oldActive?.dataset?.checkItem;
+ const filterKey=u.id+':'+s.id,modeFilter=responseFilters.get(filterKey)||'all';
+ const modes=Object.entries(responseNames),hasLegacy=items.some(c=>!c.responseMode),filterValue=modeFilter==='unspecified'&&!hasLegacy?'all':modeFilter;
+ const matches=item=>filterValue==='all'||(filterValue==='unspecified'?!item.responseMode:item.responseMode===filterValue);
+ const oldActive=document.activeElement,focusId=oldActive?.dataset?.checkItem,focusFilter=oldActive?.id==='responseModeFilter',focusRemaining=oldActive?.id==='remainingOnlyFilter';
  host.replaceChildren();
  const heading=e('div','checklist-heading'),head=e('div'),count=items.filter(c=>done.has(c.id)).length,pending=items.some(c=>pendingChecks.has(pendingKey(c)))||pendingResets.has(key)||transferPending;
  const counter=e('p','check-counter',ready?count+' completed · '+(items.length-count)+' remaining':'— / '+items.length+' checklist items');counter.setAttribute('aria-live','polite');
- head.append(e('h3','','Exercise checklist'),counter);heading.append(head);
+ head.append(counter);heading.append(head);
  const actions=e('div','check-actions'),filter=e('label','remaining-filter'),toggle=inp('','checkbox');
- toggle.checked=remaining;toggle.disabled=!ready;toggle.onchange=()=>{remainingOnly.set(key,toggle.checked);drawChecklist(host,u,s);};filter.append(toggle,document.createTextNode('Show remaining items only'));
+ toggle.id='remainingOnlyFilter';toggle.checked=remaining;toggle.disabled=!ready;toggle.onchange=()=>{remainingOnly.set(key,toggle.checked);drawChecklist(host,u,s);};filter.append(toggle,document.createTextNode('Show remaining items only'));
  const reset=btn('Reset checklist',()=>resetSectionChecks(u,s,group?.id),'btn tiny quiet danger');reset.disabled=busy||!ready||pending||count===0;actions.append(filter,reset);heading.append(actions);host.append(heading);
+ const modeLabel=e('label','response-filter'),modeSelect=select([['all','All response modes'],...modes,...(hasLegacy?[['unspecified','Not specified (legacy)']]:[])],filterValue);
+ modeSelect.id='responseModeFilter';modeSelect.setAttribute('aria-label','Filter exercises by response mode');modeSelect.onchange=()=>{responseFilters.set(filterKey,modeSelect.value);drawChecklist(host,u,s);};
+ modeLabel.append(e('span','','Response mode'),modeSelect);host.append(modeLabel);
  const bar=e('div','bar check-progress'),fill=e('span');fill.style.width=(100*count/Math.max(1,items.length))+'%';bar.append(fill);host.append(bar);
  const state=e('p','check-state',!groupsReady?'Teaching group storage unavailable. Run UPDATE_TEACHING_GROUPS.sql and refresh.':!group?'Select a teaching group to track its checklist.':groupLoading||progressLoading?'Loading '+groupCore.label(group)+'…':!ready?'Progress could not be loaded. Select Refresh to try again.':pending?'Saving checklist…':'Checklist marks for '+groupCore.label(group)+' are saved automatically.');state.setAttribute('aria-live','polite');host.append(state);
  if(group&&!ready&&checkLoadError)host.append(e('p','note',checkLoadError));
  if(checkErrors.has(key))host.append(e('p','status error',checkErrors.get(key)));
  let focusTarget=null,shown=0;
  for(const priority of ['core','flexible','reserve']){
-  const groupItems=items.filter(c=>c.priority===priority),visible=remaining?groupItems.filter(c=>!done.has(c.id)):groupItems;
+  const groupItems=items.filter(c=>c.priority===priority),visible=groupItems.filter(c=>matches(c)&&(!remaining||!done.has(c.id)));
   if(!visible.length)continue;
   const priorityGroup=e('div','check-group'),groupHead=e('div','check-group-head '+priority);
   groupHead.append(e('h4','',nice(priority)),e('span','',ready?groupItems.filter(c=>done.has(c.id)).length+'/'+groupItems.length+' completed':groupItems.length+' items'));priorityGroup.append(groupHead);
@@ -235,14 +277,17 @@ function drawChecklist(host,u,s){
    if(focusId===item.id)focusTarget=check;
    const reference=e('div','check-reference'),kind=e('span','book-kind '+item.kind,bookName[item.kind]||nice(item.kind));reference.append(kind,e('span','',formatRef(item.reference)));
    const desc=e('div','check-desc'),label=e('label','check-label',item.title);const ctrlId='check-'+item.id;check.id=ctrlId;label.htmlFor=ctrlId;
-   const type=e('span','activity-type',item.activityType);desc.append(label,type);
+   desc.append(label);
+   if(item.responseMode){desc.append(e('span','response-mode '+item.responseMode,responseNames[item.responseMode]),e('span','activity-secondary',item.activityType));}
+   else desc.append(e('span','activity-type',item.activityType));
    if(item.lessonIds.length){const lessonNumbers=item.lessonIds.map(id=>core.lessons(u).findIndex(l=>l.id===id)+1).filter(n=>n>0);if(lessonNumbers.length)desc.append(e('small','check-lessons','Lesson'+(lessonNumbers.length===1?' ':'s ')+lessonNumbers.join(', ')));}
    if(item.recommendation)desc.append(tipView(item.recommendation,'check-recommendation'));
    row.append(check,reference,desc);priorityGroup.append(row);shown++;
   }host.append(priorityGroup);
  }
- if(!shown)host.append(e('p','check-empty',remaining?'No remaining checklist items.':'No checklist items.'));
- if(focusTarget&&!focusTarget.disabled)focusTarget.focus({preventScroll:true});
+ if(!shown)host.append(e('p','check-empty',filterValue!=='all'?'No exercises match the current filters.':remaining?'No remaining checklist items.':'No checklist items.'));
+ if(filterValue!=='all'||remaining)host.append(e('p','check-filter-count','Showing '+shown+' of '+items.length+' checklist items. Progress and reset apply to the entire section.'));
+ if(focusTarget&&!focusTarget.disabled)focusTarget.focus({preventScroll:true});else if(focusFilter)modeSelect.focus({preventScroll:true});else if(focusRemaining&&!toggle.disabled)toggle.focus({preventScroll:true});
 }
 async function changeCheck(u,s,item,value,groupId){
  const group=selectedGroup(u);if(!active||busy||transferPending||unit()?.id!==u.id||group?.id!==groupId||!progressReadyFor(u,group))return;
@@ -332,7 +377,7 @@ function groupBar(u,group){
   summary.replaceChildren();legacy.replaceChildren();
   if(!groupsReady){summary.append(e('p','hint',groupLoading?'Loading teaching groups…':'Teaching groups unavailable. Run UPDATE_TEACHING_GROUPS.sql and reload.'));if(groupError)summary.append(e('small','note',groupError));}
   else if(!group){summary.append(e('p','hint',groupCore.activeForGrade(groups,u.grade).length?'Choose a group to view its progress.':'No active groups for this grade. Create one in Teaching Groups.'));}
-  else if(!u.sections.some(s=>s.sectionOverview))summary.append(e('p','hint','Individual progress is available for Schema v2 checklists.'));
+  else if(!u.sections.some(s=>s.sectionOverview))summary.append(e('p','hint','Individual progress is available for Schema v2 and v3 checklists.'));
   else if(progressReadyFor(u,group)){
    const count=groupCore.countUnit(u,group.id,checkedBySection),top=e('div','unit-progress-line');top.append(e('strong','','Unit progress'),e('span','',count.completed+' / '+count.total+' completed · '+count.remaining+' remaining'));
    const meter=e('div','bar'),fill=e('span');fill.style.width=(100*count.completed/Math.max(1,count.total))+'%';meter.append(fill);summary.append(top,meter);
@@ -458,14 +503,20 @@ async function importFile(file){
  let input;try{input=JSON.parse(await file.text());}catch(err){status('Could not read JSON: '+errorText(err),'error');return;}if(!active)return;
  const checked=core.assess(input,true);if(checked.errors.length){const d=openDialog('Import could not be validated');d.body.append(e('p','hint','No data has been changed.'),e('pre','status error',checked.errors.join('\n')));d.foot.append(btn('Close',closeDialog));return;}
  const doc=checked.document,u=doc.unit,old=rowFor(u.id);
- if(doc.schemaVersion===1&&old?.content.schemaVersion===2){status('This unit already has a v2 Section Overview. Import a v2 file to update it; the existing overview and checklist have been retained.','warn');return;}
+ if(old&&doc.schemaVersion<old.content.schemaVersion){status('This unit already uses Schema v'+old.content.schemaVersion+'. Import a sequence of the same or a newer schema version; the existing content and checklist have been retained.','warn');return;}
+ if(old&&doc.schemaVersion===3&&old.content.schemaVersion<3){
+  const oldUnit=old.content.unit,nowSections=new Set(u.sections.map(s=>s.id)),nowLessons=new Set(core.lessons(u).map(l=>l.id)),nowItems=new Set(u.sections.flatMap(s=>s.sectionOverview.checklist.map(c=>c.id)));
+  const missing=[...oldUnit.sections.map(s=>s.id).filter(id=>!nowSections.has(id)),...core.lessons(oldUnit).map(l=>l.id).filter(id=>!nowLessons.has(id)),...oldUnit.sections.flatMap(s=>(s.sectionOverview?.checklist||[]).map(c=>c.id)).filter(id=>!nowItems.has(id))];
+  if(missing.length){const d=openDialog('Schema upgrade requires stable IDs');d.body.append(e('p','hint','No data has been changed. Keep existing section, lesson and checklist item IDs in the v3 file.'),e('pre','status error',missing.join('\n')));d.foot.append(btn('Close',closeDialog));return;}
+ }
 
  if(old&&core.stableStringify(old.content)===core.stableStringify(doc)){selectUnit(u.id,u.grade);status('This exact sequence is already saved. No duplicate was created.');return;}
  const d=openDialog(old?'Review sequence update':'Review new sequence');
- d.body.append(e('h3','','Klasse '+u.grade+' · '+u.textbook+' · Unit '+u.number+' — '+u.title),e('p','hint',u.plannedLessons+' lessons · '+u.sections.length+' sections · Schema v'+doc.schemaVersion+(doc.schemaVersion===2?' · '+u.sections.reduce((n,s)=>n+s.sectionOverview.checklist.length,0)+' checklist items':'')),distribution(u.sections.map(s=>[s.title,s.lessons.length]),u.plannedLessons));
+ d.body.append(e('h3','','Klasse '+u.grade+' · '+u.textbook+' · Unit '+u.number+' — '+u.title),e('p','hint',u.plannedLessons+' lessons · '+u.sections.length+' sections · Schema v'+doc.schemaVersion+(doc.schemaVersion>=2?' · '+u.sections.reduce((n,s)=>n+s.sectionOverview.checklist.length,0)+' checklist items':'')),distribution(u.sections.map(s=>[s.title,s.lessons.length]),u.plannedLessons));
  const review=e('div');d.body.append(review);let keep=null;
- if(doc.schemaVersion===2&&!groupsReady)d.body.append(e('p','status warn','Teaching group storage is not available. Run UPDATE_TEACHING_GROUPS.sql in Supabase and refresh before using group checklists.'));
- if(old){if(doc.schemaVersion===2)d.body.append(e('p','hint','Individual group checklist marks are retained separately by item ID. New items begin unchecked.'));keep=inp('','checkbox');keep.checked=true;const label=e('label','inline');label.append(keep,document.createTextNode('Preserve manual material links and completed material tasks'));d.body.append(label);const prev=new Set(core.lessons(old.content.unit).map(l=>l.id)),now=new Set(core.lessons(u).map(l=>l.id));d.body.append(e('p','hint',[...prev].filter(id=>!now.has(id)).length+' removed lesson IDs · '+[...now].filter(id=>!prev.has(id)).length+' new lesson IDs. Existing lesson text and order will be replaced by the imported version.'));d.foot.append(btn('Export previous version',()=>download(old.content,u.id+'-previous.json')));}
+ if(doc.schemaVersion>=2&&!groupsReady)d.body.append(e('p','status warn','Teaching group storage is not available. Run UPDATE_TEACHING_GROUPS.sql in Supabase and refresh before using group checklists.'));
+ if(old){if(doc.schemaVersion>=2)d.body.append(e('p','hint','Individual group checklist marks are retained separately by item ID. New items begin unchecked.'));keep=inp('','checkbox');keep.checked=true;const label=e('label','inline');label.append(keep,document.createTextNode('Preserve manual material links and completed material tasks'));d.body.append(label);const prev=new Set(core.lessons(old.content.unit).map(l=>l.id)),now=new Set(core.lessons(u).map(l=>l.id));d.body.append(e('p','hint',[...prev].filter(id=>!now.has(id)).length+' removed lesson IDs · '+[...now].filter(id=>!prev.has(id)).length+' new lesson IDs. Existing lesson text and order will be replaced by the imported version.'));if(doc.schemaVersion>=2){const previousItems=new Set(old.content.unit.sections.flatMap(s=>(s.sectionOverview?.checklist||[]).map(c=>c.id))),nextItems=new Set(u.sections.flatMap(s=>s.sectionOverview.checklist.map(c=>c.id)));d.body.append(e('p','hint',[...previousItems].filter(id=>!nextItems.has(id)).length+' removed checklist IDs · '+[...nextItems].filter(id=>!previousItems.has(id)).length+' new checklist IDs. Existing marks remain attached to their stable IDs.'));}
+ d.foot.append(btn('Export previous version',()=>download(old.content,u.id+'-previous.json')));}
  const preview=()=>{const merge=old&&keep?.checked?core.preserve(doc,old.content,old.manual_links):{document:doc,manual:{}};const final=core.assess(merge.document,true);return{...final,manual:merge.manual};};
  const draw=()=>{const final=preview();review.replaceChildren(e('p','hint',(final.stats?.linked||0)+' recognized material links · '+(final.stats?.unresolved||0)+' unrecognized / ambiguous'),...((checked.warnings.length||final.warnings.length)?[warnBox([...new Set([...checked.warnings,...final.warnings])])]:[]));if(final.errors.length)review.append(e('p','status error',final.errors.join('\n')));};
  if(keep)keep.onchange=draw;draw();
@@ -478,5 +529,5 @@ $('exportButton').onclick=()=>{if(draft)download(draft,draft.unit.id+'-sequence.
 $('saveButton').onclick=saveDraft;$('refresh').onclick=()=>refresh();
 window.addEventListener('beforeunload',event=>{if(dirty||checking()){event.preventDefault();event.returnValue='';}});
 window.addEventListener('pageshow',event=>{if(event.persisted)reloadGroupMetadata();});
-window.ETS_UNIT_PLANNER={start(s,id){status=s;ownerId=id||'';active=true;loaded=false;busy=false;refresh(true);},clear(){epoch++;checkGeneration++;groupToken++;invalidateProgress();groups=[];groupsReady=false;groupLoading=false;groupError='';legacyCounts.clear();legacyTransfers.clear();selectedGroups.clear();transferPending=false;ownerId='';progressPaint=null;navPaint=null;checkReady=false;checkLoadError='';checkErrors.clear();checkedBySection.clear();pendingChecks.clear();pendingResets.clear();remainingOnly.clear();sectionSelections.clear();checkPaint=null;active=false;loaded=false;busy=false;rows.clear();draft=null;manual={};dirty=false;selected=null;opens.clear();$('content').replaceChildren();$('units').replaceChildren();closeDialog();closePicker();},hasDirty:()=>dirty,hasPendingChecks:checking};
+window.ETS_UNIT_PLANNER={start(s,id){status=s;ownerId=id||'';active=true;loaded=false;busy=false;refresh(true);},clear(){epoch++;checkGeneration++;groupToken++;invalidateProgress();groups=[];groupsReady=false;groupLoading=false;groupError='';legacyCounts.clear();legacyTransfers.clear();selectedGroups.clear();transferPending=false;ownerId='';progressPaint=null;navPaint=null;checkReady=false;checkLoadError='';checkErrors.clear();checkedBySection.clear();pendingChecks.clear();pendingResets.clear();remainingOnly.clear();sectionSelections.clear();sectionViews.clear();responseFilters.clear();checkPaint=null;active=false;loaded=false;busy=false;rows.clear();draft=null;manual={};dirty=false;selected=null;opens.clear();closed.clear();$('content').replaceChildren();$('units').replaceChildren();closeDialog();closePicker();},hasDirty:()=>dirty,hasPendingChecks:checking};
 })();

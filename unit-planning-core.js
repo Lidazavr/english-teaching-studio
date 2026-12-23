@@ -50,7 +50,7 @@ const lessons=u=>u.sections.flatMap(s=>s.lessons);
 const totals=u=>({lessons:lessons(u).length,sections:u.sections.length,competence:lessons(u).reduce((a,l)=>(a[l.primaryCompetence]=(a[l.primaryCompetence]||0)+1,a),{}),tasks:u.materialsToCreate.filter(t=>!t.optional&&t.status!=='ready').length});
 function assess(input,normalize=false){
  let errors=validateShape(input),warnings=[];
- if(input?.schemaVersion!==1&&input?.schemaVersion!==2)errors.unshift("Unsupported schema version. Use JSON Schema v1 or v2.");
+ if(![1,2,3].includes(input?.schemaVersion))errors.unshift("Unsupported schema version. Use JSON Schema v1, v2 or v3.");
  if(errors.length)return{errors,warnings,document:null};
  const doc=clone(input),u=doc.unit;
  const key=u.textbookId+'-U'+String(u.number).padStart(2,'0');
@@ -67,7 +67,7 @@ function assess(input,normalize=false){
  }
  if(lesIds.size!==u.plannedLessons||lessons(u).length!==u.plannedLessons)errors.push('Planned lessons must equal actual scheduled lessons ('+lessons(u).length+').');
  if(u.recommendedLessons&&(u.plannedLessons<u.recommendedLessons.minLessons||u.plannedLessons>u.recommendedLessons.maxLessons))warnings.push('Planned lesson count differs from the Lehrerband range.');
- if(doc.schemaVersion===2){
+ if(doc.schemaVersion>=2){
   const checklistIds=new Set();
   for(const s of u.sections){
    const o=s.sectionOverview;
