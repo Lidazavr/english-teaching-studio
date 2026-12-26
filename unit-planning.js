@@ -7,6 +7,28 @@ const link=(text,url,cls='btn tiny')=>{const a=e('a',cls,text);a.href=url;a.targ
 const heading=(text)=>e('h3','',text), nice=core.nice, textlist=(arr)=>{const ul=e('ul','clean');for(const t of arr||[])ul.append(e('li','',t));return ul;};
 const empt=(text)=>e('p','hint',text);
 const tag=(text,color='')=>e('span','tag '+color,text);
+const didacticLabels=Object.freeze({
+ 'vocabulary-introduction':'Vocabulary Introduction','vocabulary-practice':'Vocabulary Practice',
+ 'grammar-introduction':'Grammar Introduction','grammar-practice':'Grammar Practice',
+ 'pre-reading':'Pre-reading','while-reading':'While-reading','post-reading':'Post-reading',
+ 'pre-listening':'Pre-listening','while-listening':'While-listening','post-listening':'Post-listening',
+ 'pre-reading-listening':'Pre-reading / listening','while-reading-listening':'While-reading / listening','post-reading-listening':'Post-reading / listening',
+ 'pre-watching':'Pre-watching','while-watching':'While-watching','post-watching':'Post-watching','mediation':'Mediation'
+});
+function didacticView(item){
+ if(!item.didacticMarkers?.length)return null;
+ const box=e('div','didactic-markers');
+ for(const m of item.didacticMarkers){
+  const missing=m.status==='missing', label=didacticLabels[m.stage]||nice(m.stage);
+  const marker=e('span','didactic-marker '+(missing?'missing':'provided'),label+(missing?' · Missing':''));
+  marker.title=(missing?'Not sufficiently covered in the course; review or supplement.':'Provided in the course materials; review suitability.')+(m.note?' '+m.note:'');
+  marker.setAttribute('aria-label',label+' — '+(missing?'Missing or insufficient in course materials':'Provided in course materials'));
+  box.append(marker);
+  if(m.note)box.append(e('span','didactic-note'+(missing?' gap-note':''),m.note));
+ }
+ return box;
+}
+
 const params=new URLSearchParams(location.search);
 let grade=/^[5-8]$/.test(params.get('grade')||'')?Number(params.get('grade')):5, mode=params.get('view')==='tasks'?'tasks':'units', selected=null, rows=new Map(), draft=null, manual={},dirty=false,loaded=false,busy=false,active=false,epoch=0,status=()=>{},opens=new Set(),closed=new Set();
 // The shared sequence never contains classroom data. Progress is scoped by group/unit/section.
@@ -205,7 +227,7 @@ function teachingGuideView(u,s){
    }
    if(badges.children.length)top.append(badges);
   }
-  copy.append(top,e('p','guide-recommendation',item.recommendation));
+  copy.append(top);const didactic=didacticView(item);if(didactic)copy.append(didactic);copy.append(e('p','guide-recommendation',item.recommendation));
   const refs=[];
   for(const [k,name] of Object.entries(bookName))if(item.references[k]?.length)refs.push(name+' '+refsText(item.references[k]));
   if(item.sourceReference)refs.push(item.sourceReference);
@@ -306,6 +328,7 @@ function drawChecklist(host,u,s){
    if(item.responseMode){desc.append(e('span','response-mode '+item.responseMode,responseNames[item.responseMode]),e('span','activity-secondary',item.activityType));}
    else desc.append(e('span','activity-type',item.activityType));
    if(item.lessonIds.length){const lessonNumbers=item.lessonIds.map(id=>core.lessons(u).findIndex(l=>l.id===id)+1).filter(n=>n>0);if(lessonNumbers.length)desc.append(e('small','check-lessons','Lesson'+(lessonNumbers.length===1?' ':'s ')+lessonNumbers.join(', ')));}
+   const didactic=didacticView(item);if(didactic)desc.append(didactic);
    if(item.recommendation)desc.append(tipView(item.recommendation,'check-recommendation'));
    row.append(check,reference,desc);priorityGroup.append(row);shown++;
   }host.append(priorityGroup);

@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "English Teaching Studio Unit Sequence — v3 (Teaching Guide & Response Mode)",
-  "description": "Existing v2 sequence with a source-aware, ordered section teaching guide and explicit response modes. Classroom progress remains separate from sequence JSON. Preserve all existing stable IDs.",
+  "description": "Existing v2 sequence with a source-aware, ordered section teaching guide and explicit response modes. Classroom progress remains separate from sequence JSON. Preserve all existing stable IDs. Optional didacticMarkers identify textbook coverage and explicit gaps, independently of check completion.",
   "type": "object",
   "properties": {
     "format": {
@@ -773,6 +773,14 @@
             "combined",
             "receptive"
           ]
+        },
+        "didacticMarkers": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/didacticMarker"
+          }
         }
       },
       "required": [
@@ -950,6 +958,14 @@
           },
           "uniqueItems": true,
           "description": "Optional stable lesson IDs of the same unit. Display numbering is derived from the current order within each lesson’s section."
+        },
+        "didacticMarkers": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/didacticMarker"
+          }
         }
       },
       "required": [
@@ -959,6 +975,63 @@
         "source"
       ],
       "additionalProperties": false
+    },
+    "didacticMarker": {
+      "type": "object",
+      "properties": {
+        "stage": {
+          "enum": [
+            "vocabulary-introduction",
+            "vocabulary-practice",
+            "grammar-introduction",
+            "grammar-practice",
+            "pre-reading",
+            "while-reading",
+            "post-reading",
+            "pre-listening",
+            "while-listening",
+            "post-listening",
+            "pre-reading-listening",
+            "while-reading-listening",
+            "post-reading-listening",
+            "pre-watching",
+            "while-watching",
+            "post-watching",
+            "mediation"
+          ]
+        },
+        "status": {
+          "enum": [
+            "provided",
+            "missing"
+          ]
+        },
+        "note": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "stage",
+        "status"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "missing"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "note"
+            ]
+          }
+        }
+      ]
     }
   }
 }

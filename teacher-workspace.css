@@ -64,3 +64,10 @@ dialog{border:1px solid var(--line);border-radius:13px;background:var(--white);c
 .guide-lesson-link{min-height:23px;padding:2px 6px;font-size:10px;font-weight:650;color:var(--green-dark);background:#f0f3ed;border-color:#c6d4c6;border-radius:5px}
 .lesson-plans-toolbar{display:flex;justify-content:flex-end;margin:0 0 8px}
 .section-view-body .lesson{scroll-margin-top:12px}
+
+/* Didactic stages: compact, non-interactive; independent of group completion. */
+.didactic-markers{display:flex;align-items:center;gap:4px 5px;flex-wrap:wrap;margin:4px 0 2px;min-width:0}
+.didactic-marker{display:inline-flex;align-items:center;max-width:100%;padding:2px 6px;border-radius:4px;border:1px solid #bfd4c2;background:#e8f1e8;color:#285d3a;font-size:10px;font-weight:650;line-height:1.4;overflow-wrap:anywhere}
+.didactic-marker.missing{background:#fbe9e6;border-color:#e7bbb2;color:#8b3529}
+.didactic-note{flex-basis:100%;font-size:11px;line-height:1.4;color:var(--muted);overflow-wrap:anywhere}
+.didactic-note.gap-note{color:#8b3529}
